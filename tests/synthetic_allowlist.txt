@@ -1,6 +1,7 @@
 # OWNER-MAINTAINED. Claude Code must never edit this file.
 # Format: <repo-relative path>::<enclosing qualname>::<method>
-# The owner adds entries at Gate 1/2 after reading each call site. Expected (qualnames are placeholders):
-# src/eeg_nullcheck/core/stats.py::subject_bootstrap::integers
+# PROPOSED at Gate 1 (Day 2). Read each call site in src/eeg_nullcheck/core/stats.py, then
+# uncomment. Until then tests/test_no_synthetic.py fails with exactly these three R2 findings.
 # src/eeg_nullcheck/core/stats.py::permute_labels_by_subject::permutation
 # src/eeg_nullcheck/core/stats.py::permute_labels_within_run::permutation
+# src/eeg_nullcheck/core/stats.py::subject_bootstrap::integers

@@ -146,7 +146,7 @@ def cmd_cues(args: argparse.Namespace) -> None:
                 sf = raw.info["sfreq"]
                 types = raw.get_channel_types()
                 counts = {t: types.count(t) for t in sorted(set(types))}
-                aux = [c for c, t in zip(raw.ch_names, types) if t in ("eog", "emg")]
+                aux = [c for c, t in zip(raw.ch_names, types, strict=True) if t in ("eog", "emg")]
                 if len(mne.pick_types(raw.info, stim=True)):
                     ev = mne.find_events(raw, shortest_event=0, verbose=False)
                 else:
@@ -162,7 +162,8 @@ def cmd_cues(args: argparse.Namespace) -> None:
                 guard_ok = bool(np.all(pre_end <= cue - round(0.2 * sf)))
                 print(f"  sess {sess!r} run {run!r}: sfreq={sf} channels={counts} aux={aux}")
                 print(f"     line_freq(info)={raw.info['line_freq']}  PSD={_line_freq_from_psd(raw)}")
-                print(f"     n_cues={len(cue)}  inter-cue s: min={np.nanmin(gaps):.2f} median={np.nanmedian(gaps):.2f}  "
+                print(f"     n_cues={len(cue)}  inter-cue s: min={np.nanmin(gaps):.2f} "
+                      f"median={np.nanmedian(gaps):.2f}  "
                       f"first cue at {cue[0]/sf if len(cue) else float('nan'):.2f}s")
                 print(f"     pre-window {PRE_WINDOW} valid for {int(valid.sum())}/{len(cue)} trials "
                       f"({100*valid.mean() if len(cue) else 0:.1f}%)   guard index check: {guard_ok}")

@@ -1,0 +1,9 @@
+# D-A (SPEC §6). Expected RED case. Snapshot pinned Day 1.
+builder: bids
+root: ~/data/ds004504
+openneuro_tag: "1.0.9"
+task: eyesclosed
+label: participants.tsv:Group
+classes: [A, C]
+segment_s: 2.0
+estimators: [psd-lr, ts-lr]

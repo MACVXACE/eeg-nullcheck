@@ -1,0 +1,6 @@
+# D-B (SPEC §6). Expected mostly GREEN; P6 family = EOG.
+builder: moabb
+dataset: BNCI2014_001
+subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+classes: [left_hand, right_hand]
+estimators: [ts-lr, psd-lr]

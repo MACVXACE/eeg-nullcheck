@@ -1,0 +1,8 @@
+# D-C (SPEC §6). Exploratory; P6 family = EMG.
+# Subjects 1-10 pre-registered on Day 1 (Dec 17 2026) before any result was seen:
+# moabb 1.7.2 pulls Lee2019_MI from NEMAR nm000338 v1.0.5 at ~1.14 GB/subject; ~47 GiB free disk.
+builder: moabb
+dataset: Lee2019_MI
+subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+classes: [left_hand, right_hand]
+estimators: [ts-lr, psd-lr]

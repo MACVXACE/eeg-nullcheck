@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "eeg-nullcheck"
+version = "0.1.0.dev0"
+description = "Shortcut and leakage probes for EEG/BCI decoding results, with a single-file HTML report."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "BSD-3-Clause" }
+authors = [{ name = "Varun Bajpai" }]
+dependencies = [
+  "numpy>=2.0",
+  "scipy>=1.14",
+  "scikit-learn>=1.5",
+  "pyriemann>=0.8",
+  "mne>=1.13",
+  "mne-bids>=0.17",
+  "moabb==1.7.2",
+  "pandas>=2.2",
+  "pyyaml>=6.0",
+  "matplotlib>=3.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13", "types-PyYAML", "pandas-stubs"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/eeg_nullcheck"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+markers = ["realdata: needs downloaded public datasets; fails hard (MissingDataError) if absent"]
+filterwarnings = ["error::DeprecationWarning:eeg_nullcheck.*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "RUF", "SIM", "NPY"]
+ignore = ["SIM300"]  # false positives on UPPERCASE array constants in tests
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "src"
+packages = ["eeg_nullcheck"]
+strict = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["mne", "mne.*", "mne_bids", "mne_bids.*", "moabb", "moabb.*", "pyriemann", "pyriemann.*",
+          "sklearn", "sklearn.*", "scipy", "scipy.*", "matplotlib", "matplotlib.*"]
+ignore_missing_imports = true

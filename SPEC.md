@@ -1,6 +1,6 @@
 # SPEC.md — NullCheck v1.0 (`eeg-nullcheck`)
 
-**Status:** DRAFT until Gate 1 (Day 2, Dec 18 2026). At Gate 1, §4.3, §5, §6 and §7 lock. At Gate 2, §3 and §4.1–4.2 lock. After locking, changes only go through a numbered ticket in `docs/ORACLE_CHANGELOG.md`, signed off by the owner (Varun Bajpai).
+**Status:** GATE-1 CANDIDATE (Dec 17 2026; owner patches NC-10–NC-15 and findings NC-16–NC-24 applied; see `docs/TICKETS.md`). Locks at owner sign-off of `docs/GATE_1_PACKET.md`. At Gate 1, §4.3, §5, §6 and §7 lock. At Gate 2, §3 and §4.1–4.2 lock. After locking, changes only go through a numbered ticket in `docs/ORACLE_CHANGELOG.md`, signed off by the owner (Varun Bajpai).
 
 **Package name:** `eeg-nullcheck` (import `eeg_nullcheck`, CLI `eeg-nullcheck`). Fallback: `bci-nullcheck`. Decided on Day 1 by `scripts/day1_verify.py names`. A rename is a mechanical find/replace logged in `docs/RUNLOG.md`.
 
@@ -17,6 +17,13 @@
 **How it relates to prior work:**
 - `edf-privacy-audit` audits file headers.
 - The waveform-identity engine from `eeg-reid-audit` is reused as probe P3. Subject fingerprinting is the mechanism behind segment-split inflation.
+
+**Positioning (NC-22; details in `docs/PRIOR_ART.md`).** Generic leakage auditing exists: `leakproof` covers group overlap and leaky-vs-safe re-evaluation, i.e. what P1 and P2 do. The subject-identity shortcut in single-label-per-subject EEG tasks is published (Wang et al., arXiv 2410.03057). NullCheck builds on these. Its contribution is:
+- one EEG-native battery (P3 Identity-Lookup, P4 within-run sequence, P5 pre-stimulus with epoch-local processing, P6 EOG/EMG/high-band) run against the user's own pipeline and MNE/MOABB/BIDS data;
+- pre-registered, hash-locked verdicts;
+- a single-file report.
+
+It never claims to be the first leakage detector.
 
 ## 1. Non-claims (printed verbatim in README, report and JSON)
 
@@ -99,20 +106,22 @@ result.to_json("nullcheck-report.json")
 
 For each epoch window `[t0, t1]` relative to its anchor:
 1. Slice EEG, EOG and EMG separately from the **unfiltered** continuous Raw by sample index, at native `sfreq`.
-2. Resample to 250 Hz with `scipy.signal.resample_poly(x, up, down, axis=-1)`. `up`/`down` is the reduced fraction 250/sfreq; if the fraction needs a factor above 50, raise `NC-E008`.
-3. Subtract each channel's mean.
+2. Subtract each channel's mean **before** resampling (NC-10), so amplifier DC offsets cannot create edge transients.
+3. Resample to 250 Hz with `scipy.signal.resample_poly(x, up, down, axis=-1, padtype="line")` (NC-10). `up`/`down` is the reduced fraction 250/sfreq; if `max(up, down) > 1000`, raise `NC-E008` (NC-16: 512 Hz needs 125/256).
 4. Notch at `line_freq`, and at `2·line_freq` if that is below 112.5 Hz. Use `scipy.signal.iirnotch(f0, Q=30, fs=250)` → `tf2sos` → `sosfiltfilt`, epoch-local.
 
 **`from_moabb(name, subjects, classes, task_window)`, CLI `--moabb`:**
 - v1.0 accepts only `BNCI2014_001` and `Lee2019_MI`. Anything else raises `NC-E009` ("not in the v1.0 verified dataset list").
 - Raws come from `dataset.get_data(subjects)`. **The MOABB paradigm is not used**: in moabb 1.7.2 its default channel pick keeps EEG only, which would drop P6's inputs.
+- **Builders never download (NC-17).** MOABB's `data_path()`/`get_data()` silently download missing files, so builders call them with outbound connections blocked. A missing file raises `MissingDataError`. Every source file is size- and SHA-256-checked against `data/MANIFEST.sha256`.
+- Invalid P5 windows are stored as NaN, and the container rejects any non-NaN invalid window (NC-20).
 - Constructors: `Lee2019_MI(train_run=True, test_run=True)`, since the default loads only the `"1train"` run. `BNCI2014_001()`.
 - **Cue onset** = event sample + `dataset.interval[0]·sfreq`. The offsets in this table are confirmed on Day 1 by `day1_verify.py cues`:
 
 | Dataset | `interval` | Cue offset from event | Aux channels | `line_freq` (Day-1 PSD check) |
 |---|---|---|---|---|
-| BNCI2014_001 | [2, 6] | +2.0 s | 3 × EOG | 50 **[NEEDS VERIFICATION Day 1]** |
-| Lee2019_MI | [0, 4] | 0.0 s | 4 × EMG, no EOG | 60 **[NEEDS VERIFICATION Day 1]** |
+| BNCI2014_001 | [2, 6] | +2.0 s | 3 × EOG (EOG1–3) | 50 (verified Day 1; online notch, so the PSD peak is weak) |
+| Lee2019_MI | [0, 4] | 0.0 s | 4 × EMG (EMG1–4), no EOG | 60 (verified Day 1; PSD peak ratio 1.4–8.2) |
 
 - Task window: cue + [0.5, 2.5] s. Labels: `left_hand`, `right_hand`.
 
@@ -151,7 +160,7 @@ eeg-nullcheck run --bids /data/ds004504 --task eyesclosed --label participants.t
 eeg-nullcheck demo        # runs the three locked demo configs in configs/demo/*.yaml
 ```
 
-The task name `eyesclosed` is **[NEEDS VERIFICATION Day 1]** from the file names.
+Task name `eyesclosed`, verified Day 1 (snapshot `1.0.9`).
 
 ## 3. Evaluation model
 
@@ -177,7 +186,7 @@ The task name `eyesclosed` is **[NEEDS VERIFICATION Day 1]** from the file names
 
 1. Epoch-local processing (§2.3) means no sample outside an epoch window influences that epoch.
 2. The P5 window is cue + [−1.5, −0.2] s. Its end is ≥ 0.2 s before cue onset. The guard also absorbs cue-marker jitter and any acausal filtering done by the dataset provider before release.
-3. Each pre-window is invalid (`pre_valid = False`) if it starts before the recording begins, or overlaps the previous trial's task window (previous cue + `task_tmax`).
+3. Each pre-window is invalid (`pre_valid = False`) if it starts before the recording begins, or overlaps the previous trial's **full imagery period** (previous cue + `interval[1] − interval[0]`; NC-18, stricter than the task window).
 4. A unit test asserts on real metadata that every sample index used by P5 is `< cue_sample − round(0.2·sfreq_native)`.
 
 ### 3.4 Metric, aggregation, statistics
@@ -203,7 +212,10 @@ The task name `eyesclosed` is **[NEEDS VERIFICATION Day 1]** from the file names
   5. `LogisticRegression(solver="lbfgs", C=1.0, max_iter=1000)`.
 - **`psd-lr`:**
   1. `EpochBandpass(1, 40)`;
-  2. log10 Welch PSD (`fs=250`, `window="hann"`, `nperseg=250`, `noverlap=125`), keeping bins 1–40 Hz;
+  2. log10 PSD from `dsp.psd_cover` (NC-14), keeping bins 1–40 Hz. This is Welch with Hann window, constant detrend, density scaling, `nperseg=250` (1 Hz bins), over **fully covering** segments: `k = ceil((n − 250)/125) + 1` segments starting at `round(linspace(0, n − 250, k))`.
+     - For n = 500 the starts are 0/125/250, identical to `scipy.signal.welch(nperseg=250, noverlap=125)` (unit-tested).
+     - For P5's n = 325 the starts are 0/75, so no trailing sample is dropped.
+     - n < 250 raises an error.
   3. `StandardScaler()`;
   4. the same `LogisticRegression`.
 - Every `ConvergenceWarning` is counted and shown on the relevant probe card. Warnings are never silenced.
@@ -230,7 +242,7 @@ The task name `eyesclosed` is **[NEEDS VERIFICATION Day 1]** from the file names
   2. Output ŝ's training label (constant per subject).
   3. Score balanced accuracy against the true labels, over segments whose true subject is in the training fold.
   4. Report `seen_fraction`. If `seen_fraction == 0` (every subject held out), the result is **N/A (no test subject is in the training set: lookup impossible)**.
-  5. Null: 1,000 subject-level label permutations, applied to the subject→label map only. The identity model is not refit.
+  5. Null: 1,000 subject-level label permutations, applied to the subject→label map only. The identity model is not refit. Each permutation's statistic is the balanced accuracy of `L_perm(ŝ)` against the **unpermuted** `y_true` (NC-11).
 - For `label_scope == "trial"`, the Identity-Lookup verdict is **N/A (labels vary within subject)**. Subject-ID accuracy is still reported when `fit_scope == "pooled"`.
 
 **P4 — Time-only probe (within-session / within-run trial order only).**
@@ -239,8 +251,9 @@ The task name `eyesclosed` is **[NEEDS VERIFICATION Day 1]** from the file names
 - **Feature:** `trial_index_in_run` and its normalized position `index / (n_trials_in_run − 1)`. No EEG at all.
 - **Model:** `DecisionTreeClassifier(max_depth=3, random_state=seed)`.
 - **Split:** per subject, `LeaveOneGroupOut` over runs (a run = a (session, run) pair). Subjects with fewer than 2 runs are excluded and counted. If no subject qualifies, the result is SKIPPED with that reason.
-- **Statistic:** median over subjects. Null: within-run label shuffle, 1,000 permutations.
-- **Descriptive extra:** the within-run lag-1 label agreement rate (fraction of consecutive trials sharing a label) against its permutation expectation.
+- **Sub-test A (trial position):** median over subjects. Null: within-run label shuffle, 1,000 permutations.
+- **Sub-test B (sequence structure, NC-12):** within-run lag-1 label agreement (fraction of consecutive trials sharing a label), pooled over runs. Compared with its expectation under the same within-run shuffle (mean of 1,000 permutations), with permutation p. This catches counterbalanced and blocked sequences that a position classifier misses.
+- **P4 verdict** = the worse of sub-tests A and B (§4.3).
 
 **P5 — Pre-stimulus probe.**
 - `SKIPPED` if there are no cue onsets, if `eeg_pre` is `None`, or if more than 20% of epochs have `pre_valid == False` (reason shown).
@@ -251,19 +264,22 @@ The task name `eyesclosed` is **[NEEDS VERIFICATION Day 1]** from the file names
 - **Families**, each run only if present:
   - (a) `eog`: log10 Welch PSD of EOG channels at 1–100 Hz, excluding line bands.
   - (b) `emg`: the same for EMG channels.
-  - (c) `eeg_high`: log10 Welch PSD of EEG channels at 40–100 Hz.
+  - (c) `eeg_high`: log10 PSD (`psd_cover`) of EEG channels at 40–100 Hz, **excluding `line_freq ± 2 Hz` and `2·line_freq ± 2 Hz`** (D-A/D-B: 48–52 and 98–102 Hz; D-C: 58–62 Hz).
 - **Excluded line bands:** `line_freq ± 2 Hz` and `2·line_freq ± 2 Hz`, where these fall below 112.5 Hz.
 - **Model:** `StandardScaler + LogisticRegression(lbfgs, C=1, max_iter=1000)`, under the **user split**.
 - **Card text:** "Can these signals alone predict your labels, and do they rival your EEG decoder?" plus the §1 P6 non-claim.
 
-### 4.2 Execution order and caching
+### 4.2 Execution order and caching (NC-11)
 
 1. Run P1.
 2. Fit the headline. Cache all predictions and per-fold fitted feature transforms (`results/cache/`, keyed by content hash).
 3. Run P2, P3, P4, P5, P6.
-4. Run the permutation nulls last. They reuse cached features wherever the probe definition allows (P3-lookup, P4).
+4. Run the permutation nulls last.
+   - **Built-in `ts-lr`/`psd-lr`** (every step before the classifier ignores `y`): for each fold, fit `estimator[:-1]` on the fold's training epochs once, cache the train/test features, and refit **only the final classifier** per permutation. The same applies to P6 (`LogPSD` + `StandardScaler`).
+   - **Custom user estimators** may contain supervised transformers, so each permutation refits the full pipeline.
+   - P3-lookup and P4 never refit EEG models.
 
-### 4.3 Verdict rules (LOCKED at Gate 1 via `configs/locked.yaml`)
+### 4.3 Verdict rules (LOCKED at Gate 1 via `src/eeg_nullcheck/core/locked.yaml`)
 
 `Δ = headline − chance`. All values are balanced accuracy.
 
@@ -271,14 +287,15 @@ The task name `eyesclosed` is **[NEEDS VERIFICATION Day 1]** from the file names
 |---|---|---|---|---|
 | P1 | Any fold shares a required-disjoint unit | — | No shared required unit | — |
 | P2 | gap ≥ 10 pp and CI lower bound > 0 | gap ≥ 3 pp and CI lower bound > 0 | Otherwise | — |
-| P3 lookup | p < 0.01 and lookup ≥ headline − 5 pp | p < 0.01 and lookup ≥ chance + 0.5Δ | Otherwise | N/A (§4.1) |
-| P4 | p < 0.01 and score ≥ chance + 0.15 | p < 0.05 | Otherwise | SKIPPED (§4.1) |
-| P5 | p < 0.01 and score ≥ chance + 0.5Δ | p < 0.05 | Otherwise | SKIPPED (§4.1) |
-| P6 (per family) | p < 0.01 and score ≥ headline − 5 pp | p < 0.01 | Otherwise | SKIPPED if family absent |
+| P3 lookup | p < 0.01 and lookup ≥ headline − 5 pp **and** lookup ≥ chance + 0.10 | p < 0.01 and lookup ≥ chance + 0.5Δ | Otherwise | N/A (§4.1); N/A if Δ ≤ 0.05 |
+| P4 (worse of A, B) | A: p < 0.01 and score ≥ chance + 0.15. B: p < 0.01 and lag-1 ≥ expected + 0.15 | A or B: p < 0.05 | Otherwise | SKIPPED (§4.1) |
+| P5 | p < 0.01 and score ≥ chance + 0.5Δ | p < 0.05 | Otherwise | SKIPPED (§4.1); N/A if Δ ≤ 0.05 |
+| P6 (per family) | p < 0.01 and score ≥ headline − 5 pp **and** score ≥ chance + 0.10 | p < 0.01 | Otherwise | SKIPPED if family absent; N/A if Δ ≤ 0.05 |
 
 - P6 overall = the worst family.
 - **Report summary** = the worst state among P1–P6. RED ranks above AMBER, then GREEN. SKIPPED and N/A are listed separately and never counted as GREEN.
-- These thresholds are pre-registered judgment calls. Their rationale goes in `docs/THRESHOLDS.md` at Gate 1.
+- **Near-chance guard (NC-13):** if `Δ = headline − chance ≤ 0.05` (with a 1e-9 float tolerance), P3, P5 and P6 report `N/A (headline near chance)`. Their headline-relative rules are unstable there.
+- These thresholds are pre-registered judgment calls, locked before any probe result on demo data exists. Rationale: `docs/THRESHOLDS.md`.
 
 ## 5. Report artifact: `nullcheck-report.html`
 
@@ -302,9 +319,9 @@ The task name `eyesclosed` is **[NEEDS VERIFICATION Day 1]** from the file names
 
 | ID | Dataset | Access | Task | Role |
 |---|---|---|---|---|
-| D-A | OpenNeuro **ds004504**, Miltiadous et al. 2023 (CC0; 36 Alzheimer's, 23 frontotemporal dementia, 29 control; 19-channel resting state) | `openneuro-py`, snapshot tag pinned on Day 1 | A vs C, 2.0 s segments, `label_scope = "subject"` | Expected RED case |
+| D-A | OpenNeuro **ds004504**, Miltiadous et al. 2023 (CC0; 36 Alzheimer's, 23 frontotemporal dementia, 29 control; 19-channel resting state, 500 Hz) | `openneuro-py`, snapshot **`1.0.9`**, raw only (`--exclude derivatives`) | A vs C, 2.0 s segments, `label_scope = "subject"` | Expected RED case. The same phenomenon is already shown in prior work (`docs/PRIOR_ART.md`); D-A is a demonstration, not a discovery |
 | D-B | `BNCI2014_001` (CC-BY-ND-4.0 per MOABB) | MOABB | left vs right, cue + [0.5, 2.5] s | Expected mostly GREEN; P6 = EOG |
-| D-C | `Lee2019_MI(test_run=True)` (licence **[NEEDS VERIFICATION]**) | MOABB | left vs right, cue + [0.5, 2.5] s | Exploratory; P6 = EMG |
+| D-C | `Lee2019_MI(train_run=True, test_run=True)`, **subjects 1–10** (CC0-1.0 per DataCite DOI 10.5524/100542) | MOABB (served from NEMAR nm000338 v1.0.5) | left vs right, cue + [0.5, 2.5] s | Exploratory; P6 = EMG |
 
 **Hypotheses.** Each can fail. Failures are reported, never removed.
 - **H1:** On D-A with `psd-lr`, P2 is RED (gap ≥ 10 pp, CI lower bound > 0).
@@ -313,7 +330,7 @@ The task name `eyesclosed` is **[NEEDS VERIFICATION Day 1]** from the file names
 - **H4 (exploratory, no direction):** P6 on D-B (EOG) and D-C (EMG).
 - **H5 (exploratory):** P2 gap on D-C (naive vs cross-session).
 
-**Runtime rule (pre-declared):** if the Gate-1 timing projects the full D-C run above 2 h, D-C runs on subjects 1–20 by ID. Nothing else is subsetted.
+**D-C scope (pre-registered Day 1, NC-15):** subjects 1–10 only. Reason: moabb 1.7.2 pulls Lee2019 from NEMAR at about 1.14 GB per subject, against ~47 GiB of free disk. Recorded before any result was computed. Nothing else is subsetted.
 
 ## 7. Sanity gates (blocking, on real data)
 
@@ -385,7 +402,7 @@ The task name `eyesclosed` is **[NEEDS VERIFICATION Day 1]** from the file names
 ## 11. Repo layout
 
 ```
-configs/locked.yaml                 # thresholds, n_perm, seed, windows, guard (hash-locked at Gate 1)
+src/eeg_nullcheck/core/locked.yaml                 # thresholds, n_perm, seed, windows, guard (hash-locked at Gate 1)
 configs/demo/{ds004504,bnci2014_001,lee2019_mi}.yaml
 src/eeg_nullcheck/
   api.py  cli.py  errors.py
@@ -395,7 +412,8 @@ src/eeg_nullcheck/
   pipelines.py  report/{html.py,json.py,figures.py}
 eval/LOCK.sha256
 scripts/{download.py,day1_verify.py}
-tests/  tests/unit/  tests/synthetic_allowlist.txt
+tests/unit/  tests/realdata/ (needs downloaded data; fails hard, never skips)  tests/synthetic_allowlist.txt
+scripts/{lock_oracle.py (owner only), gate1_timing.py, gate1_packet.py}
 examples/{from_epochs.py,from_arrays.py}
 results/  results/cache/  reports/
 docs/{TICKETS.md,ORACLE_CHANGELOG.md,THRESHOLDS.md,LIMITATIONS.md,DATA_LICENSES.md,RUNLOG.md,TKS_DEMO.md}
@@ -431,3 +449,4 @@ docs/{TICKETS.md,ORACLE_CHANGELOG.md,THRESHOLDS.md,LIMITATIONS.md,DATA_LICENSES.
 | NC-07 (found) | The moabb 1.7.2 paradigm keeps EEG only by default, so builders use `dataset.get_data()` raws |
 | NC-08 (found) | Lee2019 has 4 EMG and no EOG; BNCI2014_001 has 3 EOG. P6 families differ per dataset |
 | NC-09 (found) | `Lee2019_MI()` defaults to `test_run=False`; the builder passes `test_run=True` |
+| NC-10 … NC-24 | Day-2 owner patches and findings. Full list with status: `docs/TICKETS.md` |

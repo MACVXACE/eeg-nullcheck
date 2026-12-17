@@ -9,23 +9,23 @@ NullCheck audits other people's decoding results for shortcuts. It must hold its
 - Never generate, simulate or synthesize EEG, labels or metadata to stand in for real data. Never write a fallback that returns random, zero or constant arrays when loading fails. Never mock a dataset in `src/`, `scripts/` or `examples/`.
 - A missing or hash-mismatched file raises a `NullCheckError` subclass and the run stops. Do not catch it, do not skip the subject silently, and do not substitute another dataset.
 - Error-path tests (NC-E001–E011) use **copies of real dataset files** with fields removed in a temp directory. They never use invented data.
-- **Allowed synthetic signals:** only in `tests/unit/`, only to verify a mathematical property, deterministic, and never reachable from code that writes to `results/` or `reports/`. Examples: a sinusoid for `EpochBandpass` gain, or `resample_poly` length arithmetic.
+- **Allowed synthetic signals:** only in `tests/unit/`, only to verify a mathematical property, deterministic, and never reachable from code that writes to `results/` or `reports/`. Examples: a sinusoid for `EpochBandpass` gain, or `resample_poly` length arithmetic. `tests/unit/` may also build small index/label/metadata arrays to check combinatorial properties of splits, permutations and verdict rules. Those same split properties are re-checked on **real** metadata in `tests/realdata/`.
+- **`tests/realdata/` never skips.** Without the data, a test fails with `MissingDataError`. Run the full suite on the data machine.
 - **CI gate: `tests/test_no_synthetic.py`** is AST-based, so comments and docstrings never trip it. It scans `src/`, `scripts/` and `examples/` and fails on:
   - **R1:** a legacy global-RNG call `np.random.<fn>(…)` other than `default_rng`, `Generator`, `PCG64`, `SeedSequence`, `BitGenerator`;
   - **R2:** an RNG draw (`normal`, `uniform`, `choice`, `integers`, `permutation`, `shuffle`, …) whose `path::qualname::method` is not in `tests/synthetic_allowlist.txt`;
   - **R3:** an identifier containing `synthetic`, `simulat`, `dummy`, `fake` or `mock`;
   - **R4:** importing `unittest.mock` / `mock`;
   - **R5:** a continuous-data processing call (`.filter`, `.notch_filter`, `.resample`, `.apply_hilbert`, `filter_data`) not in the allowlist. NullCheck processes epoch-local samples only (SPEC §2.3, §3.3).
-- **The allowlist is owner-maintained.** If your code needs a new RNG draw or an exception to R5, **do not edit the allowlist**. Write the exact `path::qualname::method` triple in `BLOCKED.md` and stop.
+- **The allowlist is owner-maintained.** The Gate-1 proposed entries (commented until the owner approves) are `core/stats.py::permute_labels_by_subject::permutation`, `core/stats.py::permute_labels_within_run::permutation` and `core/stats.py::subject_bootstrap::integers`. If your code needs a new RNG draw or an exception to R5, **do not edit the allowlist**. Write the exact `path::qualname::method` triple in `BLOCKED.md` and stop.
 
 ## 2. The oracle is locked
 
 **Gate 1 locks:**
-- `configs/locked.yaml` (thresholds, `n_perm`, seed, windows, guard);
-- `src/eeg_nullcheck/core/**` (splits, stats, verdicts);
-- `eval/LOCK.sha256`.
+- `src/eeg_nullcheck/core/**`: `splits.py`, `stats.py`, `verdicts.py`, and `locked.yaml` (thresholds, `n_perm`, seed, windows, guard). The config ships inside the package so pip users run the locked oracle;
+- `eval/LOCK.sha256`, written only by the owner with `scripts/lock_oracle.py --gate N`.
 
-**Gate 2 adds:** `src/eeg_nullcheck/probes/**` and `src/eeg_nullcheck/container.py`.
+**Gate 2 adds:** `src/eeg_nullcheck/probes/**`, `src/eeg_nullcheck/container.py` and `src/eeg_nullcheck/pipelines.py`.
 
 `tests/test_oracle_lock.py` recomputes the hashes and fails on any mismatch.
 
@@ -45,11 +45,15 @@ Never mark a test `skip`/`xfail`, add `filterwarnings("ignore")`, loosen a toler
   - `Lee2019_MI(train_run=True, test_run=True)` and `BNCI2014_001()`.
   - Raws come from `dataset.get_data()`. **Never use a MOABB paradigm for loading**: its default channel pick drops EOG/EMG.
   - Cue = event + `interval[0]`.
-- **Container processing**, epoch-local, in this order:
+- **Container processing**, epoch-local, in this order (NC-10):
   1. slice from the **unfiltered** raw;
-  2. `resample_poly` to 250 Hz;
-  3. demean;
+  2. demean;
+  3. `resample_poly(..., padtype="line")` to 250 Hz;
   4. `iirnotch(Q=30)` + `sosfiltfilt` at `line_freq` (and `2·line_freq` if below 112.5 Hz).
+- **Builders never download (NC-17).** MOABB calls run inside `builders._common.call_offline`. Do not remove the guard, and do not add download fallbacks.
+- **Invalid P5 windows are NaN (NC-20).** Never fill them with anything else.
+- **PSD is always `dsp.psd_cover`** (fully covering Welch, NC-14). Never `scipy.signal.welch` with default segmentation, which can silently drop trailing samples on 325-sample windows.
+- **Pre-registration:** no script run before Gate 1 sign-off may compute, print or store an accuracy/score on demo data. `gate1_timing.py` deliberately records none.
 - **No band-pass in the container.** The 1–40 Hz band-pass lives inside estimators.
 - **P5 window:** cue + [−1.5, −0.2] s, sliced by sample index, with the validity rules in SPEC §3.3.
 - **P4:** within-run order only. `SKIPPED (subject-level static label)` whenever labels are constant within every subject.
@@ -98,6 +102,7 @@ Never mark a test `skip`/`xfail`, add `filterwarnings("ignore")`, loosen a toler
 - `git push --force`, rewriting history, or deleting `results/`, `reports/` or `docs/RUNLOG.md`.
 - Network access, except `scripts/download.py`, `scripts/day1_verify.py`, `openneuro-py`, and package installation.
 - Editing any of: `.claude/settings.json`, `CLAUDE.md`, `SPEC.md` (after Gate 1), `tests/synthetic_allowlist.txt`, `tests/test_no_synthetic.py`, `eval/LOCK.sha256`.
+- Running `scripts/lock_oracle.py`. It is owner-only.
 
 ## 10. AI-assistance disclosure (required)
 
@@ -119,14 +124,13 @@ Do not remove or soften it.
     "deny": [
       "Edit(./src/eeg_nullcheck/core/**)",
       "Write(./src/eeg_nullcheck/core/**)",
-      "Edit(./configs/locked.yaml)",
-      "Write(./configs/locked.yaml)",
       "Edit(./eval/LOCK.sha256)",
       "Write(./eval/LOCK.sha256)",
       "Edit(./tests/synthetic_allowlist.txt)",
       "Write(./tests/synthetic_allowlist.txt)",
       "Edit(./tests/test_no_synthetic.py)",
       "Write(./tests/test_no_synthetic.py)",
+      "Bash(python scripts/lock_oracle.py*)",
       "Edit(./CLAUDE.md)",
       "Edit(./SPEC.md)",
       "Edit(./.claude/**)",

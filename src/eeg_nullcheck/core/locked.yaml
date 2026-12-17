@@ -1,0 +1,57 @@
+# NullCheck oracle configuration (src/eeg_nullcheck/core/locked.yaml). HASH-LOCKED at Gate 1 (eval/LOCK.sha256).
+# Changes only via a numbered ticket in docs/ORACLE_CHANGELOG.md signed off by the owner.
+schema: 1
+seed: 20261216
+
+signal:
+  sfreq: 250.0
+  max_resample_factor: 1000        # NC-16: max(up, down) of the reduced 250/sfreq fraction
+  resample_padtype: line           # NC-10: demean first, then resample_poly(padtype="line")
+  notch_q: 30.0
+  notch_second_harmonic_below_hz: 112.5
+  task_window_s: [0.5, 2.5]        # relative to cue (MOABB datasets)
+  pre_window_s: [-1.5, -0.2]       # P5; end must be <= -guard_s
+  guard_s: 0.2
+  pre_valid_min_fraction: 0.8      # P5 SKIPPED if more than 20% of epochs lack a valid pre-window
+  segment_s: 2.0                   # BIDS resting-state segmentation
+  bids_channel_keep_min_fraction: 0.8
+
+estimators:
+  bandpass_hz: [1.0, 40.0]
+  butter_order: 4
+  psd_nperseg: 250
+  psd_band_hz: [1.0, 40.0]
+  lr: {solver: lbfgs, C: 1.0, max_iter: 1000}
+
+splits:
+  naive_n_splits: 5
+  honest_group_n_splits: 5
+  contiguous_blocks: 5
+  contiguous_guard_trials: 2
+
+stats:
+  n_perm_estimator: 200
+  n_perm_cheap: 1000
+  bootstrap_b: 10000
+  ci: [2.5, 97.5]
+
+p6:
+  eeg_high_band_hz: [40.0, 100.0]
+  aux_band_hz: [1.0, 100.0]
+  line_exclusion_halfwidth_hz: 2.0
+
+verdicts:
+  alpha_red: 0.01
+  alpha_amber: 0.05
+  near_chance_delta: 0.05          # P3/P5/P6: N/A (headline near chance) if headline - chance <= this
+  p2_red_gap_pp: 10.0
+  p2_amber_gap_pp: 3.0
+  rivals_margin: 0.05              # P3/P6 RED: score >= headline - 0.05 ...
+  rivals_min_above_chance: 0.10    # ... AND score >= chance + 0.10
+  half_delta_fraction: 0.5         # chance + 0.5 * (headline - chance)
+  p4_classifier_min_above_chance: 0.15
+  p4_lag1_min_above_expected: 0.15
+
+demo:
+  lee2019_subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]   # NC-15: pre-registered Day 1 (disk: ~1.14 GB/subject)
+  ds004504_tag: "1.0.9"
