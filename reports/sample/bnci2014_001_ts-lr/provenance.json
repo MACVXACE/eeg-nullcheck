@@ -6,7 +6,7 @@
     "--out",
     "reports/sample/bnci2014_001_ts-lr"
   ],
-  "git_sha": "a56a520807fddad143f35926a6ff5f72def1f6ea",
+  "git_sha": "23d1b7d60176603e093cc84f6a68e752cb3174eb",
   "packages": {
     "matplotlib": "3.11.2",
     "mne": "1.13.2",
@@ -18,5 +18,5 @@
     "scipy": "1.18.1"
   },
   "rendered_from": "results/gate2/bnci2014_001_ts-lr.json",
-  "started": "2026-12-17T19:12:16+00:00"
+  "started": "2026-12-17T19:24:15+00:00"
 }
