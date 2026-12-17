@@ -119,6 +119,11 @@ class AuditDataset:
             pre_valid=None if self.pre_valid is None else self.pre_valid[idx],
         )
 
+    def _sessions_per_subject(self) -> dict[str, float]:
+        """min/mean/max sessions per subject (JSON-safe: never NaN; Gate-1 review item G1-03)."""
+        n = self.meta.groupby("subject")["session"].nunique()
+        return {"min": float(n.min()), "mean": float(n.mean()), "max": float(n.max())}
+
     def summary(self) -> dict[str, Any]:
         """Plain-dict description for RUNLOG / the report header."""
         counts = pd.Series(self.y).value_counts().sort_index()
@@ -133,5 +138,5 @@ class AuditDataset:
             "line_freq": self.line_freq,
             "label_scope": self.label_scope,
             "class_counts": {str(k): int(v) for k, v in counts.items()},
-            "sessions_per_subject": self.meta.groupby("subject")["session"].nunique().describe().to_dict(),
+            "sessions_per_subject": self._sessions_per_subject(),
         }

@@ -53,5 +53,5 @@ warn_unused_ignores = true
 
 [[tool.mypy.overrides]]
 module = ["mne", "mne.*", "mne_bids", "mne_bids.*", "moabb", "moabb.*", "pyriemann", "pyriemann.*",
-          "sklearn", "sklearn.*", "scipy", "scipy.*", "matplotlib", "matplotlib.*"]
+          "sklearn", "sklearn.*", "scipy", "scipy.*", "matplotlib", "matplotlib.*", "joblib", "joblib.*"]
 ignore_missing_imports = true

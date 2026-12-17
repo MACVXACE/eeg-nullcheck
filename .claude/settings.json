@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(./src/eeg_nullcheck/core/**)",
+      "Write(./src/eeg_nullcheck/core/**)",
+      "Edit(./eval/LOCK.sha256)",
+      "Write(./eval/LOCK.sha256)",
+      "Edit(./tests/synthetic_allowlist.txt)",
+      "Write(./tests/synthetic_allowlist.txt)",
+      "Edit(./tests/test_no_synthetic.py)",
+      "Write(./tests/test_no_synthetic.py)",
+      "Edit(./CLAUDE.md)",
+      "Edit(./SPEC.md)",
+      "Edit(./.claude/**)",
+      "Bash(git push --force *)"
+    ]
+  }
+}

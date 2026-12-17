@@ -60,3 +60,14 @@ def ds004504_subset_ids():
 @pytest.fixture(scope="session")
 def ds004504_subset(ds004504_subset_ids):
     return build_bids(DS004504, "eyesclosed", "Group", ["A", "C"], subjects=ds004504_subset_ids)
+
+
+@pytest.fixture(scope="session")
+def bnci_all():
+    return build_moabb("BNCI2014_001", list(range(1, 10)), manifest=MANIFEST)
+
+
+@pytest.fixture(scope="session")
+def ds004504_full():
+    """D-A, A vs C, all subjects (~66 s, ~2 GB)."""
+    return build_bids(DS004504, "eyesclosed", "Group", ["A", "C"])
