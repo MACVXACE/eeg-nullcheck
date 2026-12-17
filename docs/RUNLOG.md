@@ -137,3 +137,24 @@
 - Checks: `pytest -q` 130 passed (0 failed, 0 skipped); ruff clean; `mypy --strict src/` clean (35 files).
 - SPEC §2.1 owner patch for NC-38: `scratchpad/SPEC_NC38.patch`. It applies before or after the NC-36/37
   patch.
+
+## 2026-12-18 — Day 7: examples (`examples/from_epochs.py`, `examples/from_arrays.py`), branch `gate3-report-cli`
+
+- Added two examples on real BNCI2014_001 subject 1, loaded offline through `call_offline`. No synthetic data;
+  the AST gate scans `examples/` and passes.
+  - `from_epochs.py`: cue-locked `mne.Epochs` (tmin -1.5, tmax 2.5, no baseline, no filter) -> `from_epochs`.
+  - `from_arrays.py`: task window, P5 window and EOG cut by sample index from the unfiltered raws ->
+    `from_arrays`.
+  - Both take `--subject`, `--probes` and `--out`, then write `nullcheck-report.json` and
+    `nullcheck-report.html`.
+- Checks: `pytest -q` 134 passed (0 failed, 0 skipped); ruff clean (src, tests, scripts, examples); `mypy --strict src/` clean (35 files).
+- Tests (`tests/realdata/test_examples.py`, 4):
+  - each example's loader gives a container bit-identical to `build_moabb` on BNCI s1;
+  - each script runs end to end with `--probes P1 P4`, and its JSON passes `report.json.validate`.
+- Smoke runs:
+  - commands: `python examples/{from_epochs,from_arrays}.py --probes P1 P4 --out <scratchpad>/ex_<name>`.
+  - Both print `RED` (summary_state in `<scratchpad>/ex_<name>/nullcheck-report.json`).
+  - The RED comes from P1: "2 session(s) appear in both train and test" under the auto cross-session claim.
+    It is structural, with no fit, and matches the P1 RED in `results/gate2/bnci2014_001_ts-lr.json`
+    ("18 session(s) ..."). P4 is GREEN ("trial position: 0.500 (p=0.4925)").
+  - The P1/P4 outputs of the two examples are identical (runtime excluded).
