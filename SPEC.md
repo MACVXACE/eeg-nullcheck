@@ -41,20 +41,20 @@ It never claims to be the first leakage detector.
 ### 2.1 The universal entry point is the Python API
 
 ```python
-from eeg_nullcheck import AuditDataset, audit
+from eeg_nullcheck import audit, from_arrays, from_epochs   # builders/{epochs,arrays}.py (NC-38)
 
-ds = AuditDataset.from_epochs(
+ds = from_epochs(
     epochs,                    # mne.Epochs (any tmin/tmax), EEG + optional EOG/EMG channels
     labels="event",            # "event" (use epochs.events / event_id) or array-like, len == n_epochs
     subject="subject",         # metadata column name or array-like
     session=None, run=None,    # metadata column name, array-like, or None
     label_scope="auto",        # "auto" | "trial" | "subject"
     task_window=None,          # (tmin, tmax) in s for the main decoder; default = epochs' [max(tmin, 0), tmax]
-    pre_window=(-1.5, -0.2),   # P5 window; used only if the epochs span it
+    pre_window=(-1.5, -0.2),   # the locked P5 window or None; used only if the epochs span it
     line_freq=None,            # required if epochs.info["line_freq"] is None
 )
 
-ds = AuditDataset.from_arrays(
+ds = from_arrays(
     X, y, sfreq, ch_names, subject,           # X: (n_epochs, n_eeg, n_times), volts
     session=None, run=None, trial_index=None,
     aux=None,                                  # {"eog": (n, n_eog, n_times), "emg": (...)} or None
@@ -73,7 +73,7 @@ result = audit(
     random_state=20261216,
     probes="all",              # or a subset, e.g. ["P1", "P2", "P3"]
 )
-result.to_html("nullcheck-report.html")
+render_html(result, "nullcheck-report.html")   # from eeg_nullcheck import render_html (NC-37)
 result.to_json("nullcheck-report.json")
 ```
 
@@ -81,6 +81,8 @@ result.to_json("nullcheck-report.json")
 - `fit(X, y)` and `predict(X)`, where `X` is `(n_epochs, n_channels, n_times)` float64 in volts at 250 Hz.
 - NullCheck clones the estimator (`sklearn.base.clone`) for every fit, so it must be clonable.
 - It must accept any `n_times`, because P5 uses shorter windows. If a P5 or P6 fit raises, that probe is `SKIPPED`, with the exception text shown in the report.
+
+**Container (NC-38):** `from_epochs`/`from_arrays` live in `builders/` because `container.py` is Gate-2-locked. Both run the same epoch-local processing as §2.3 on each user epoch. Time 0 of the epochs is the cue. Unknown trial order stays unknown (P4 `SKIPPED (trial order unknown)`), and an invalid pre-window must be all-NaN (NC-20).
 
 **`from_epochs` caveat:** NullCheck cannot verify how user-supplied epochs were filtered before epoching. The report marks P5 provenance as `user-supplied epochs (filtering history unverified)`. The MOABB and BIDS builders (§2.3) control all processing themselves.
 
@@ -158,6 +160,7 @@ eeg-nullcheck run --moabb BNCI2014_001 --classes left_hand,right_hand [--subject
 eeg-nullcheck run --bids /data/ds004504 --task eyesclosed --label participants.tsv:Group \
                   --classes A,C --segment 2.0 [--estimator ts-lr|psd-lr] --out reports/ds004504/
 eeg-nullcheck demo        # runs the three locked demo configs in configs/demo/*.yaml
+eeg-nullcheck report nullcheck-report.json --out reports/x/   # re-render HTML + figures only (NC-36)
 ```
 
 Task name `eyesclosed`, verified Day 1 (snapshot `1.0.9`).
