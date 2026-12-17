@@ -1,0 +1,54 @@
+
+👋 Hello! This is openneuro-py 2026.9.1. Great to see you! 🤗
+
+   👉 Please report problems 🤯 and bugs 🪲 at
+      https://github.com/openneuro-py/openneuro-py/issues
+
+🌍 Preparing to download ds004504 …
+📥 Checking 8 files, downloading as needed (5 concurrent downloads). 
+
+Overall ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 24.0/24.0 MB 13.4 MB/s 0:00:00
+✅ Finished downloading ds004504 (downloaded 0 files and 0 B).
+ 
+🧠 Please enjoy your brains.
+ 
+/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/contextlib.py:116: RuntimeWarning: Did not find any events.tsv associated with sub-001_task-eyesclosed.
+
+The search strings were:
+/Users/macvxace/data/ds004504/sub-001/sub-001*events.tsv
+/Users/macvxace/data/ds004504/sub-001/eeg/sub-001*events.tsv
+/Users/macvxace/data/ds004504/sub-001/ses-*/sub-001_ses-**events.tsv
+/Users/macvxace/data/ds004504/sub-001/ses-*/eeg/sub-001_ses-**events.tsv
+  return func(*args, **kwds)
+/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/contextlib.py:116: RuntimeWarning: Unable to map the following column(s) to MNE:
+Gender: F
+Age: 57
+Group: A
+MMSE: 16
+  return func(*args, **kwds)
+snapshot id: ds004504:1.0.9   files: 359   total: 5.78 GB   (raw ≈ 2.83 GB, derivatives ≈ 2.95 GB)
+task names in *_eeg.set files: ['eyesclosed']
+
+$ openneuro-py download --dataset ds004504 --tag 1.0.9 --target-dir /Users/macvxace/data/ds004504 --include participants.tsv --include dataset_description.json --include participants.json --include sub-001
+
+participants.tsv columns: ['participant_id', 'Gender', 'Age', 'Group', 'MMSE']
+  participant_id Gender  Age Group  MMSE
+0        sub-001      F   57     A    16
+1        sub-002      F   78     A    22
+2        sub-003      M   70     A    14
+3        sub-004      F   67     A    20
+4        sub-005      M   70     A    22
+
+Group counts:
+Group
+A    36
+C    29
+F    23
+
+dataset_description.json: {
+    "ReferencesAndLinks": [
+        "Miltiadous, A., Tzimourta, K. D., Afrantou, T., Ioannidis, P., Grigoriadis, N., Tsalikakis, D. G., Angelidis, P., Tsipouras, M. G., Glavas, E., Giannakeas, N., & Tzallas, A. T. (2023). A Dataset of Scalp EEG Recordings of Alzheimer’s Disease, Frontotemporal Dementia and Healthy Subjects from Routine EEG. Data, 8(6), 95. doi: 10.3390/data8060095",
+        "Miltiadous, A., Gionanidis, E., Tzimourta, K. D., Giannakeas, N., & Tzallas, A. T. (2023). DICE-net: A Novel Convolution-Transformer Architecture for Alzheimer Detection in EEG Signals. IEEE Access, 1–1.
+
+mne-bids read OK: sub-001 task=eyesclosed sfreq=500.0 n_ch=19 types=['eeg'] line_freq=50.0 duration=600s annotations=0
+channels: ['Fp1', 'Fp2', 'F3', 'F4', 'C3', 'C4', 'P3', 'P4', 'O1', 'O2', 'F7', 'F8', 'T3', 'T4', 'T5', 'T6', 'Fz', 'Cz', 'Pz']

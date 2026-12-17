@@ -1,0 +1,64 @@
+== PyPI name availability (404 = free) ==
+  eeg-nullcheck    FREE
+  bci-nullcheck    FREE
+  nullcheck        TAKEN  v0.2.5  'Find look-ahead leaks by re-running your feature code on truncated history.'
+  eegnullcheck     FREE
+
+== GitHub repository search (unauthenticated: 10 req/min) ==
+
+-- 'eeg leakage'  (HTTP 200, total=122)
+  ★7     dkleeva/CD-PSIICOS                            pushed 2025-09-27  Toolbox for MEG/EEG connectivity estimation with task-informed leakage suppressi
+  ★6     YG-paaleee/eegauge                            pushed 2026-06-23  Honest dataset cards for public EEG/BCI datasets: leakage-aware baselines, chanc
+  ★5     am1dreaming/neural-interface-privacy-research pushed 2026-11-07  Open ML and cybersecurity research on identity leakage and privacy–utility trade
+  ★3     RM-28/multimodal-pain-assessment              pushed 2026-10-03  Deep Learning project that is a multimodal pain-type classification from EEG and
+  ★3     patapee-siri/bci-atcnet-vs-mini-atcnet        pushed 2026-10-31  ATCNet vs. lightweight Mini-ATCNet for motor imagery EEG classification on BCI C
+  ★3     visionbyangelic/generalizable-fatigue-detection-fatigueset-drozy pushed 2026-11-21  Does a fatigue model still work on people it has never seen? A leakage-controlle
+  ★2     aftab802/eeg-mi-leakage-benchmark             pushed 2026-11-12  Leakage-safe (L0) benchmark of CSP+CNN, EEGNet, 1D CNN and a four-class CNN on P
+  ★2     JOYJIT-06/LeakCheck                           pushed 2026-12-06  A leakage-aware benchmarking framework for evaluating validation strategies and 
+  ★2     igor688-hub/neurodiagnosis-eeg                pushed 2026-10-25  PTSD detection from one minute of 6-channel dry EEG. Leakage-free nested validat
+  ★2     OpenUploading/Synaptext                       pushed 2026-12-16  Brain-to-text decoding (EEG, MEG, fMRI): published methods re-run with their aut
+
+-- 'eeg shortcut'  (HTTP 200, total=10)
+  ★2     igor688-hub/neurodiagnosis-eeg                pushed 2026-10-25  PTSD detection from one minute of 6-channel dry EEG. Leakage-free nested validat
+  ★1     ssoufiene/shortcut_eeg                        pushed 2026-05-12  Subject Identity as a Shortcut in EEG Dementia Classification
+  ★1     neural-processing-lab/SimpleB2T               pushed 2026-10-01  Code for the paper "Removing Timing Shortcuts Improves Non-Invasive Brain-to-Tex
+  ★0     WeiranLiuDavid/eeg-acquisition-shortcut-reproducibility pushed 2026-07-27  Minimal reproducibility code for acquisition-setup shortcuts in EEG representati
+  ★0     kartic03/eeg-fm-shortcut-audit                pushed 2026-08-02  Preregistered, equivalence-tested protocol for auditing acquisition shortcuts in
+  ★0     ImSpxrsh/stew-shortcut-audit                  pushed 2026-12-07  Shortcut audit of EEG mental-workload decoding on the STEW dataset (ICPRAM 2027)
+  ★0     RyanYi1/snap                                  pushed 2017-03-25  Use EEG from Neurosky headset to execute keyboard shortcuts
+  ★0     roy056/iccit26-eeg-stimulus-structure-audit   pushed 2026-11-22  Frozen-result verification archive for ICCIT 2026 paper 2262: Auditing Stimulus-
+  ★0     jabarrick/physio-shortcut-audit               pushed 2026-11-11  Code and unit-level results for a preregistered semi-synthetic ground-truth test
+  ★0     ray2k0101-dollaryu/am-dgcn                    pushed 2026-10-18  Code & results reproducing every table and figure of a controlled study of AM-DG
+
+-- 'eeg data leakage'  (HTTP 200, total=24)
+  ★2     JOYJIT-06/LeakCheck                           pushed 2026-12-06  A leakage-aware benchmarking framework for evaluating validation strategies and 
+  ★1     R-Koda/splittrace                             pushed 2026-11-09  Trace data leakage through sample provenance. Metadata-first audits for EEG and 
+  ★1     mohamedsaadawy06/site-resilient-eeg-biomarkers pushed 2026-06-18  Code for "Explicit stochastic parameterization of alpha-frequency dynamics". Dem
+  ★1     wshuv-o/leakproof                             pushed 2026-12-03  🔍 Is your ML result real? Detects data leakage in evaluation (subject/session ov
+  ★0     2241314647/eeg-ml-leakage-checker             pushed 2026-06-12  Local EEG/BCI ML data leakage checker
+  ★0     kunalchevuri/eeg-connectivity-leakage-audit   pushed 2026-11-17  Data and code for the MLESP 2026 / IEEE BIBM 2026 paper auditing data leakage an
+  ★0     mateisorodoc/Quantifying-Data-Leakage-in-EEG-Emotion-Classification pushed 2026-08-11  
+  ★0     slindelow/neuroai-eeg-memory                  pushed 2026-10-23  Leakage-safe EEG subsequent-memory modeling with real PEERS data
+  ★0     MaryNeenuFrancis/TUAR-DataBuilder             pushed 2026-09-08  Leakage-safe, subject-independent EEG artifact-removal dataset builder for TUAR
+  ★0     ritzww/THESIS_Directed_Connectivity_and_Data_Leakage_In_EEG_Seizure_Detection pushed 2026-10-05  
+
+-- 'eeg confound decoding'  (HTTP 200, total=3)
+  ★2     coopylee1/ocular-confound-auditor             pushed 2026-09-13  Quantifying ocular confounds in EEG decoding without an eye tracker — the Ocular
+  ★0     franklinn1028/nta-eeg-mi                      pushed 2026-09-12  Left vs right fist decoding from scalp EEG (PhysioNet EEGMMIDB): a cross-subject
+  ★0     HassanSidd0946/Search-vs-Memorize-Correction  pushed 2026-09-04  Code and data diagnostics for 'A Mislabeled Contrast, Recovered: Diagnosing and 
+
+-- 'nullcheck'  (HTTP 200, total=62)
+  ★161   aligay/jsonuri                                pushed 2026-04-06  🌳 阿里剑鱼、iceluna、vanex 数据操作底层库，使用O(n) 复杂度回溯祖先节点
+  ★2     imguilherme/nullchecker                       pushed 2018-09-14  JavaScript library to avoid tedious null-check validations
+  ★2     MeilCli/NullCheck                             pushed 2020-12-13  This repository is research for C#'s null check benchmark
+  ★1     wyattscarpenter/nullchecker                   pushed 2022-12-15  
+  ★1     noctisyounis/NullChecker                      pushed 2022-01-06  
+  ★1     waheed006/NullCheckPoint                      pushed 2023-01-26  
+  ★1     mklimpel/Nullchecker.jl                       pushed 2026-08-16  A Julia package with an implementation of the Nullchecker algorithm.
+  ★1     segfaultx/naas                                pushed 2026-12-15  Nullchecking as a service - rust edition
+  ★1     RimuruDev/Unity-NullCheckExtensions           pushed 2023-11-13   Null Check Extension for Fluent Interfaces - Это расширение для C# предназначен
+  ★0     dodatw/nullable_check                         pushed 2023-09-19  dcm nullcheck
+
+PyPI has no keyword-search API. Open these in a browser and paste what you find:
+   https://pypi.org/search/?q=eeg+leakage
+   https://pypi.org/search/?q=eeg+shortcut
