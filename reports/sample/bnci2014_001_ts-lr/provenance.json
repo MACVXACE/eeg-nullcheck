@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "eeg-nullcheck",
+    "report",
+    "results/gate2/bnci2014_001_ts-lr.json",
+    "--out",
+    "reports/sample/bnci2014_001_ts-lr"
+  ],
+  "git_sha": "514d122fec68ee23592a36c6b761526269a651ea (uncommitted changes)",
+  "packages": {
+    "matplotlib": "3.11.2",
+    "mne": "1.13.2",
+    "mne-bids": "0.21.0",
+    "moabb": "1.7.2",
+    "numpy": "2.5.5",
+    "pyriemann": "0.12",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1"
+  },
+  "rendered_from": "results/gate2/bnci2014_001_ts-lr.json",
+  "started": "2026-12-17T18:36:56+00:00"
+}
