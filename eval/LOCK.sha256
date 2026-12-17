@@ -1,0 +1,6 @@
+# gate: 1
+452065f02fdca79fbd6afd76c54d68bad869125ec98c0b32ea2c9b760cd46fa2  src/eeg_nullcheck/core/__init__.py
+d4b8fd9615dc2dcb94c6c790b32026df23085dc6a58b31dbc84ea62439f9c5f8  src/eeg_nullcheck/core/locked.yaml
+f23db6466255246c8e6d2f71cc145916456ce087268fc52b42e3901b56fbea3e  src/eeg_nullcheck/core/splits.py
+e4ff1f1ab698278fd2ef54f655779e8daa5815f757c5f16a9598bf1ce9e3a981  src/eeg_nullcheck/core/stats.py
+54b82c281e5fb8a6fdfe0f63883a93f12ecc1a6c8c93257e69ba06d926900f4c  src/eeg_nullcheck/core/verdicts.py
