@@ -18,6 +18,7 @@ from eeg_nullcheck.core import verdicts
 from eeg_nullcheck.core.stats import derive_int_seed, make_rng, p_value, permute_labels_by_subject
 from eeg_nullcheck.pipelines import make_lr, make_psd_lr
 from eeg_nullcheck.probes.context import AuditContext
+from eeg_nullcheck.probes.engine import aligned
 from eeg_nullcheck.probes.result import ProbeResult
 from eeg_nullcheck.probes.scoring import count_table, score
 
@@ -26,8 +27,8 @@ def _identity_fold(f_tr: Any, f_te: Any, subj_tr: NDArray[Any], seed: int) -> tu
     model = make_pipeline(StandardScaler(), make_lr(seed))
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always", ConvergenceWarning)
-        model.fit(f_tr, subj_tr)
-        pred = model.predict(f_te)
+        model.fit(aligned(f_tr), subj_tr)
+        pred = model.predict(aligned(f_te))
     return np.asarray(pred), sum(1 for w in caught if issubclass(w.category, ConvergenceWarning))
 
 

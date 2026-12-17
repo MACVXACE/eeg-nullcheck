@@ -35,3 +35,46 @@
   - `test_no_synthetic.py` fails with exactly the 3 proposed R2 entries in `core/stats.py`, as intended until the owner allowlists them;
   - real-data tests fail with `MissingDataError` (the sandbox has no network access to the data). This confirms the offline guard (NC-17): no silent download.
 - Not run in the sandbox (needs the data machine): `tests/realdata`, `scripts/gate1_timing.py`, `scripts/gate1_packet.py`.
+
+## 2026-12-17 — Gate-1 review follow-ups NC-34, NC-35 (docs only)
+
+- **NC-34 (correction of the Day-1 entry above).** moabb 1.7.2 downloads Lee2019_MI from GigaDB on Wasabi S3
+  (`moabb/datasets/Lee2019.py`: `Lee2019_URL = "https://s3.ap-northeast-1.wasabisys.com/gigadb-datasets/live/pub/10.5524/100001_101000/100542/"`).
+  `nemar_id = "nm000338"` is a metadata attribute only. The Day-1 line "from NEMAR nm000338 v1.0.5" is wrong.
+  Fixed in `docs/DATA_LICENSES.md`; the SPEC §6 fix is an owner patch (SPEC is locked).
+- **NC-35 (D-C contingency, pre-registered before any D-C demo run):** *If by Day 8 (Dec 24) fewer than 10 of
+  Lee subjects 1–10 load and pass the manifest check, D-C runs on exactly those that do, listed in RUNLOG before
+  the run. H5 stays exploratory and the report states the deviation.* The only Lee2019 result so far is the
+  exploratory subject-1 audit in the Gate-2 packet, which is not the D-C demo.
+
+## 2026-12-17 — Gate-2 blockers (branch `gate2-blockers`; owner Mac, macOS arm64, Python 3.15.2, 8 GB)
+
+- **Blocker 1: n_jobs drift in `P6/eeg_high` null (test_audit_real).** Root cause is buffer alignment, not
+  threading. Accelerate's lbfgs result depends on the input address. Parent-process fold features are
+  page-aligned; joblib memmaps them at 16 bytes (`joblib.numpy_pickle.NUMPY_ARRAY_ALIGNMENT_BYTES = 16`).
+  A misaligned copy *in the parent* reproduces the loky value for perm 81. Offsets 64/128 past a page
+  boundary change it; offset 4096 does not.
+  - Fix: `probes.engine.aligned()` gives every supervised fit (`_fit_predict_tail`, P3 `_identity_fold`)
+    page-aligned (16384 B) inputs, copying only when needed. No backend change (loky kept): Python 3.15 here
+    is a GIL build with `sys.flags.context_aware_warnings == 0`, so `warnings.catch_warnings` is not
+    thread-safe and `prefer="threads"` would make ConvergenceWarning counts unreliable.
+  - New real-data test `test_tail_fit_ignores_buffer_alignment` (perms 0 and 81 at offsets 16/48/128).
+    Negative control: with `aligned` disabled it fails at (16, 81).
+  - Also checked on full D-A (ds004504 A vs C, 26888 epochs): P6 eeg_high null for perms 0–3 is
+    bit-identical between n_jobs=1 and n_jobs=4, so Accelerate's thread count (capped in loky workers) does
+    not change results. Scratch diagnostic, not a result: no score from it is cited.
+- **Blocker 2: memory on 8 GB.** `Engine._l1` caches only the final prefix output (covariances / PSD), not
+  the band-passed signal. The swap came from transients of whole-array `EpochBandpass` / `LogPSD` calls.
+  Measured on the 10-subject D-A subset: peak transient over the input size was 1.7x (ts-lr prefix),
+  5.4x (psd-lr prefix) and 2.6x (P6 LogPSD).
+  - Fix: L1 is computed in chunks of `L1_CHUNK = 2048` epochs, a multiple that keeps every epoch's offset
+    mod 16384 unchanged. It is bit-identical to one whole-array call on the D-A subset and on BNCI 1–9 (new
+    test `test_l1_chunked_equals_whole_array`, RAM, disk-write and disk-read paths). With `cache_dir` set,
+    L1 is written straight to `.npy` and held as a read-only memmap.
+- `scripts/gate2_packet.py`: the D-A projection times a batch of max(2, n_jobs) permutations under n_jobs
+  and projects ceil(n_perm / batch) × batch wall time. The old formula divided an already-parallel time by
+  n_jobs again. P6's own tail fit is timed (the old formula used the ts-lr tail). `n_perm` comes from
+  `locked.yaml`, P3 identity runs ceil(k / n_jobs) rounds, and the default `--n-jobs` is
+  min(4, cpu_count // 2).
+- Checks: `pytest -q` 86 passed (0 failed, 0 skipped); `ruff check src tests scripts` clean;
+  `mypy --strict src/` clean (28 files). `core/**`, the allowlist, the AST gate and `LOCK.sha256` are untouched.
