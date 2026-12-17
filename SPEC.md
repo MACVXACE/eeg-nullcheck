@@ -321,7 +321,7 @@ Task name `eyesclosed`, verified Day 1 (snapshot `1.0.9`).
 |---|---|---|---|---|
 | D-A | OpenNeuro **ds004504**, Miltiadous et al. 2023 (CC0; 36 Alzheimer's, 23 frontotemporal dementia, 29 control; 19-channel resting state, 500 Hz) | `openneuro-py`, snapshot **`1.0.9`**, raw only (`--exclude derivatives`) | A vs C, 2.0 s segments, `label_scope = "subject"` | Expected RED case. The same phenomenon is already shown in prior work (`docs/PRIOR_ART.md`); D-A is a demonstration, not a discovery |
 | D-B | `BNCI2014_001` (CC-BY-ND-4.0 per MOABB) | MOABB | left vs right, cue + [0.5, 2.5] s | Expected mostly GREEN; P6 = EOG |
-| D-C | `Lee2019_MI(train_run=True, test_run=True)`, **subjects 1–10** (CC0-1.0 per DataCite DOI 10.5524/100542) | MOABB (served from NEMAR nm000338 v1.0.5) | left vs right, cue + [0.5, 2.5] s | Exploratory; P6 = EMG |
+| D-C | `Lee2019_MI(train_run=True, test_run=True)`, **subjects 1–10** (CC0-1.0 per DataCite DOI 10.5524/100542) | MOABB 1.7.2 (GigaDB `.mat` files from Wasabi S3 via `Lee2019_URL`; `nemar_id` nm000338 is metadata only, NC-34) | left vs right, cue + [0.5, 2.5] s | Exploratory; P6 = EMG |
 
 **Hypotheses.** Each can fail. Failures are reported, never removed.
 - **H1:** On D-A with `psd-lr`, P2 is RED (gap ≥ 10 pp, CI lower bound > 0).
@@ -330,7 +330,9 @@ Task name `eyesclosed`, verified Day 1 (snapshot `1.0.9`).
 - **H4 (exploratory, no direction):** P6 on D-B (EOG) and D-C (EMG).
 - **H5 (exploratory):** P2 gap on D-C (naive vs cross-session).
 
-**D-C scope (pre-registered Day 1, NC-15):** subjects 1–10 only. Reason: moabb 1.7.2 pulls Lee2019 from NEMAR at about 1.14 GB per subject, against ~47 GiB of free disk. Recorded before any result was computed. Nothing else is subsetted.
+**D-C scope (pre-registered Day 1, NC-15):** subjects 1–10 only. Reason: moabb 1.7.2 pulls Lee2019 from GigaDB (Wasabi S3, `Lee2019_URL`) at about 1.14 GB per subject, against ~47 GiB of free disk. Recorded before any result was computed. Nothing else is subsetted.
+
+**D-C contingency (pre-registered Dec 17 2026, NC-35):** if by Day 8 (Dec 24) fewer than 10 of Lee subjects 1–10 load and pass the manifest check, D-C runs on exactly those that do, listed in RUNLOG before the run. H5 stays exploratory and the report states the deviation.
 
 ## 7. Sanity gates (blocking, on real data)
 
@@ -450,3 +452,5 @@ docs/{TICKETS.md,ORACLE_CHANGELOG.md,THRESHOLDS.md,LIMITATIONS.md,DATA_LICENSES.
 | NC-08 (found) | Lee2019 has 4 EMG and no EOG; BNCI2014_001 has 3 EOG. P6 families differ per dataset |
 | NC-09 (found) | `Lee2019_MI()` defaults to `test_run=False`; the builder passes `test_run=True` |
 | NC-10 … NC-24 | Day-2 owner patches and findings. Full list with status: `docs/TICKETS.md` |
+| NC-34 | Lee2019 source corrected: GigaDB via Wasabi S3 (`Lee2019_URL`), not NEMAR; `nm000338` is metadata only |
+| NC-35 | D-C contingency pre-registered (§6) |
