@@ -23,6 +23,9 @@ dependencies = [
   "matplotlib>=3.9",
 ]
 
+[project.scripts]
+eeg-nullcheck = "eeg_nullcheck.cli:main"
+
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13", "types-PyYAML", "pandas-stubs"]
 

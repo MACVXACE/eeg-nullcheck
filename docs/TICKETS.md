@@ -18,3 +18,6 @@
 | NC-22 | Found Day 2 | Prior art: leakproof covers P1/P2; Wang et al. cover the identity-shortcut idea. Positioning narrowed | Done: `docs/PRIOR_ART.md`; owner reads `splittrace` + the ocular auditor |
 | NC-23 | Found Day 2 | `scripts/download.py --subjects` applies to every listed dataset. Run BNCI and Lee separately | Documented (Day-2 commands) |
 | NC-24 | Found Day 2 | ds004504 full container is ~2 GB float64 (estimate: ~26k segments × 19 ch × 500). Measured by gate1_timing | Open: check at Gate 1 |
+| NC-36 | Gate 3 (owner-approved Dec 17) | CLI `eeg-nullcheck report <json> --out DIR`: re-renders HTML + figures from an existing nullcheck-report.json; computes nothing. SPEC §2.5 gains this line (owner patch) | Done: `cli.py`; tests `test_cli_report_rerenders_existing_json` |
+| NC-37 | Found Gate 3 | SPEC §2.1 shows `result.to_html(...)`, but `AuditResult` (`probes/result.py`) is Gate-2-locked and has no such method. The public call is `render_html(result, path)`. SPEC §2.1 owner patch | Done: `report/html.py`; SPEC patch pending owner |
+| NC-38 | Found Gate 3 | SPEC §2.1 `AuditDataset.from_epochs` / `from_arrays` would need `container.py` (Gate-2-locked). Proposed: functions in `builders/{epochs,arrays}.py` (SPEC §11 layout), exported as `from_epochs` / `from_arrays` | Open: owner decision before Day 7 API work |

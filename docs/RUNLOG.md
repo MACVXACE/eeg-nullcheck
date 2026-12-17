@@ -93,3 +93,26 @@
 - loky printed its "A worker stopped while some jobs were given to the executor" UserWarning: its memory-leak
   guard recycles workers between tasks. Results are unaffected, because every task is self-contained and
   seeded by k (n_jobs parity is tested). It was not suppressed.
+
+## 2026-12-17/18 — Day 6–7: report, figures, CLI (branch `gate3-report-cli`, on Gate-2 lock `ee17f3f`)
+
+- Added:
+  - `report/{html,json,figures}.py`: single-file HTML (inline CSS/SVG, no JS, ≤ 5 MB), schema-1.0 JSON
+    read/validate, SVG + 300-dpi PNG figures;
+  - `cli.py`: `run`, `demo` as SPEC §2.5, plus `report` (NC-36, owner-approved);
+  - console script `eeg-nullcheck`; public exports `render_html`, `load_report`, `save_figures`, `write_json`.
+  - No locked file touched. No new RNG call site, no new dependency (matplotlib was already pinned). No new
+    CLI flags beyond SPEC §2.5.
+- Determinism: every input is canonicalised through sorted-key JSON, the same form as `AuditResult.to_json`,
+  so an in-memory result and its JSON file render byte-identical HTML. SVGs use a fixed hash salt and no
+  date metadata.
+- Tests:
+  - `tests/unit/test_cli_unit.py` (7): parsing, demo plan from the real `configs/demo`;
+  - `tests/realdata/test_report_real.py` (11): renders `results/gate2/bnci2014_001_{ts-lr,psd-lr}.json`;
+    CLI `report`; CLI `run` on real BNCI2014_001 subject 1 (psd-lr); NC-E009 on an unverified dataset.
+  - No D-A audit was run.
+  - Not covered by real data until D-A runs: the P3 Identity-Lookup panel (bars, lookup null, subject
+    confusion heatmap / top-k table). No real subject-level result exists yet.
+- Checks: `pytest -q` 104 passed (0 failed, 0 skipped); `ruff check src tests scripts` clean;
+  `mypy --strict src/` clean (33 files).
+- Tickets NC-36–NC-38 in `docs/TICKETS.md`. SPEC §2.1 / §2.5 owner patch: NC-36, NC-37.
