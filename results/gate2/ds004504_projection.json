@@ -1,0 +1,29 @@
+{
+  "build_s": 106.23429041599593,
+  "n_epochs": 26888,
+  "n_jobs": 4,
+  "n_perm": 200,
+  "ts-lr": {
+    "prep_l1_l2_s": 105.71690029100137,
+    "tail_fit_1fold_s": 0.319090832999791,
+    "identity_fit_1fold_s": 2.756339792002109,
+    "p6_prep_s": 15.118079209001735,
+    "p6_tail_fit_1fold_s": 41.0469563749939,
+    "p6_perm_batch_size": 4,
+    "p6_perm_batch_wall_s": 568.2267491250022,
+    "p6_perm_amortized_s": 142.05668728125056,
+    "projected_total_min": 480.8637950971681
+  },
+  "psd-lr": {
+    "prep_l1_l2_s": 29.706182041998545,
+    "tail_fit_1fold_s": 5.863102750001417,
+    "identity_fit_1fold_s": 58.616396541998256,
+    "p6_prep_s": 11.023235916996782,
+    "p6_tail_fit_1fold_s": 26.61625295900012,
+    "p6_perm_batch_size": 4,
+    "p6_perm_batch_wall_s": 529.2783225410021,
+    "p6_perm_amortized_s": 132.31958063525053,
+    "projected_total_min": 447.3882802071685
+  },
+  "peak_rss_main_process_gb": 2.91282944
+}

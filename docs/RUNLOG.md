@@ -78,3 +78,18 @@
   min(4, cpu_count // 2).
 - Checks: `pytest -q` 86 passed (0 failed, 0 skipped); `ruff check src tests scripts` clean;
   `mypy --strict src/` clean (28 files). `core/**`, the allowlist, the AST gate and `LOCK.sha256` are untouched.
+
+## 2026-12-17 — Gate-2 packet regenerated at `fd9a2be`
+
+- Command: `PATH=.venv/bin:$PATH caffeinate -i .venv/bin/python scripts/gate2_packet.py --n-jobs 4` (~67 min).
+  Output: `docs/GATE_2_PACKET.md`, `results/gate2/*.json`, `results/gate2/realdata_junit.xml`.
+- Checks: unit, real-data (31 testcases, 0 failed or skipped, `realdata_junit.xml`), AST gate, oracle lock,
+  ruff, mypy strict: all PASS. S1–S6: all PASS.
+- Locked audits at n_jobs=4 (`results/gate2/bnci2014_001_{ts-lr,psd-lr}.json`, `lee2019_mi_s1_ts-lr.json`):
+  0 ConvergenceWarnings in every probe. The verdict states are those in the packet tables.
+- D-A projection (`results/gate2/ds004504_projection.json`): `projected_total_min` 480.9 (ts-lr) and 447.4
+  (psd-lr). P6 eeg_high permutation batch of 4 under 4 workers: 568.2 s / 529.3 s wall. Parent-process peak
+  RSS 2.91 GB. The machine was swapping during the run (other apps included), so these are upper-end timings.
+- loky printed its "A worker stopped while some jobs were given to the executor" UserWarning: its memory-leak
+  guard recycles workers between tasks. Results are unaffected, because every task is self-contained and
+  seeded by k (n_jobs parity is tested). It was not suppressed.
