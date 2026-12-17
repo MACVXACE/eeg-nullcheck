@@ -8,11 +8,13 @@ from eeg_nullcheck.api import (  # after __version__: submodules read it during 
     audit,
     build_bids,
     build_moabb,
+    from_arrays,
+    from_epochs,
     load_report,
     render_html,
     save_figures,
     write_json,
 )
 
-__all__ = ["AuditDataset", "AuditResult", "__version__", "audit", "build_bids", "build_moabb", "load_report",
-           "render_html", "save_figures", "write_json"]
+__all__ = ["AuditDataset", "AuditResult", "__version__", "audit", "build_bids", "build_moabb", "from_arrays",
+           "from_epochs", "load_report", "render_html", "save_figures", "write_json"]

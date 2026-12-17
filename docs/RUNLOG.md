@@ -116,3 +116,24 @@
 - Checks: `pytest -q` 104 passed (0 failed, 0 skipped); `ruff check src tests scripts` clean;
   `mypy --strict src/` clean (33 files).
 - Tickets NC-36–NC-38 in `docs/TICKETS.md`. SPEC §2.1 / §2.5 owner patch: NC-36, NC-37.
+
+## 2026-12-18 — Day 7: `from_epochs` / `from_arrays` (NC-38, owner-approved), branch `gate3-report-cli`
+
+- Added `builders/arrays.py` (`from_arrays`, shared `assemble` validation) and `builders/epochs.py`
+  (`from_epochs`, `window_indices`). Both are exported from `eeg_nullcheck`. `container.py` stays locked
+  and unchanged.
+  - Each user epoch goes through the locked epoch-local `dsp.prepare_epoch`. No MNE filter/resample call
+    (AST gate R5 passes).
+  - `pre_window` accepts only the locked P5 window or None.
+  - Unknown trial order stays -1, so P4 reports "trial order unknown".
+  - Invalid pre-windows must be all-NaN (NC-20).
+  - NC-E004/E007/E008 are raised where they apply.
+- Real-data tests (`tests/realdata/test_from_epochs_arrays.py`, 22):
+  - `mne.Epochs` cut from the real BNCI2014_001 s1 MOABB raws (cue-anchored, no baseline, no filter), and
+    NumPy arrays sliced from them. Both reproduce `build_moabb`'s container bit-for-bit (EEG, EOG, P5
+    windows, labels, metadata). P1/P4 audit results are identical.
+  - 16 error paths, on real arrays with a field removed or altered.
+  - Unit: `test_window_indices.py` (4), integer window arithmetic only.
+- Checks: `pytest -q` 130 passed (0 failed, 0 skipped); ruff clean; `mypy --strict src/` clean (35 files).
+- SPEC §2.1 owner patch for NC-38: `scratchpad/SPEC_NC38.patch`. It applies before or after the NC-36/37
+  patch.
