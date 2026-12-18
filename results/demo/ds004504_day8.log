@@ -1,0 +1,71 @@
+start 2026-12-18T09:15:40Z at a67bcec510f9915cacdbb9d2b42b09f959dab0fd
+[psd-lr] start 2026-12-18T09:15:40Z
+reports/demo/ds004504/psd-lr/nullcheck-report.json
+reports/demo/ds004504/psd-lr/nullcheck-report.html
+reports/demo/ds004504/psd-lr/figures/p1_shared_units.svg
+reports/demo/ds004504/psd-lr/figures/p1_shared_units.png
+reports/demo/ds004504/psd-lr/figures/p2_headline_vs_honest.svg
+reports/demo/ds004504/psd-lr/figures/p2_headline_vs_honest.png
+reports/demo/ds004504/psd-lr/figures/p3_identity_lookup.svg
+reports/demo/ds004504/psd-lr/figures/p3_identity_lookup.png
+reports/demo/ds004504/psd-lr/figures/p3_lookup_null.svg
+reports/demo/ds004504/psd-lr/figures/p3_lookup_null.png
+reports/demo/ds004504/psd-lr/figures/p3_subject_confusion.svg
+reports/demo/ds004504/psd-lr/figures/p3_subject_confusion.png
+reports/demo/ds004504/psd-lr/figures/p6_eeg_high_null.svg
+reports/demo/ds004504/psd-lr/figures/p6_eeg_high_null.png
+reports/demo/ds004504/psd-lr/provenance.json
+    13937.58 real     12600.69 user       306.77 sys
+          3300687872  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            11948449  page reclaims
+               12612  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+              158629  voluntary context switches
+            13933622  involuntary context switches
+      31429107562869  instructions retired
+      21490581194123  cycles elapsed
+          7061821176  peak memory footprint
+[psd-lr] done 2026-12-18T13:07:58Z
+[ts-lr] start 2026-12-18T13:07:58Z
+reports/demo/ds004504/ts-lr/nullcheck-report.json
+reports/demo/ds004504/ts-lr/nullcheck-report.html
+reports/demo/ds004504/ts-lr/figures/p1_shared_units.svg
+reports/demo/ds004504/ts-lr/figures/p1_shared_units.png
+reports/demo/ds004504/ts-lr/figures/p2_headline_vs_honest.svg
+reports/demo/ds004504/ts-lr/figures/p2_headline_vs_honest.png
+reports/demo/ds004504/ts-lr/figures/p3_identity_lookup.svg
+reports/demo/ds004504/ts-lr/figures/p3_identity_lookup.png
+reports/demo/ds004504/ts-lr/figures/p3_lookup_null.svg
+reports/demo/ds004504/ts-lr/figures/p3_lookup_null.png
+reports/demo/ds004504/ts-lr/figures/p3_subject_confusion.svg
+reports/demo/ds004504/ts-lr/figures/p3_subject_confusion.png
+reports/demo/ds004504/ts-lr/figures/p6_eeg_high_null.svg
+reports/demo/ds004504/ts-lr/figures/p6_eeg_high_null.png
+reports/demo/ds004504/ts-lr/provenance.json
+    23773.64 real     17027.67 user       615.76 sys
+          2704146432  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            14474996  page reclaims
+               18387  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+              118707  voluntary context switches
+            51742028  involuntary context switches
+      32398023422973  instructions retired
+      33350253853999  cycles elapsed
+          7038080688  peak memory footprint
+[ts-lr] done 2026-12-18T19:44:12Z
