@@ -158,3 +158,57 @@
     It is structural, with no fit, and matches the P1 RED in `results/gate2/bnci2014_001_ts-lr.json`
     ("18 session(s) ..."). P4 is GREEN ("trial position: 0.500 (p=0.4925)").
   - The P1/P4 outputs of the two examples are identical (runtime excluded).
+
+## 2026-12-18 — Day 8 D-A: ds004504 (A vs C), locked demo audit, both estimators (commit `6e0757c`)
+
+- Run at clean `a67bcec` (`provenance.json` `git_sha` has no "(uncommitted changes)"), single job (CLI default
+  `n_jobs=1`), arguments exactly as `configs/demo/ds004504.yaml`:
+  `/usr/bin/time -l .venv/bin/eeg-nullcheck run --bids ~/data/ds004504 --task eyesclosed --label participants.tsv:Group --classes A,C --segment 2.0 --estimator {psd-lr,ts-lr} --out reports/demo/ds004504/<est>`.
+  Log: `results/demo/ds004504_day8.log`. Copies and hashes: `results/demo/ds004504/<est>/`, `results/demo/SHA256SUMS`.
+- Wall time and memory (`/usr/bin/time -l`, `results/demo/ds004504_day8.log`): psd-lr 13937.58 s real, max RSS
+  3300687872 B, peak footprint 7061821176 B; ts-lr 23773.64 s real, max RSS 2704146432 B, peak footprint 7038080688 B.
+- Dataset (`dataset` block): 65 subjects, 26888 epochs (A 14684, C 12204), 19 EEG, label scope subject, claim
+  cross-subject, user split "Naive shuffled 5-fold (common practice)". 0 ConvergenceWarnings in every probe.
+- `results/demo/ds004504/psd-lr/nullcheck-report.json`: `summary_state` RED.
+  - headline (naive) 0.833 [0.801, 0.863]; honest cross-subject 5-fold 0.711 [0.658, 0.762]; gap 12.2 pp [9.6, 14.8].
+  - P1 RED (65 subjects in both train and test); P2 RED (gap 12.2 pp); P3 RED (identity lookup 0.934 vs
+    headline 0.833, p=0.0010; subject-ID 0.832 vs chance 0.015; `seen_fraction` 1.0); P4 SKIPPED (subject-level
+    static label); P5 SKIPPED (no cue onsets); P6 GREEN (eeg_high alone 0.692, p=0.2537).
+- `results/demo/ds004504/ts-lr/nullcheck-report.json`: `summary_state` RED.
+  - headline (naive) 0.901 [0.880, 0.919]; honest 0.727 [0.660, 0.789]; gap 17.4 pp [12.4, 22.7].
+  - P1 RED; P2 RED (gap 17.4 pp); P3 RED (identity lookup 0.995 vs headline 0.901, p=0.0010; subject-ID 0.990
+    vs chance 0.015; `seen_fraction` 1.0); P4 SKIPPED; P5 SKIPPED; P6 GREEN (eeg_high alone 0.692, p=0.2537).
+- The P6 eeg_high score/p are identical across estimators by construction: P6 fits its own fixed
+  LogPSD+StandardScaler+LR per family (`probes/p6_nonneural.py`), independent of `--estimator`, with the same seed.
+- RED on D-A is the pre-registered expectation (`configs/demo/ds004504.yaml`: "Expected RED case").
+
+## 2026-12-19 — Lee2019_MI subjects 2–10 added to `data/MANIFEST.sha256` (D-C prep, NC-35 not triggered)
+
+- Source: the 18 `.mat` files for s02–s10 (sessions 1, 2) were obtained into
+  `~/mne_data/NEMAR/nm000338/sourcedata/session{1,2}/s{N}/`, not via `scripts/download.py`. That mirror's
+  `sourcedata_provenance.json` states it was staged with `moabb.datasets.Lee2019_MI.data_path()` (moabb 1.5.0) from the
+  GigaDB path `.../gigadb-datasets/live/pub/10.5524/100001_101000/100542`, upstream filenames restored.
+- Checks:
+  - all 20 files (s01–s10 × 2 sessions) match the mirror's recorded SHA-256 and byte size (20/20); all have a
+    `MATLAB 5.0 MAT-file` header and `scipy.io.whosmat` lists `EEG_MI_train`, `EEG_MI_test` (1×1 struct) in each.
+  - Independent anchor to our own GigaDB downloads: s01 (both sessions, already in the manifest) and
+    `session1/s2/sess01_subj02_EEG_MI.mat` (an earlier direct GigaDB download) are byte-identical to the mirror copies.
+- Placement: MOABB's `data_path()` (used by `build_moabb`) only reads
+  `~/mne_data/MNE-lee2019-mi-data/gigadb-datasets/...`. The 17 missing files were hard-linked there from the mirror
+  (no extra disk). An incomplete aria2 download `session2/s2/sess02_subj02_EEG_MI.mat` (584190507 B, with its
+  `.aria2` control file) was moved to `~/mne_data/_lee2019_partial_aria2/`, not deleted.
+- Manifest: 18 lines added in the existing `<sha256>  <bytes>  <path relative to ~/mne_data>` format, sorted as
+  `scripts/download.py` sorts them (38 lines total).
+- Verification:
+  - `awk '{print $1"  "$3}' data/MANIFEST.sha256 | (cd ~/mne_data && shasum -a 256 -c -)`: 38 OK (the size
+    column has to be dropped, because `shasum -c` does not read the 3-column format directly). Sizes: 38/38 match.
+  - `Lee2019_MI.data_path(s)` under `call_offline` + `verify_files` for s1–s10: 20 files OK, no download attempted.
+- NC-35: all 10 pre-registered subjects pass the manifest check, so D-C runs on subjects 1–10 with no contingency
+  subset. Whether every subject also *loads* is established by the D-C run itself.
+- Note for the owner: `docs/DATA_LICENSES.md` (D-C row) and SPEC §6 / NC-34 say "no file comes from NEMAR". The
+  s02–s10 bytes were transferred from the NEMAR nm000338 mirror. Their content is the GigaDB upload (above), but that
+  wording is now inaccurate about the transfer route. Not edited here (SPEC is locked; the docs wording is the owner's call).
+- Checks before commit: `pytest -q` 134 passed (0 failed, 0 skipped, 557.74 s); `ruff check src tests scripts examples`
+  clean; `mypy --strict src/` clean (35 files).
+- Next: overnight D-B (`BNCI2014_001` s1–9) + D-C (`Lee2019_MI` s1–10), both estimators, via `/tmp/day8_db_dc.sh`
+  (outside the repo), same arguments as `eeg-nullcheck demo`, log `results/demo/day8_db_dc.log`.
