@@ -339,3 +339,12 @@
 - Checks: `.venv/bin/pytest -q`: 137 passed (0 failed, 0 skipped), 292 warnings, 502.23 s. ruff clean. mypy --strict
   clean. No code, locked file or metric changed.
 - Stop: awaiting owner review of Q1–Q12.
+
+## 2026-12-19 — NC-V2-001: owner sign-off Q1–Q12; remaining verdict-table card fixtures
+
+- Owner decisions Q1–Q12 recorded in `docs/V2_FM_PLAN.md` §10.
+- Added fixtures (byte-exact copies of the 2026-12-19T08:00:59Z fetch; no new network access):
+  `EEGX@c5920117ed3b`, `samba-2s-pretrained@8bec15ce19c3`, `Labram@014817361085` and `REVE@8d9dc98c5a90` (the 4 remaining
+  cards in the plan's §2.5 verdict table), plus `biot-pretrained-shhs-prest-18chs@499cd87f693b`, the `base_model` parent
+  of `biot-pretrained-six-datasets-18chs`, which P7 must resolve offline. `tests/fixtures/hf_cards/SHA256SUMS` was
+  regenerated: 15 cards, 30 files, `shasum -a 256 -c`: 30 OK.

@@ -782,3 +782,22 @@ runs:
    written but **not run** until Q1 is answered.
 4. **V2 pre-registration packet (§5.6):** owner sign-off.
 5. **C:** census on Tier 1. **D:** `action.yml`, then the RFC drafts.
+
+---
+
+## 10. Owner sign-off (Varun Bajpai, 2026-12-19, in session)
+
+| Q | Decision |
+|---|---|
+| Q1 | The owner runs GPU extraction by hand (Colab/Kaggle). CLAUDE.md §9 is **not** widened. README fetches use the §2.1 SHA sandwich |
+| Q2 | Approved (`5faa533`). The remaining verdict-table cards are committed so that the 42-check matrix runs fully offline. Also committed: `biot-pretrained-shhs-prest-18chs`, the `base_model` parent of the BIOT six-dataset card, which P7 resolves offline |
+| Q3 | No speculative aliases. The alias map holds only observed card entries and official OpenNeuro/MOABB/NEMAR ids. `BCIC-IV-2a` is not added |
+| Q4 | Accepted. Dataset-level overlap stays RED in v2. Subject, session and validation notes are printed verbatim |
+| Q5 | Accepted. P7 is a separate panel and appears in the census only. The locked v1.0 `summary_state` (P1–P6) is unchanged |
+| Q6 | Yes: a dedicated P3-only `fit_scope="pooled"` diagnostic on D-B/D-C defines ESFR there. It is recorded as a pooled representation diagnostic and never mixed into the within-subject headline |
+| Q7 | Accepted. ESFR is context-only, with no post-hoc thresholds |
+| Q8 | Yes. The v2 harness may import the locked `engine._perm_one` for live per-permutation progress, provided the bit-identical regression test against locked `audit()` passes |
+| Q9 | Yes. The P6 cache key adds `family`, the locked-oracle hash and the numeric-library versions |
+| Q10 | Hard `n_jobs=1` on machines with < 16 GiB. No `--allow-parallel` flag |
+| Q11 | Approved. NC-E013–E017 are implemented in code and tests. The SPEC §2.4 rows are an owner edit |
+| Q12 | Tier-2 datasets are deferred until Steps 1–3 are green on D-A/D-B/D-C |
