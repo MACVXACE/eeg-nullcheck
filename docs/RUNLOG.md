@@ -212,3 +212,61 @@
   clean; `mypy --strict src/` clean (35 files).
 - Next: overnight D-B (`BNCI2014_001` s1–9) + D-C (`Lee2019_MI` s1–10), both estimators, via `/tmp/day8_db_dc.sh`
   (outside the repo), same arguments as `eeg-nullcheck demo`, log `results/demo/day8_db_dc.log`.
+
+## 2026-12-18 — Day 8 D-B (`BNCI2014_001` s1–9) and D-C (`Lee2019_MI` s1–10), locked demo audits, both estimators (commit `882b3db`; logged 2026-12-19 on branch `release-v1.0.0`)
+
+- Run at clean `5d8aa76` (`provenance.json` `git_sha` = `5d8aa7686db17f7ef7fb70c9059b2ffc74b0473a`, no "(uncommitted
+  changes)"), single job (CLI default `n_jobs=1`), arguments exactly as `configs/demo/{bnci2014_001,lee2019_mi}.yaml`:
+  `/usr/bin/time -l .venv/bin/eeg-nullcheck run --moabb {BNCI2014_001,Lee2019_MI} --subjects <1–9 | 1–10>
+  --classes left_hand,right_hand --estimator {ts-lr,psd-lr} --out reports/demo/<dataset>/<est>` (driver script
+  `/tmp/day8_db_dc.sh`, outside the repo). Log: `results/demo/day8_db_dc.log` (start/end lines, exit 0).
+  Copies and hashes: `results/demo/<dataset>/<est>/`, `results/demo/SHA256SUMS` (10/10 OK on 2026-12-19 with
+  `shasum -a 256 -c results/demo/SHA256SUMS`; `reports/demo/...` and `results/demo/...` copies are byte-identical).
+- NC-35: all 10 pre-registered Lee subjects loaded and passed the manifest check. No contingency subset.
+- Wall time and memory (`/usr/bin/time -l`, `results/demo/day8_db_dc.log`):
+
+  | Run | real (s) | max RSS (B) | peak memory footprint (B) |
+  |---|---|---|---|
+  | bnci2014_001/ts-lr | 440.75 | 1800765440 | 1974044688 |
+  | bnci2014_001/psd-lr | 531.09 | 2032975872 | 2152253528 |
+  | lee2019_mi/ts-lr | 2438.49 | 3472850944 | 17956386184 |
+  | lee2019_mi/psd-lr | 1182.31 | 4519313408 | 18097812968 |
+
+- Warnings: 0 ConvergenceWarnings in the headline and in every probe of all four runs (`headline.n_convergence_warnings`,
+  `probes.*.n_convergence_warnings`). The log holds 400 moabb `FutureWarning` lines (montage name
+  `standard_1005` deprecated in MNE 1.14); counted, not suppressed.
+- Dataset blocks (`dataset`, `scopes`, `user_split`):
+  - D-B: 9 subjects, 2592 epochs (left_hand 1296, right_hand 1296), 22 EEG, EOG1–3, line_freq 50.0,
+    `pre_valid_fraction` 1.0; label scope trial, claim cross-session, fit scope per-subject; user split
+    "Naive shuffled 5-fold (common practice)".
+  - D-C: 10 subjects, 4000 epochs (left_hand 2000, right_hand 2000), 62 EEG, EMG1–4, line_freq 60.0,
+    `pre_valid_fraction` 1.0; same scopes and user split.
+- `results/demo/bnci2014_001/ts-lr/nullcheck-report.json`: `summary_state` RED; `not_scored` [P3].
+  - headline (naive) 0.691 [0.576, 0.938]; honest cross-session (9 folds) 0.694 [0.549, 0.917]; gap −0.3 pp
+    [−1.7, 6.9].
+  - P1 RED (18 sessions shared; 45/45 folds share a session); P2 GREEN (gap −0.3 pp, CI low −1.7 pp); P3 N/A (labels
+    vary within subject); P4 GREEN (trial position 0.528, p=0.0649; lag-1 0.440 vs expected 0.478, p=1.0000);
+    P5 GREEN (pre-cue EEG 0.486, p=0.7114, 2592 valid); P6 AMBER (eog 0.528, p=0.0050, AMBER; eeg_high 0.472,
+    p=0.9801, GREEN).
+- `results/demo/bnci2014_001/psd-lr/nullcheck-report.json`: `summary_state` RED; `not_scored` [P3].
+  - headline 0.590 [0.542, 0.781]; honest 0.556 [0.500, 0.819]; gap 3.5 pp [−3.8, 8.7].
+  - P1 RED (18 sessions); P2 GREEN (gap 3.5 pp, CI low −3.8 pp); P3 N/A; P4 GREEN (0.528, p=0.0649); P5 GREEN
+    (0.497, p=0.4627); P6 AMBER (eog 0.528, p=0.0050; eeg_high 0.472, p=0.9801).
+- `results/demo/lee2019_mi/ts-lr/nullcheck-report.json`: `summary_state` RED; `not_scored` [P3].
+  - headline 0.704 [0.661, 0.779]; honest cross-session (10 folds) 0.640 [0.565, 0.720]; gap 6.4 pp [0.1, 13.5].
+  - P1 RED (20 sessions; 50/50 folds); P2 AMBER (gap 6.4 pp, CI low 0.1 pp > 0); P3 N/A; P4 AMBER (trial position
+    0.570, p=0.0010; lag-1 0.442 vs expected 0.495, p=1.0000); P5 GREEN (0.502, p=0.2338, 4000 valid); P6 AMBER
+    (emg 0.531, p=0.0050; eeg_high 0.524, p=0.00995, both AMBER; eeg_high excludes 58–62 Hz only, since
+    2·60 Hz ≥ 112.5 Hz).
+- `results/demo/lee2019_mi/psd-lr/nullcheck-report.json`: `summary_state` RED; `not_scored` [P3, P5].
+  - headline 0.633 [0.623, 0.685]; honest 0.623 [0.575, 0.667]; gap 1.0 pp [−2.6, 5.8].
+  - P1 RED (20 sessions); P2 GREEN (gap 1.0 pp, CI low −2.6 pp); P3 N/A; P4 AMBER (0.570, p=0.0010); **P5 SKIPPED**
+    ("estimator raised ValueError on pre-cue windows: non-positive PSD value; refusing to clip (SPEC §3.5)"; no P5
+    metrics); P6 AMBER (emg 0.531, p=0.0050; eeg_high 0.524, p=0.00995).
+- Estimator-independent probes match across estimators by construction (same seed, no use of `--estimator`): P1, P4
+  and P6 are identical between ts-lr and psd-lr on each dataset (the same holds for P6 on D-A, above).
+- Hypotheses touched (full table in `docs/GATE_3_PACKET.md`): H3 (D-B ts-lr: P4 GREEN and P5 GREEN) holds.
+  H4 (exploratory): P6 AMBER on D-B (EOG) and D-C (EMG and eeg_high). H5 (exploratory): D-C naive vs cross-session
+  gap 6.4 pp (ts-lr, AMBER) and 1.0 pp (psd-lr, GREEN).
+- D-B summary RED comes from P1 alone (structural: naive split vs auto cross-session claim, no fit), as already seen
+  in `docs/GATE_2_PACKET.md`. The `lee2019_mi/psd-lr` P5 skip has not been diagnosed (`BLOCKED.md`, open item 1).
