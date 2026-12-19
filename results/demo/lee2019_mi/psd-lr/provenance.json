@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "eeg-nullcheck",
+    "run",
+    "--moabb",
+    "Lee2019_MI",
+    "--subjects",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "--classes",
+    "left_hand,right_hand",
+    "--estimator",
+    "psd-lr",
+    "--out",
+    "reports/demo/lee2019_mi/psd-lr"
+  ],
+  "finished": "2026-12-18T22:18:12+00:00",
+  "git_sha": "5d8aa7686db17f7ef7fb70c9059b2ffc74b0473a",
+  "packages": {
+    "matplotlib": "3.11.2",
+    "mne": "1.13.2",
+    "mne-bids": "0.21.0",
+    "moabb": "1.7.2",
+    "numpy": "2.5.5",
+    "pyriemann": "0.12",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1"
+  },
+  "started": "2026-12-18T21:58:36+00:00"
+}
