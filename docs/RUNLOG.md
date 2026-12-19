@@ -385,3 +385,20 @@
   `NullCacheCorrupt`. Standalone run: 9 passed in 191.33 s (with the unit file).
 - Q10 (hard `n_jobs=1` below 16 GiB) is enforced in the census (Module C), not in `run_audit`. The locked n_jobs
   parity tests run `n_jobs=2` on this 8 GB machine.
+
+## 2026-12-19 — NC-V2-001 Step 2: P6 cache benchmark on D-B (BNCI2014_001, subjects 1–9)
+
+- Command: `/usr/bin/time -l .venv/bin/python scripts/bench_p6_cache.py > results/v2/p6_cache_bench.log 2>&1` at
+  `53a687c` (`git_dirty` false). Locked defaults: ts-lr, locked seed and n_perm, `n_jobs=1`. Cold run into a fresh temp
+  cache, then a warm run reading it. Output: `results/v2/p6_cache_bench.json` (and `.log`, including live progress).
+- Every number below is from `results/v2/p6_cache_bench.json`, read by script:
+  - `n_epochs` 2592; `dataset_sha256` `1bfcbf64bc5352b43cde75cd7e1ec30a0c551bde2efe5f239b8b540fda878ee1`.
+  - P6 `runtime_s`: cold 246.14, warm 4.45 (`p6_speedup` 55.31). Audit wall: cold 412.6 s, warm 172.4 s
+    (`wall_speedup` 2.39). The remaining warm time is P4 (89.8 s) and P5 (63.3 s), which are estimator- or
+    label-dependent and not cached.
+  - `perm_computed`: cold P6/eog 200 and P6/eeg_high 200; warm 2 each (hit verification), P5 200 in both runs.
+  - Cache events: cold miss/miss, warm hit/hit. `cold_warm_reports_identical`: true.
+  - `peak_rss_bytes` 1632845824; `/usr/bin/time -l` peak memory footprint 1971095568 B, 611.19 s real (includes
+    the 21.9 s build).
+- No accuracy or score was printed or stored by the script. The verdict states appear only in the progress log.
+- D-A was not benchmarked (cold P6 alone is 13526.8–23421.0 s in the v1 demo JSONs).

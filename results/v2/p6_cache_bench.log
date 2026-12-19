@@ -1,0 +1,444 @@
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+/Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  montage = make_standard_montage("standard_1005")
+[nullcheck 14:37:02] headline: fitting the estimator under the user split
+[nullcheck 14:37:12] P1 start
+[nullcheck 14:37:12] P1 done: RED in 0h00m00s
+[nullcheck 14:37:12] P2 start
+[nullcheck 14:37:16] P2 done: GREEN in 0h00m03s
+[nullcheck 14:37:16] P3 start
+[nullcheck 14:37:16] P3 done: N/A in 0h00m00s
+[nullcheck 14:37:16] P4 start
+[nullcheck 14:38:47] P4 done: GREEN in 0h01m31s
+[nullcheck 14:38:47] P5 start
+[nullcheck 14:38:56] P5 permutations: 200
+[nullcheck 14:39:02] P5 perm 18/200  elapsed 0h00m05s  rate 0.28 s/perm  ETA 0h00m52s
+[nullcheck 14:39:07] P5 perm 37/200  elapsed 0h00m10s  rate 0.27 s/perm  ETA 0h00m45s
+[nullcheck 14:39:12] P5 perm 57/200  elapsed 0h00m15s  rate 0.27 s/perm  ETA 0h00m38s
+[nullcheck 14:39:17] P5 perm 77/200  elapsed 0h00m20s  rate 0.26 s/perm  ETA 0h00m33s
+[nullcheck 14:39:22] P5 perm 96/200  elapsed 0h00m26s  rate 0.27 s/perm  ETA 0h00m28s
+[nullcheck 14:39:27] P5 perm 116/200  elapsed 0h00m31s  rate 0.26 s/perm  ETA 0h00m22s
+[nullcheck 14:39:32] P5 perm 136/200  elapsed 0h00m36s  rate 0.26 s/perm  ETA 0h00m17s
+[nullcheck 14:39:37] P5 perm 156/200  elapsed 0h00m41s  rate 0.26 s/perm  ETA 0h00m12s
+[nullcheck 14:39:42] P5 perm 176/200  elapsed 0h00m46s  rate 0.26 s/perm  ETA 0h00m06s
+[nullcheck 14:39:48] P5 perm 196/200  elapsed 0h00m51s  rate 0.26 s/perm  ETA 0h00m01s
+[nullcheck 14:39:49] P5 perm 200/200  elapsed 0h00m52s  rate 0.26 s/perm  ETA 0h00m00s
+[nullcheck 14:39:49] P5 done: GREEN in 0h01m01s
+[nullcheck 14:39:49] P6 start
+[nullcheck 14:39:49] P6/eog permutations: 200 (cache miss)
+[nullcheck 14:39:54] P6/eog perm 15/200  elapsed 0h00m05s  rate 0.35 s/perm  ETA 0h01m04s
+[nullcheck 14:40:00] P6/eog perm 30/200  elapsed 0h00m10s  rate 0.35 s/perm  ETA 0h00m59s
+[nullcheck 14:40:05] P6/eog perm 44/200  elapsed 0h00m16s  rate 0.35 s/perm  ETA 0h00m55s
+[nullcheck 14:40:10] P6/eog perm 59/200  elapsed 0h00m21s  rate 0.35 s/perm  ETA 0h00m49s
+[nullcheck 14:40:15] P6/eog perm 75/200  elapsed 0h00m26s  rate 0.35 s/perm  ETA 0h00m43s
+[nullcheck 14:40:20] P6/eog perm 91/200  elapsed 0h00m31s  rate 0.34 s/perm  ETA 0h00m37s
+[nullcheck 14:40:26] P6/eog perm 107/200  elapsed 0h00m36s  rate 0.34 s/perm  ETA 0h00m32s
+[nullcheck 14:40:31] P6/eog perm 123/200  elapsed 0h00m42s  rate 0.34 s/perm  ETA 0h00m26s
+[nullcheck 14:40:36] P6/eog perm 138/200  elapsed 0h00m47s  rate 0.34 s/perm  ETA 0h00m21s
+[nullcheck 14:40:41] P6/eog perm 153/200  elapsed 0h00m52s  rate 0.34 s/perm  ETA 0h00m16s
+[nullcheck 14:40:46] P6/eog perm 168/200  elapsed 0h00m57s  rate 0.34 s/perm  ETA 0h00m11s
+[nullcheck 14:40:51] P6/eog perm 183/200  elapsed 0h01m02s  rate 0.34 s/perm  ETA 0h00m06s
+[nullcheck 14:40:56] P6/eog perm 197/200  elapsed 0h01m07s  rate 0.34 s/perm  ETA 0h00m01s
+[nullcheck 14:40:57] P6/eog perm 200/200  elapsed 0h01m08s  rate 0.34 s/perm  ETA 0h00m00s
+[nullcheck 14:41:00] P6/eeg_high permutations: 200 (cache miss)
+[nullcheck 14:41:05] P6/eeg_high perm 6/200  elapsed 0h00m05s  rate 0.91 s/perm  ETA 0h02m57s
+[nullcheck 14:41:10] P6/eeg_high perm 12/200  elapsed 0h00m11s  rate 0.90 s/perm  ETA 0h02m49s
+[nullcheck 14:41:16] P6/eeg_high perm 18/200  elapsed 0h00m16s  rate 0.91 s/perm  ETA 0h02m46s
+[nullcheck 14:41:21] P6/eeg_high perm 24/200  elapsed 0h00m22s  rate 0.90 s/perm  ETA 0h02m39s
+[nullcheck 14:41:26] P6/eeg_high perm 30/200  elapsed 0h00m27s  rate 0.89 s/perm  ETA 0h02m32s
+[nullcheck 14:41:32] P6/eeg_high perm 36/200  elapsed 0h00m32s  rate 0.89 s/perm  ETA 0h02m26s
+[nullcheck 14:41:37] P6/eeg_high perm 42/200  elapsed 0h00m37s  rate 0.88 s/perm  ETA 0h02m20s
+[nullcheck 14:41:42] P6/eeg_high perm 48/200  elapsed 0h00m42s  rate 0.88 s/perm  ETA 0h02m14s
+[nullcheck 14:41:47] P6/eeg_high perm 54/200  elapsed 0h00m47s  rate 0.88 s/perm  ETA 0h02m08s
+[nullcheck 14:41:52] P6/eeg_high perm 60/200  elapsed 0h00m53s  rate 0.88 s/perm  ETA 0h02m03s
+[nullcheck 14:41:57] P6/eeg_high perm 66/200  elapsed 0h00m58s  rate 0.88 s/perm  ETA 0h01m57s
+[nullcheck 14:42:03] P6/eeg_high perm 72/200  elapsed 0h01m03s  rate 0.88 s/perm  ETA 0h01m52s
+[nullcheck 14:42:08] P6/eeg_high perm 78/200  elapsed 0h01m08s  rate 0.88 s/perm  ETA 0h01m47s
+[nullcheck 14:42:13] P6/eeg_high perm 84/200  elapsed 0h01m14s  rate 0.88 s/perm  ETA 0h01m42s
+[nullcheck 14:42:19] P6/eeg_high perm 90/200  elapsed 0h01m19s  rate 0.88 s/perm  ETA 0h01m36s
+[nullcheck 14:42:24] P6/eeg_high perm 96/200  elapsed 0h01m24s  rate 0.88 s/perm  ETA 0h01m31s
+[nullcheck 14:42:29] P6/eeg_high perm 102/200  elapsed 0h01m29s  rate 0.88 s/perm  ETA 0h01m26s
+[nullcheck 14:42:34] P6/eeg_high perm 108/200  elapsed 0h01m35s  rate 0.88 s/perm  ETA 0h01m21s
+[nullcheck 14:42:40] P6/eeg_high perm 114/200  elapsed 0h01m40s  rate 0.88 s/perm  ETA 0h01m15s
+[nullcheck 14:42:45] P6/eeg_high perm 120/200  elapsed 0h01m45s  rate 0.88 s/perm  ETA 0h01m10s
+[nullcheck 14:42:50] P6/eeg_high perm 126/200  elapsed 0h01m51s  rate 0.88 s/perm  ETA 0h01m05s
+[nullcheck 14:42:55] P6/eeg_high perm 132/200  elapsed 0h01m56s  rate 0.88 s/perm  ETA 0h01m00s
+[nullcheck 14:43:01] P6/eeg_high perm 138/200  elapsed 0h02m01s  rate 0.88 s/perm  ETA 0h00m54s
+[nullcheck 14:43:06] P6/eeg_high perm 144/200  elapsed 0h02m06s  rate 0.87 s/perm  ETA 0h00m49s
+[nullcheck 14:43:11] P6/eeg_high perm 150/200  elapsed 0h02m11s  rate 0.87 s/perm  ETA 0h00m44s
+[nullcheck 14:43:16] P6/eeg_high perm 156/200  elapsed 0h02m16s  rate 0.87 s/perm  ETA 0h00m38s
+[nullcheck 14:43:21] P6/eeg_high perm 162/200  elapsed 0h02m22s  rate 0.87 s/perm  ETA 0h00m33s
+[nullcheck 14:43:26] P6/eeg_high perm 168/200  elapsed 0h02m27s  rate 0.87 s/perm  ETA 0h00m28s
+[nullcheck 14:43:32] P6/eeg_high perm 174/200  elapsed 0h02m32s  rate 0.87 s/perm  ETA 0h00m23s
+[nullcheck 14:43:37] P6/eeg_high perm 180/200  elapsed 0h02m38s  rate 0.88 s/perm  ETA 0h00m18s
+[nullcheck 14:43:42] P6/eeg_high perm 186/200  elapsed 0h02m43s  rate 0.88 s/perm  ETA 0h00m12s
+[nullcheck 14:43:48] P6/eeg_high perm 192/200  elapsed 0h02m48s  rate 0.88 s/perm  ETA 0h00m07s
+[nullcheck 14:43:53] P6/eeg_high perm 198/200  elapsed 0h02m53s  rate 0.88 s/perm  ETA 0h00m02s
+[nullcheck 14:43:55] P6/eeg_high perm 200/200  elapsed 0h02m55s  rate 0.88 s/perm  ETA 0h00m00s
+[nullcheck 14:43:55] P6 done: AMBER in 0h04m06s
+[nullcheck 14:43:55] headline: fitting the estimator under the user split
+[nullcheck 14:44:06] P1 start
+[nullcheck 14:44:06] P1 done: RED in 0h00m00s
+[nullcheck 14:44:06] P2 start
+[nullcheck 14:44:09] P2 done: GREEN in 0h00m03s
+[nullcheck 14:44:09] P3 start
+[nullcheck 14:44:09] P3 done: N/A in 0h00m00s
+[nullcheck 14:44:09] P4 start
+[nullcheck 14:45:39] P4 done: GREEN in 0h01m30s
+[nullcheck 14:45:39] P5 start
+[nullcheck 14:45:49] P5 permutations: 200
+[nullcheck 14:45:54] P5 perm 20/200  elapsed 0h00m05s  rate 0.25 s/perm  ETA 0h00m45s
+[nullcheck 14:45:59] P5 perm 40/200  elapsed 0h00m10s  rate 0.25 s/perm  ETA 0h00m40s
+[nullcheck 14:46:05] P5 perm 58/200  elapsed 0h00m15s  rate 0.26 s/perm  ETA 0h00m38s
+[nullcheck 14:46:10] P5 perm 76/200  elapsed 0h00m20s  rate 0.27 s/perm  ETA 0h00m33s
+[nullcheck 14:46:15] P5 perm 95/200  elapsed 0h00m25s  rate 0.27 s/perm  ETA 0h00m28s
+[nullcheck 14:46:20] P5 perm 113/200  elapsed 0h00m31s  rate 0.27 s/perm  ETA 0h00m24s
+[nullcheck 14:46:25] P5 perm 132/200  elapsed 0h00m36s  rate 0.27 s/perm  ETA 0h00m18s
+[nullcheck 14:46:30] P5 perm 152/200  elapsed 0h00m41s  rate 0.27 s/perm  ETA 0h00m13s
+[nullcheck 14:46:35] P5 perm 172/200  elapsed 0h00m46s  rate 0.27 s/perm  ETA 0h00m07s
+[nullcheck 14:46:40] P5 perm 191/200  elapsed 0h00m51s  rate 0.27 s/perm  ETA 0h00m02s
+[nullcheck 14:46:43] P5 perm 200/200  elapsed 0h00m53s  rate 0.27 s/perm  ETA 0h00m00s
+[nullcheck 14:46:43] P5 done: GREEN in 0h01m03s
+[nullcheck 14:46:43] P6 start
+[nullcheck 14:46:43] P6/eog permutations: 2 (cache hit: verifying)
+[nullcheck 14:46:44] P6/eog perm 2/2  elapsed 0h00m01s  rate 0.33 s/perm  ETA 0h00m00s
+[nullcheck 14:46:45] P6/eeg_high permutations: 2 (cache hit: verifying)
+[nullcheck 14:46:47] P6/eeg_high perm 2/2  elapsed 0h00m02s  rate 0.86 s/perm  ETA 0h00m00s
+[nullcheck 14:46:47] P6 done: AMBER in 0h00m04s
+wrote /Users/macvxace/eeg-nullcheck/results/v2/p6_cache_bench.json: P6 cold 246.1 s, warm 4.5 s; wall cold 412.6 s, warm 172.4 s; identical=True
+      611.19 real       596.19 user         9.79 sys
+          1632845824  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              596564  page reclaims
+                2435  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                3462  voluntary context switches
+              282339  involuntary context switches
+       4435873584079  instructions retired
+       1126102074176  cycles elapsed
+          1971095568  peak memory footprint
+EXIT 0
