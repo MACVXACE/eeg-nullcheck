@@ -348,3 +348,19 @@
   cards in the plan's §2.5 verdict table), plus `biot-pretrained-shhs-prest-18chs@499cd87f693b`, the `base_model` parent
   of `biot-pretrained-six-datasets-18chs`, which P7 must resolve offline. `tests/fixtures/hf_cards/SHA256SUMS` was
   regenerated: 15 cards, 30 files, `shasum -a 256 -c`: 30 OK.
+
+## 2026-12-19 — NC-V2-001 Step 1: Module A, P7 pretraining-contamination auditor
+
+- New: `src/eeg_nullcheck/fm/{__init__.py,contamination.py,aliases.yaml}`, `tests/unit/test_p7_cards.py`. Appended
+  `NC-E013 CardNotAllowlisted`, `NC-E014 CardRevisionMismatch`, `NC-E015 CardFormatChanged`,
+  `NC-E016 EmbeddingProvenanceError` (used in Module B) and `NC-E017 NullCacheCorrupt` to `errors.py` (not locked).
+  No locked file touched. No new dependency (stdlib `urllib`, pinned pyyaml).
+- P7 runs fully offline on `tests/fixtures/hf_cards/`. It reproduces the 42-check matrix pre-registered in
+  `docs/V2_FM_PLAN.md` §2.5 (14 cards × D-A/D-B/D-C) with no change to the plan: RED = signal-jepa and
+  mirepnet on Lee2019_MI, STEEGFormer-base on BNCI2014_001; GREEN = eegpt, cbramod, bendr on all three, plus
+  signal-jepa and mirepnet on D-A/D-B; N/A = Labram, REVE (no weights); AMBER otherwise.
+- The alias map holds only the evidence-backed ids (owner Q3). `on004504` follows NEMAR's documented
+  `on` = OpenNeuro-copy convention quoted in the card preamble; no card lists it. EEGPT's downstream prose mention of
+  `BCIC-IV-2a` is not an alias. The test `test_outside_mentions_are_information_only` exercises outside-section
+  detection with it as an unmapped target (GREEN, lines 29/30/37).
+- No network access in this step (offline fixtures; the SHA-sandwich test serves committed snapshot bytes).
