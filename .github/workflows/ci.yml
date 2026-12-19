@@ -1,0 +1,33 @@
+# Data-free CI (SPEC §9 item 2). tests/realdata needs the downloaded datasets and fails hard without them
+# (it never skips), so it runs on the data machine; its output is recorded in docs/GATE_*_PACKET.md.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.15"   # the interpreter requirements.lock.txt was resolved with
+      - name: Install the pinned stack
+        run: |
+          python -m pip install -r requirements.lock.txt
+          python -m pip install --no-deps -e .
+      - name: AST no-synthetic / continuous-filter gate (R1-R5)
+        run: pytest -q tests/test_no_synthetic.py
+      - name: Oracle lock (eval/LOCK.sha256)
+        run: pytest -q tests/test_oracle_lock.py
+      - name: Unit tests
+        run: pytest -q tests/unit
+      - name: ruff
+        run: ruff check src tests scripts examples
+      - name: mypy (strict)
+        run: mypy --strict src/
