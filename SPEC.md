@@ -407,6 +407,15 @@ Task name `eyesclosed`, verified Day 1 (snapshot `1.0.9`).
 - the privacy module (the waveform re-identification report);
 - an online/pseudo-online causality probe.
 
+### Owner-Approved Ticket `NC-V2-001` (Branch `v2-fm-shortcut-tax`, 2026-12-19)
+
+Authorized strictly outside locked `eval/LOCK.sha256` files (`core/**`, `probes/**`, `container.py`, `pipelines.py`):
+1. **Probe P7 (`src/eeg_nullcheck/fm/contamination.py`):** Pretraining contamination auditor parsing live Braindecode Hugging Face model cards (`datasets:` frontmatter, `private:` corpora, incomplete-list disclaimers) with card commit-SHA provenance and conservative `RED`/`AMBER`/`GREEN` verdicts.
+2. **Frozen-Embedding Audit Bridge (`src/eeg_nullcheck/fm/embeddings.py`) + Standalone GPU Extractor (`scripts/extract_fm_embeddings.py`):** Audits pre-extracted `.npz` foundation-model embeddings (with SHA-256 provenance) under locked P1–P6 semantics plus Embedding Subject-Fingerprinting Ratio; `.venv/` stays pure NumPy/SciPy/MNE/sklearn (zero `torch`/`braindecode` installed in `.venv/`).
+3. **Dataset-Level P6 Null Cache & Live Progress Logging (v2 harness):** Caches P6 null distributions keyed by `(dataset_sha256, split_hash, seed, n_perm)` so additional models on the same dataset reuse the identical P6 null without re-running 200 permutations, with live `stderr` ETA progress.
+4. **"The EEG Shortcut Tax" Census (`scripts/shortcut_census.py`):** Resumable multi-dataset benchmark across Classical decoders vs. Frozen EEG Foundation Models outputting hashed JSON, Markdown table, and SVG figure.
+5. **CI Action & Upstream RFC:** Minimal GitHub Action (`action.yml`) plus code-backed integration RFCs for Braindecode and MOABB.
+
 ## 11. Repo layout
 
 ```
