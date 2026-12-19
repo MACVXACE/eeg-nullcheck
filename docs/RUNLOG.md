@@ -325,3 +325,17 @@
 - Checks (code unchanged since `d2ee2b2`): `.venv/bin/pytest -q`: 137 passed (0 failed, 0 skipped), 292 warnings,
   497.25 s. `.venv/bin/ruff check src tests scripts examples`: clean. `.venv/bin/mypy --strict src/`: clean.
 - Stop: awaiting owner approval of `docs/V2_FM_PLAN.md` and decisions Q1–Q12 before any implementation.
+
+## 2026-12-19 — NC-V2-001: commit HF card snapshots as fixtures (owner-approved in session, plan Q2)
+
+- Added `tests/fixtures/hf_cards/<repo>@<sha12>/{README.md,api.json}` for the 10 cards in `docs/V2_FM_PLAN.md`
+  Table 1. These are byte-exact copies of the 2026-12-19T08:00:59Z fetch (no new network access), plus
+  `tests/fixtures/hf_cards/SHA256SUMS` (`shasum -a 256`, 20 files).
+- Checks by script: each README SHA-256 appears in plan Table 1 (10/10); each folder's `<sha12>` equals `api.json`
+  `sha` (10/10); `shasum -a 256 -c SHA256SUMS`: 20 OK, 0 failed. Total size 116 KB.
+- Not committed (still only in the session scratchpad): the other 11 fetched repos (`SignalJEPA-pretrained`,
+  `signal-jepa_without-chans`, `Labram-Braindecode`, `biot-pretrained-prest-16chs`, `biot-pretrained-shhs-prest-18chs`,
+  `codebrain-pretrained`, `eegdino-small-pretrained`, `EEGX`, `samba-2s-pretrained`, `Labram`, `REVE`).
+- Checks: `.venv/bin/pytest -q`: 137 passed (0 failed, 0 skipped), 292 warnings, 502.23 s. ruff clean. mypy --strict
+  clean. No code, locked file or metric changed.
+- Stop: awaiting owner review of Q1–Q12.
