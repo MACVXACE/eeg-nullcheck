@@ -155,6 +155,12 @@ For each epoch window `[t0, t1]` relative to its anchor:
 
 Every error is a subclass of `NullCheckError`. **No error path falls back to other or substitute data.**
 
+| NC-E013 | P7 URL or repo outside the NC-V2-001 read-only Hugging Face allowlist | The refused URL or repo |
+| NC-E014 | Model card changed during the fetch, its `datasets:` list disagrees with the Hub metadata, or a snapshot folder name doesn't match its commit SHA | Repo, the two SHAs or the two dataset lists |
+| NC-E015 | The card's training-data section no longer has the expected heading, table header or 4-column rows | Repo and the offending line |
+| NC-E016 | Embedding file's SHA-256, container hash, epoch hashes or model-card SHA don't match the audited dataset (Module B) | Which check failed |
+| NC-E017 | A cached P6 null fails its stored key, checksum or the permutation 0–1 recomputation | Cache file path and the failed check |
+
 ### 2.5 CLI (scoped; the Python API covers everything else)
 
 ```
