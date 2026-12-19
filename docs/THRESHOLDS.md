@@ -17,4 +17,4 @@ off at Gate 1.
 | `n_perm_estimator` / `n_perm_cheap` | 200 / 1000 | Cost. Estimator nulls reuse cached unsupervised features for built-in pipelines (NC-11) |
 | `bootstrap_b` | 10,000 | Subject-level CIs on predictions are cheap |
 
-The owner signs off here at Gate 1: ______________________ (date)
+The owner signs off here at Gate 1: Varun Bajpai (2026-12-17, verified 2026-12-19)

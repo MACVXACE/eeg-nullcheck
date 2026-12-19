@@ -72,6 +72,9 @@ result = audit(
     n_permutations=200,
     random_state=20261216,
     probes="all",              # or a subset, e.g. ["P1", "P2", "P3"]
+    n_jobs=1,                  # additive execution control; no effect on results (NC-30)
+    cache_dir=None,            # optional feature cache directory (NC-30)
+    record_fits=False,         # optional per-fold fit recording (NC-30)
 )
 render_html(result, "nullcheck-report.html")   # from eeg_nullcheck import render_html (NC-37)
 result.to_json("nullcheck-report.json")

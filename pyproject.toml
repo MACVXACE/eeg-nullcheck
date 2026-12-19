@@ -13,7 +13,7 @@ authors = [{ name = "Varun Bajpai" }]
 dependencies = [
   "numpy>=2.0",
   "scipy>=1.14",
-  "scikit-learn>=1.5",
+  "scikit-learn>=1.5,<1.14",
   "pyriemann>=0.8",
   "mne>=1.13",
   "mne-bids>=0.17",
