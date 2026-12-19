@@ -447,3 +447,18 @@
   `embeddings._TABLES` between models.
 - Commands: `.venv/bin/pytest -q` → 253 passed, 346 warnings in 771.88 s; `ruff check src tests scripts examples` →
   all checks passed; `mypy --strict src/` → no issues in 39 source files.
+
+## 2026-12-19 — NC-V2-001: owner decisions Q13–Q16 applied to Module B extraction
+
+- `models.yaml`: `owner_status: approved`; µV for all six models with `unit_source` (`card_documented` for
+  signal-jepa, `assumed_uV_unverified` for the rest; Q13); no extra preprocessing (Q14); MIRepNet stays SKIPPED
+  without interpolation (Q15); `channel_synonyms` = IFCN 1991 T3→T7, T4→T8, T5→P7, T6→P8 only (Q16).
+- Extractor: a synonym is used only when the model vocabulary lacks the recording's name, has the synonym, and the
+  recording has no channel of that name. The npz provenance logs `channels.renamed`, `recording_names`,
+  `synonym_map`, and `unit_source` on the scale step. `embeddings.verify()` gains `check_channels`: NC-E016 for any
+  rename outside the map or any recording name not in the audited container.
+- Scratch check (Python 3.12 venv outside `.venv`, installed from `scripts/fm_extract_requirements.txt`; `check_pins`
+  passes): with braindecode 2.1.0's own vocabularies on the ds004504 channel names, EEGPT and Signal-JEPA use 19/19
+  channels with exactly the four renames; CBraMod, LaBraM and STEEGFormer use 19/19 with none; MIRepNet is SKIPPED.
+- Tests: 3 new unit tests (synonym map, selection, `check_channels`). `.venv/bin/pytest -q` → 256 passed, 346
+  warnings in 807.29 s; ruff all checks passed; `mypy --strict src/` no issues in 39 source files.

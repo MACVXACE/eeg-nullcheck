@@ -95,6 +95,10 @@ def test_models_yaml_pins_every_roster_model_to_its_p7_fixture():
         assert spec["channels"]["mode"] in ("any", "vocabulary", "template")
         assert spec["input_unit"] in ("V", "mV", "uV")
         assert spec["sfreq_evidence"] and spec["unit_evidence"]
+        # owner Q13: uV everywhere; the source never overclaims
+        assert spec["input_unit"] == "uV"
+        assert spec["unit_source"] == ("card_documented" if name == "signal-jepa" else "assumed_uV_unverified")
+    assert doc["owner_status"] == "approved"
 
 
 # --------------------------------------------------------------------------------------------- extractor helpers
@@ -125,15 +129,62 @@ def test_preprocess_length_and_epoch_locality():
 def test_channel_selection_never_invents_channels():
     x = _extractor()
     rec = ["Fz", "FC3", "cz", "POz"]
-    assert x.select_channels(rec, "any", None) == ([0, 1, 2, 3], rec)
-    assert x.select_channels(rec, "vocabulary", ["CZ", "FZ", "O1"]) == ([0, 2], ["Fz", "cz"])
-    assert x.select_channels(rec, "template", ["POz", "Fz"]) == ([3, 0], ["POz", "Fz"])
+    assert x.select_channels(rec, "any", None) == ([0, 1, 2, 3], rec, {})
+    assert x.select_channels(rec, "vocabulary", ["CZ", "FZ", "O1"]) == ([0, 2], ["Fz", "cz"], {})
+    assert x.select_channels(rec, "template", ["POz", "Fz"]) == ([3, 0], ["POz", "Fz"], {})
     with pytest.raises(x.ChannelMapError, match="1 of 3 template channels are not in the recording: O1"):
         x.select_channels(rec, "template", ["POz", "Fz", "O1"])
     with pytest.raises(x.ChannelMapError):
         x.select_channels(rec, "vocabulary", ["O1", "O2"])
     assert x.vocab_names("A B\n C") == ["A", "B", "C"]
     assert x.vocab_names([{"ch_name": "A"}, ("B", (0, 0, 0)), "C"]) == ["A", "B", "C"]
+
+
+# ds004504 container channel names (container metadata, IFCN 1991 old 10-20 temporal names)
+DA_NAMES = ["Fp1", "Fp2", "F3", "F4", "C3", "C4", "P3", "P4", "O1", "O2", "F7", "F8", "T3", "T4", "T5", "T6", "Fz",
+            "Cz", "Pz"]
+MODERN = ["Fp1", "Fp2", "F3", "F4", "C3", "C4", "P3", "P4", "O1", "O2", "F7", "F8", "T7", "T8", "P7", "P8", "Fz",
+          "Cz", "Pz", "Oz"]
+IFCN = {"T3": "T7", "T4": "T8", "T5": "P7", "T6": "P8"}
+
+
+def test_synonym_map_is_exactly_the_four_ifcn_pairs():
+    assert E.channel_synonyms() == IFCN
+    doc = yaml.safe_load((REPO / "src" / "eeg_nullcheck" / "fm" / "models.yaml").read_text())
+    assert doc["channel_synonyms"] == IFCN
+
+
+def test_synonyms_rescue_the_four_temporal_channels_and_nothing_else():
+    x = _extractor()
+    idx, names, renamed = x.select_channels(DA_NAMES, "vocabulary", MODERN, IFCN)
+    assert idx == list(range(19)) and renamed == IFCN
+    assert names[12:16] == ["T7", "T8", "P7", "P8"] and names[:12] == DA_NAMES[:12]
+    without, _, none = x.select_channels(DA_NAMES, "vocabulary", MODERN, None)
+    assert len(without) == 15 and none == {}  # no map, no renaming: the four are dropped
+    # a vocabulary that knows the old names keeps them: no renaming when it is not needed
+    assert x.select_channels(DA_NAMES, "vocabulary", DA_NAMES, IFCN)[2] == {}
+    # never renames outside the map, and never onto a name the recording already has
+    _, _, r = x.select_channels(["T3", "T7", "Fpz"], "vocabulary", ["T7", "Fp1", "FPZ1"], IFCN)
+    assert r == {}
+    # 'any' mode passes names unchanged
+    assert x.select_channels(DA_NAMES, "any", None, IFCN)[2] == {}
+    # template mode may use a synonym, and still never invents a channel
+    assert x.select_channels(["T3", "Cz"], "template", ["Cz", "T7"], IFCN) == ([1, 0], ["Cz", "T7"], {"T3": "T7"})
+    with pytest.raises(x.ChannelMapError, match="Oz"):
+        x.select_channels(DA_NAMES, "template", MODERN, IFCN)
+
+
+def test_check_channels_accepts_only_ifcn_renames_of_container_channels():
+    block = {"recording_names": DA_NAMES, "renamed": dict(IFCN)}
+    assert E.check_channels(block, DA_NAMES) == IFCN
+    for bad in ({**block, "renamed": {"T3": "T8"}}, {**block, "renamed": {"Fp1": "Fp2"}},
+                {**block, "renamed": {"T3": "T7", "A1": "M1"}}):
+        with pytest.raises(EmbeddingProvenanceError, match=r"NC-E016.*'channels\.renamed'"):
+            E.check_channels(bad, DA_NAMES)
+    with pytest.raises(EmbeddingProvenanceError, match=r"'channels\.recording_names'"):
+        E.check_channels({**block, "recording_names": [*DA_NAMES, "T7"]}, DA_NAMES)
+    with pytest.raises(EmbeddingProvenanceError, match=r"'channels\.renamed'"):
+        E.check_channels({"recording_names": DA_NAMES}, DA_NAMES)
 
 
 def test_extractor_digest_equals_package_digest():

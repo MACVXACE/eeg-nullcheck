@@ -12,9 +12,10 @@ or, when the model's channels cannot be taken from the recording without interpo
     python scripts/extract_fm_embeddings.py --export EXPORT_DIR --model signal-jepa --out OUT_DIR
 
 Every export file and every epoch digest is re-checked before the model runs. Preprocessing is epoch-local:
-channel selection by name, volts to the model's input unit, resample_poly to the model's config.json rate,
-float32. The embedding is braindecode's own model(x, return_features=True)["embedding"]. Every parameter outside
-the classification head must come from the pinned checkpoint, else the script refuses.
+channel selection by name (the only renaming is the owner-Q16 IFCN 1991 synonym map, logged), volts to the
+model's input unit, resample_poly to the model's config.json rate, float32. The embedding is braindecode's own
+model(x, return_features=True)["embedding"]. Every parameter outside the classification head must come from the
+pinned checkpoint, else the script refuses.
 
 Imports nothing from eeg_nullcheck, MNE or MOABB itself. torch, braindecode and huggingface_hub are imported inside
 main(), so the pure helpers below are unit-tested in the audit environment, which never has torch.
@@ -146,26 +147,46 @@ def vocab_names(obj: Any) -> list[str]:
     return names
 
 
-def select_channels(ch_names: list[str], mode: str, vocab: list[str] | None) -> tuple[list[int], list[str]]:
-    """Container channel indices and names fed to the model. Never interpolates, renames or zero-fills."""
+def select_channels(ch_names: list[str], mode: str, vocab: list[str] | None,
+                    synonyms: dict[str, str] | None = None) -> tuple[list[int], list[str], dict[str, str]]:
+    """(container indices, names given to the model, renamed {recording name: model name}).
+
+    Never interpolates or zero-fills. The only renaming is the owner-Q16 synonym map (models.yaml
+    channel_synonyms): a channel takes its synonym only when its own name is not in the vocabulary, the synonym is,
+    and the recording has no channel of that name. Mode 'any' passes every channel under its own name.
+    """
     if mode == "any":
-        return list(range(len(ch_names))), list(ch_names)
+        return list(range(len(ch_names))), list(ch_names), {}
     if vocab is None:
         raise ExtractionError(f"channel mode {mode!r} needs a vocabulary")
-    upper = {n.upper(): i for i, n in enumerate(ch_names)}
+    in_vocab = {v.upper() for v in vocab}
+    in_rec = {n.upper() for n in ch_names}
+    syn = {k.upper(): v for k, v in (synonyms or {}).items()}
+    names: list[str | None] = []
+    for n in ch_names:
+        s = syn.get(n.upper())
+        if n.upper() in in_vocab:
+            names.append(n)
+        elif s is not None and s.upper() in in_vocab and s.upper() not in in_rec:
+            names.append(s)
+        else:
+            names.append(None)
     if mode == "vocabulary":
-        wanted = {v.upper() for v in vocab}
-        idx = [i for i, n in enumerate(ch_names) if n.upper() in wanted]
+        idx = [i for i, m in enumerate(names) if m is not None]
         if not idx:
             raise ChannelMapError(f"no recording channel is in the model vocabulary ({len(vocab)} names)")
-        return idx, [ch_names[i] for i in idx]
-    if mode == "template":
-        missing = [v for v in vocab if v.upper() not in upper]
+        model_names = [str(names[i]) for i in idx]
+    elif mode == "template":
+        pos = {str(m).upper(): i for i, m in enumerate(names) if m is not None}
+        missing = [v for v in vocab if v.upper() not in pos]
         if missing:
             raise ChannelMapError(f"{len(missing)} of {len(vocab)} template channels are not in the recording: "
                                   + " ".join(missing))
-        return [upper[v.upper()] for v in vocab], list(vocab)
-    raise ExtractionError(f"unknown channel mode {mode!r}")
+        idx, model_names = [pos[v.upper()] for v in vocab], list(vocab)
+    else:
+        raise ExtractionError(f"unknown channel mode {mode!r}")
+    renamed = {ch_names[i]: str(names[i]) for i in idx if str(names[i]).upper() != ch_names[i].upper()}
+    return idx, model_names, renamed
 
 
 def resample_ratio(src: float, dst: float) -> tuple[int, int]:
@@ -260,7 +281,8 @@ def main(argv: list[str] | None = None) -> int:
 
     vocab = vocab_names(resolve(spec["channels"]["vocabulary"])) if "vocabulary" in spec["channels"] else None
     try:
-        idx, selected = select_channels(meta["ch_names"], spec["channels"]["mode"], vocab)
+        idx, selected, renamed = select_channels(meta["ch_names"], spec["channels"]["mode"], vocab,
+                                                 doc["channel_synonyms"])
     except ChannelMapError as exc:
         (args.out / f"{stem}.skipped.json").write_text(json.dumps(
             {"dataset_id": meta["dataset_id"], "model": args.model, "revision": spec["revision"],
@@ -337,10 +359,13 @@ def main(argv: list[str] | None = None) -> int:
                   "config_sfreq": sfreq, "weights": {n: sha256_file(files[n]) for n in spec["weights"]},
                   "n_params": n_params, "untrained_outside_head": []},
         "channels": {"mode": spec["channels"]["mode"], "vocabulary": spec["channels"].get("vocabulary"),
-                     "used": selected, "dropped": [n for n in meta["ch_names"] if n not in selected]},
+                     "used": selected, "recording_names": [meta["ch_names"][i] for i in idx],
+                     "renamed": renamed, "synonym_map": doc["channel_synonyms"],
+                     "dropped": [n for i, n in enumerate(meta["ch_names"]) if i not in idx]},
         "preprocessing": [
-            {"op": "channel_select", "n_used": len(selected)},
-            {"op": "scale", "from": meta["units"], "to": spec["input_unit"], "factor": scale},
+            {"op": "channel_select", "n_used": len(selected), "renamed": renamed},
+            {"op": "scale", "from": meta["units"], "to": spec["input_unit"], "factor": scale,
+             "unit_source": spec["unit_source"]},
             {"op": "resample_poly", "from_hz": meta["sfreq"], "to_hz": sfreq, "up": up, "down": down,
              "padtype": "line"},
             {"op": "cast", "dtype": "float32"}],

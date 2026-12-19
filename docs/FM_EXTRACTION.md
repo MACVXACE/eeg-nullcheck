@@ -109,19 +109,25 @@ Download `/kaggle/working/embeddings` from the Output tab.
 - **Embedding:** braindecode's own `model(x, return_features=True)["embedding"]` (mean over all non-feature axes),
   the same for every model, fixed in `src/eeg_nullcheck/fm/models.yaml` before any score exists.
 - **Preprocessing (epoch-local):**
-  1. channel selection by name;
-  2. volts to the model's input unit;
+  1. channel selection by name. The only renaming is the owner-Q16 IFCN 1991 synonym map (T3→T7, T4→T8, T5→P7,
+     T6→P8), used only when the model's vocabulary lacks the old name and has the new one. Every rename is logged
+     in the npz provenance (`channels.renamed`), and `verify()` rejects any other rename (NC-E016);
+  2. volts to µV for every model (Q13). `unit_source` records `card_documented` for Signal-JEPA and
+     `assumed_uV_unverified` for the other five;
   3. `resample_poly(padtype="line")` to the rate in the pinned `config.json`;
   4. float32.
-- **Not applied:** band-pass, normalisation or alignment (Q14).
+- **Not applied (Q14):** no band-pass, normalisation or Euclidean alignment. Session-level alignment would use test
+  trials.
+- **Never interpolated (Q15):** MIRepNet's 45-channel template is not contained in any Tier-1 montage, so all three
+  of its cells are `SKIPPED (channel map)` (exit 3). Its P7 verdicts stand in the census.
 - **No scores:** extraction computes none. Scores come only from audits run after the V2 pre-registration
   sign-off (plan §5.6).
 
-## 7. Open owner questions (models.yaml stays `owner_status: provisional` until answered)
+## 7. Owner decisions (2026-12-19; `models.yaml` `owner_status: approved`)
 
-| Q | Question | Current setting |
-|---|---|---|
-| Q13 | Input unit for models whose unit is stated neither by braindecode 2.1.0 nor by the pinned card (CBraMod, EEGPT, LaBraM, STEEGFormer, MIRepNet). Only Signal-JEPA documents µV. Original repositories are outside the §9 network allowlist, so their conventions were not checked | µV for all six |
-| Q14 | Pretraining preprocessing beyond resampling. Signal-JEPA's docs ask for its 0.5–40 Hz band-pass. MIRepNet's paper uses 8–30 Hz and Euclidean alignment, which is not epoch-local: it uses every trial of a session, test trials included | none applied |
-| Q15 | Channels are never interpolated. MIRepNet's 45-channel template is not contained in any Tier-1 montage, so all three of its cells, including the D-C cell that P7 rates RED, are `SKIPPED (channel map)` | no interpolation |
-| Q16 | D-A uses the old 10-20 names T3/T4/T5/T6. No synonym map is applied, so models whose vocabulary has only T7/T8/P7/P8 drop those four channels | no renaming |
+| Q | Decision |
+|---|---|
+| Q13 | µV for all six models. `unit_source: card_documented` for Signal-JEPA; `assumed_uV_unverified` for CBraMod, EEGPT, LaBraM, STEEGFormer and MIRepNet, whose unit neither braindecode 2.1.0 nor the pinned card states |
+| Q14 | No extra pretraining preprocessing: no band-pass override, and no Euclidean alignment |
+| Q15 | MIRepNet stays `SKIPPED (channel map)` with no interpolation; its P7 verdict (RED on D-C) still stands |
+| Q16 | IFCN 1991 10-20 synonyms T3→T7, T4→T8, T5→P7, T6→P8 only, applied as in §6 and logged per file. No other renaming |

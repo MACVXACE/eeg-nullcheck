@@ -427,8 +427,10 @@ Where the code differs from §3.1–§3.7, the code is listed here; nothing belo
 | Export script | `fm.embeddings.export_container` | Plus `scripts/export_fm_container.py`, which builds from `configs/demo/*.yaml` exactly as the v1 CLI does |
 
 Owner questions raised by the implementation (Q13–Q16: input units, pretraining preprocessing, channel template,
-10-20 name synonyms) are in `docs/FM_EXTRACTION.md` §7. `models.yaml` stays `owner_status: provisional` until they
-are answered.
+10-20 name synonyms) were answered on 2026-12-19 (`docs/FM_EXTRACTION.md` §7). `models.yaml` is
+`owner_status: approved`: µV with a recorded `unit_source`, no extra preprocessing, MIRepNet SKIPPED without
+interpolation, and the IFCN 1991 synonyms T3/T4/T5/T6 → T7/T8/P7/P8 as the only renaming, logged per file and
+re-checked by `verify()`.
 
 ---
 

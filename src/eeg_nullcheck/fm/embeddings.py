@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any, TextIO
 
 import numpy as np
+import yaml
 from numpy.typing import NDArray
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.pipeline import Pipeline, make_pipeline
@@ -253,6 +254,31 @@ def load_embeddings(path: str | Path, expected_sha256: str) -> FrozenTable:
 
 
 # --------------------------------------------------------------------------------------------- verify
+MODELS_YAML = Path(__file__).with_name("models.yaml")
+
+
+def channel_synonyms() -> dict[str, str]:
+    """The owner-Q16 IFCN 1991 10-20 synonym map of models.yaml (the only renaming the extractor may apply)."""
+    return {str(k): str(v) for k, v in yaml.safe_load(MODELS_YAML.read_text())["channel_synonyms"].items()}
+
+
+def check_channels(channels: dict[str, Any], ch_names: list[str]) -> dict[str, str]:
+    """A model file's channel block against the audited container: every recording name it used exists, and every
+    rename is an owner-Q16 synonym pair (NC-E016 otherwise). Returns the renames."""
+    syn = {k.upper(): v.upper() for k, v in channel_synonyms().items()}
+    have = {n.upper() for n in ch_names}
+    used = channels.get("recording_names")
+    if not isinstance(used, list) or not used or any(str(n).upper() not in have for n in used):
+        raise _fail("channels.recording_names", f"{used!r} are not all channels of the audited container")
+    renamed = channels.get("renamed")
+    if not isinstance(renamed, dict):
+        raise _fail("channels.renamed", "missing")
+    for old, new in renamed.items():
+        if syn.get(str(old).upper()) != str(new).upper() or str(old).upper() not in have:
+            raise _fail("channels.renamed", f"{old!r} -> {new!r} is not one of the IFCN 1991 synonyms {syn}")
+    return {str(k): str(v) for k, v in renamed.items()}
+
+
 def check_model(model: dict[str, Any], card: CardFacts | None) -> dict[str, Any]:
     """The npz's model block against the P7 card used in the same run (NC-E016 on any difference)."""
     kind = model.get("kind")
@@ -300,14 +326,15 @@ def verify(npz_path: str | Path, ds: AuditDataset, *, expected_sha256: str,
         if len(bad):
             raise _fail("pre_sha256", f"{len(bad)} P5 windows differ, first at valid window {int(bad[0])}")
     model = check_model(t.provenance.get("model", {}), card)
+    renamed = check_channels(t.provenance.get("channels", {}), list(ds.ch_names)) if model["kind"] == "hf" else {}
     return {"npz": Path(npz_path).name, "npz_sha256": t.sha256, "container_sha256": csha,
             "n_epochs": len(task), "n_pre_valid": len(pre), "pre_window": t.provenance["pre_window"],
             "embedding_dim": int(t.embeddings.shape[1]), "embedding_dtype": t.provenance.get("embedding_dtype"),
             "duplicate_task_digests": t.n_duplicate_task, "duplicate_pre_digests": t.n_duplicate_pre,
-            "model": model,
+            "model": model, "channels_renamed": renamed,
             "checks": ["npz SHA-256", "npz format", "container", "container_sha256", "epoch_sha256",
                        "pre_sha256" if t.pre_supported else "pre_window unsupported (P5 will be SKIPPED)",
-                       "model card" if model["kind"] == "hf" else "reference features (no card)"]}
+                       *(["model card", "channels"] if model["kind"] == "hf" else ["reference features (no card)"])]}
 
 
 # --------------------------------------------------------------------------------------------- estimator
