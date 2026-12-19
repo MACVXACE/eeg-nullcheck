@@ -8,6 +8,8 @@
   eeg-nullcheck report nullcheck-report.json --out DIR      # re-render only; computes nothing (NC-36)
 
 Every run writes DIR/nullcheck-report.json, DIR/nullcheck-report.html, DIR/figures/ and DIR/provenance.json.
+`demo` writes each run to reports/demo/<config>/<estimator>/, copies its JSON and provenance.json to
+results/demo/<config>/<estimator>/, and writes the index results/provenance.json (SPEC §9 item 1).
 NullCheck errors are not caught: a missing or hash-mismatched file stops the run with its numbered message.
 """
 
@@ -15,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import subprocess
@@ -31,7 +34,8 @@ from eeg_nullcheck.config import locked
 
 PACKAGES = ("numpy", "scipy", "scikit-learn", "pyriemann", "mne", "mne-bids", "moabb", "matplotlib")
 REPORT_JSON, REPORT_HTML = "nullcheck-report.json", "nullcheck-report.html"
-DEMO_CONFIGS, DEMO_OUT = Path("configs/demo"), Path("reports")
+DEMO_CONFIGS, DEMO_OUT, DEMO_RESULTS = Path("configs/demo"), Path("reports/demo"), Path("results/demo")
+DEMO_INDEX = Path("results/provenance.json")
 
 
 @dataclass(frozen=True)
@@ -83,7 +87,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--estimator", choices=("ts-lr", "psd-lr"), default="ts-lr")
     run.add_argument("--out", type=Path, required=True)
 
-    sub.add_parser("demo", help="run the locked demo configs (configs/demo/*.yaml) into reports/")
+    sub.add_parser("demo", help="run the locked demo configs (configs/demo/*.yaml) into reports/demo/ and results/")
 
     rep = sub.add_parser("report", help="re-render HTML and figures from an existing nullcheck-report.json")
     rep.add_argument("json", type=Path)
@@ -125,6 +129,34 @@ def demo_plan(config_dir: Path, out_root: Path) -> list[RunSpec]:
             else:
                 raise ValueError(f"{cfg_path}: unknown builder {cfg['builder']!r}")
     return specs
+
+
+def collect_demo(plan: Sequence[RunSpec], config_dir: Path, results_root: Path, index: Path) -> list[Path]:
+    """Copy each demo run's report JSON and provenance.json to results_root/<config>/<estimator>/, then write the
+    index `index`: the configs' and copies' SHA-256 plus each run's provenance. Reads run outputs; computes nothing.
+    A missing run output raises (FileNotFoundError): a run is never skipped silently."""
+    from eeg_nullcheck import __version__
+
+    written: list[Path] = []
+    runs: list[dict[str, Any]] = []
+    for spec in plan:
+        dest = results_root / spec.out.parent.name / spec.out.name
+        dest.mkdir(parents=True, exist_ok=True)
+        files = {}
+        for name in (REPORT_JSON, "provenance.json"):
+            data = (spec.out / name).read_bytes()
+            (dest / name).write_bytes(data)
+            written.append(dest / name)
+            files[name] = {"path": (dest / name).as_posix(), "sha256": hashlib.sha256(data).hexdigest()}
+        runs.append({"config": spec.out.parent.name, "estimator": spec.estimator, "report_dir": spec.out.as_posix(),
+                     "files": files, "run_provenance": json.loads((spec.out / "provenance.json").read_text())})
+    configs = {p.as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(config_dir.glob("*.yaml"))}
+    doc = {"generated_by": "eeg-nullcheck demo", "eeg_nullcheck_version": __version__, "configs": configs,
+           "runs": runs}
+    index.parent.mkdir(parents=True, exist_ok=True)
+    index.write_text(json.dumps(doc, indent=2, sort_keys=True) + "\n")
+    written.append(index)
+    return written
 
 
 def run_provenance(argv: Sequence[str]) -> dict[str, Any]:
@@ -204,9 +236,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         written = execute(spec_from_args(a, args_in), args_in)
     elif a.command == "demo":
         written = []
-        for spec in demo_plan(DEMO_CONFIGS, DEMO_OUT):
+        plan = demo_plan(DEMO_CONFIGS, DEMO_OUT)
+        for spec in plan:
             print(f"[demo] {spec.moabb or spec.bids} {spec.estimator} -> {spec.out}", flush=True)
             written += execute(spec, args_in)
+        written += collect_demo(plan, DEMO_CONFIGS, DEMO_RESULTS, DEMO_INDEX)
     else:
         prov = run_provenance(args_in)
         prov["rendered_from"] = str(a.json)

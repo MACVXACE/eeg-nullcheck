@@ -1,10 +1,13 @@
-"""CLI argument handling and the demo plan (SPEC §2.5). No data is read or computed."""
+"""CLI argument handling, the demo plan and the demo index (SPEC §2.5, §9 item 1). No EEG data is read or computed;
+the demo-index tests read the committed demo outputs in reports/demo/ and results/."""
 
+import hashlib
+import json
 from pathlib import Path
 
 import pytest
 
-from eeg_nullcheck.cli import build_parser, demo_plan, spec_from_args
+from eeg_nullcheck.cli import build_parser, collect_demo, demo_plan, spec_from_args
 from eeg_nullcheck.report.html import _p, chip
 
 REPO = Path(__file__).resolve().parents[2]
@@ -71,3 +74,39 @@ def test_p_value_shows_minimum_attainable():
 def test_chip_always_carries_its_word():
     for state in ("RED", "AMBER", "GREEN", "SKIPPED", "N/A"):
         assert f">{state}</span>" in chip(state)
+
+
+def _sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def test_collect_demo_copies_committed_outputs_and_indexes_them(tmp_path):
+    plan = demo_plan(REPO / "configs" / "demo", REPO / "reports" / "demo")
+    results, index = tmp_path / "results" / "demo", tmp_path / "results" / "provenance.json"
+    written = collect_demo(plan, REPO / "configs" / "demo", results, index)
+    assert index in written and len(written) == 2 * len(plan) + 1
+    doc = json.loads(index.read_text())
+    assert {(r["config"], r["estimator"]) for r in doc["runs"]} == {(s.out.parent.name, s.estimator) for s in plan}
+    for run in doc["runs"]:
+        for name, f in run["files"].items():
+            committed = REPO / "results" / "demo" / run["config"] / run["estimator"] / name
+            assert Path(f["path"]).read_bytes() == committed.read_bytes()
+            assert f["sha256"] == _sha256(committed)
+        assert run["run_provenance"] == json.loads((REPO / run["report_dir"] / "provenance.json").read_text())
+
+
+def test_collect_demo_raises_on_missing_run_output(tmp_path):
+    plan = demo_plan(REPO / "configs" / "demo", tmp_path / "reports")  # no run outputs exist here
+    with pytest.raises(FileNotFoundError):
+        collect_demo(plan, REPO / "configs" / "demo", tmp_path / "results", tmp_path / "provenance.json")
+
+
+def test_committed_demo_index_matches_committed_results():
+    doc = json.loads((REPO / "results" / "provenance.json").read_text())
+    plan = demo_plan(REPO / "configs" / "demo", Path("reports/demo"))
+    assert {(r["config"], r["estimator"]) for r in doc["runs"]} == {(s.out.parent.name, s.estimator) for s in plan}
+    assert doc["configs"] == {f"configs/demo/{p.name}": _sha256(p)
+                              for p in sorted((REPO / "configs" / "demo").glob("*.yaml"))}
+    for run in doc["runs"]:
+        for f in run["files"].values():
+            assert f["sha256"] == _sha256(REPO / f["path"])

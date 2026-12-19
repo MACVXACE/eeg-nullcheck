@@ -1,0 +1,317 @@
+{
+  "configs": {
+    "configs/demo/bnci2014_001.yaml": "ccf91858ace2fd7f5c40f170b9ded242e10594798bc9265ece9ab94ba6f6d36e",
+    "configs/demo/ds004504.yaml": "22973dc0c84c53a4aa721e0b78697d8039859f6e856a584757cfccf3c9ac0f34",
+    "configs/demo/lee2019_mi.yaml": "9ad81d63de680faf57b4c1c82781e2adeadda7e0ede695897a1b15f6442802f3"
+  },
+  "eeg_nullcheck_version": "0.1.0.dev0",
+  "generated_by": "eeg-nullcheck demo",
+  "runs": [
+    {
+      "config": "bnci2014_001",
+      "estimator": "ts-lr",
+      "files": {
+        "nullcheck-report.json": {
+          "path": "results/demo/bnci2014_001/ts-lr/nullcheck-report.json",
+          "sha256": "1a91e1fa4d3be129f0961a8e99bd33ac1403f40d110094adbeaaa9c539257753"
+        },
+        "provenance.json": {
+          "path": "results/demo/bnci2014_001/ts-lr/provenance.json",
+          "sha256": "90ae8c972819fb2f968911c07893342bf1560c384538d464396da2ee70154de8"
+        }
+      },
+      "report_dir": "reports/demo/bnci2014_001/ts-lr",
+      "run_provenance": {
+        "argv": [
+          "eeg-nullcheck",
+          "run",
+          "--moabb",
+          "BNCI2014_001",
+          "--subjects",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "--classes",
+          "left_hand,right_hand",
+          "--estimator",
+          "ts-lr",
+          "--out",
+          "reports/demo/bnci2014_001/ts-lr"
+        ],
+        "finished": "2026-12-18T21:09:00+00:00",
+        "git_sha": "5d8aa7686db17f7ef7fb70c9059b2ffc74b0473a",
+        "packages": {
+          "matplotlib": "3.11.2",
+          "mne": "1.13.2",
+          "mne-bids": "0.21.0",
+          "moabb": "1.7.2",
+          "numpy": "2.5.5",
+          "pyriemann": "0.12",
+          "scikit-learn": "1.10.0",
+          "scipy": "1.18.1"
+        },
+        "started": "2026-12-18T21:01:46+00:00"
+      }
+    },
+    {
+      "config": "bnci2014_001",
+      "estimator": "psd-lr",
+      "files": {
+        "nullcheck-report.json": {
+          "path": "results/demo/bnci2014_001/psd-lr/nullcheck-report.json",
+          "sha256": "7ff353e591397512e45380c28dbaae7c62f627dde55b2e14d672cd5af0815eaf"
+        },
+        "provenance.json": {
+          "path": "results/demo/bnci2014_001/psd-lr/provenance.json",
+          "sha256": "b2ce6f0527332fe87b0d5c4b262f69de9fbc6f31c13920d8badbc2f1f7ef7c78"
+        }
+      },
+      "report_dir": "reports/demo/bnci2014_001/psd-lr",
+      "run_provenance": {
+        "argv": [
+          "eeg-nullcheck",
+          "run",
+          "--moabb",
+          "BNCI2014_001",
+          "--subjects",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "--classes",
+          "left_hand,right_hand",
+          "--estimator",
+          "psd-lr",
+          "--out",
+          "reports/demo/bnci2014_001/psd-lr"
+        ],
+        "finished": "2026-12-18T21:17:51+00:00",
+        "git_sha": "5d8aa7686db17f7ef7fb70c9059b2ffc74b0473a",
+        "packages": {
+          "matplotlib": "3.11.2",
+          "mne": "1.13.2",
+          "mne-bids": "0.21.0",
+          "moabb": "1.7.2",
+          "numpy": "2.5.5",
+          "pyriemann": "0.12",
+          "scikit-learn": "1.10.0",
+          "scipy": "1.18.1"
+        },
+        "started": "2026-12-18T21:09:07+00:00"
+      }
+    },
+    {
+      "config": "ds004504",
+      "estimator": "psd-lr",
+      "files": {
+        "nullcheck-report.json": {
+          "path": "results/demo/ds004504/psd-lr/nullcheck-report.json",
+          "sha256": "3a7d93d08f7e973baefd790b76f7d41ae83fa22c133f7f3beb8f517a48fb1a69"
+        },
+        "provenance.json": {
+          "path": "results/demo/ds004504/psd-lr/provenance.json",
+          "sha256": "764fce30357a7c9d0acde7860867052f62419f4257637fd8a68d33ea3d348bf8"
+        }
+      },
+      "report_dir": "reports/demo/ds004504/psd-lr",
+      "run_provenance": {
+        "argv": [
+          "eeg-nullcheck",
+          "run",
+          "--bids",
+          "/Users/macvxace/data/ds004504",
+          "--task",
+          "eyesclosed",
+          "--label",
+          "participants.tsv:Group",
+          "--classes",
+          "A,C",
+          "--segment",
+          "2.0",
+          "--estimator",
+          "psd-lr",
+          "--out",
+          "reports/demo/ds004504/psd-lr"
+        ],
+        "finished": "2026-12-18T13:07:55+00:00",
+        "git_sha": "a67bcec510f9915cacdbb9d2b42b09f959dab0fd",
+        "packages": {
+          "matplotlib": "3.11.2",
+          "mne": "1.13.2",
+          "mne-bids": "0.21.0",
+          "moabb": "1.7.2",
+          "numpy": "2.5.5",
+          "pyriemann": "0.12",
+          "scikit-learn": "1.10.0",
+          "scipy": "1.18.1"
+        },
+        "started": "2026-12-18T09:15:46+00:00"
+      }
+    },
+    {
+      "config": "ds004504",
+      "estimator": "ts-lr",
+      "files": {
+        "nullcheck-report.json": {
+          "path": "results/demo/ds004504/ts-lr/nullcheck-report.json",
+          "sha256": "60185418129f165a397fc73ad613bb8bd4071f58e42eef00a8ffad5485e25c90"
+        },
+        "provenance.json": {
+          "path": "results/demo/ds004504/ts-lr/provenance.json",
+          "sha256": "ce8e2db0584ed14d1e8cf4bbb415f4b97da965a2db42f383b6d357ae8ddcdf06"
+        }
+      },
+      "report_dir": "reports/demo/ds004504/ts-lr",
+      "run_provenance": {
+        "argv": [
+          "eeg-nullcheck",
+          "run",
+          "--bids",
+          "/Users/macvxace/data/ds004504",
+          "--task",
+          "eyesclosed",
+          "--label",
+          "participants.tsv:Group",
+          "--classes",
+          "A,C",
+          "--segment",
+          "2.0",
+          "--estimator",
+          "ts-lr",
+          "--out",
+          "reports/demo/ds004504/ts-lr"
+        ],
+        "finished": "2026-12-18T19:44:09+00:00",
+        "git_sha": "a67bcec510f9915cacdbb9d2b42b09f959dab0fd",
+        "packages": {
+          "matplotlib": "3.11.2",
+          "mne": "1.13.2",
+          "mne-bids": "0.21.0",
+          "moabb": "1.7.2",
+          "numpy": "2.5.5",
+          "pyriemann": "0.12",
+          "scikit-learn": "1.10.0",
+          "scipy": "1.18.1"
+        },
+        "started": "2026-12-18T13:08:03+00:00"
+      }
+    },
+    {
+      "config": "lee2019_mi",
+      "estimator": "ts-lr",
+      "files": {
+        "nullcheck-report.json": {
+          "path": "results/demo/lee2019_mi/ts-lr/nullcheck-report.json",
+          "sha256": "e0f8c02ce067e139291b694e72e484a562d164996b70410addce5429e4025307"
+        },
+        "provenance.json": {
+          "path": "results/demo/lee2019_mi/ts-lr/provenance.json",
+          "sha256": "9c2f1442a05e621dc2c5236c212237104e9eb52f309f3fc84a86aac0019d74f3"
+        }
+      },
+      "report_dir": "reports/demo/lee2019_mi/ts-lr",
+      "run_provenance": {
+        "argv": [
+          "eeg-nullcheck",
+          "run",
+          "--moabb",
+          "Lee2019_MI",
+          "--subjects",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "--classes",
+          "left_hand,right_hand",
+          "--estimator",
+          "ts-lr",
+          "--out",
+          "reports/demo/lee2019_mi/ts-lr"
+        ],
+        "finished": "2026-12-18T21:58:29+00:00",
+        "git_sha": "5d8aa7686db17f7ef7fb70c9059b2ffc74b0473a",
+        "packages": {
+          "matplotlib": "3.11.2",
+          "mne": "1.13.2",
+          "mne-bids": "0.21.0",
+          "moabb": "1.7.2",
+          "numpy": "2.5.5",
+          "pyriemann": "0.12",
+          "scikit-learn": "1.10.0",
+          "scipy": "1.18.1"
+        },
+        "started": "2026-12-18T21:17:59+00:00"
+      }
+    },
+    {
+      "config": "lee2019_mi",
+      "estimator": "psd-lr",
+      "files": {
+        "nullcheck-report.json": {
+          "path": "results/demo/lee2019_mi/psd-lr/nullcheck-report.json",
+          "sha256": "2333b6b21a75590dc16cb80e4c2249ad696f702a8907ba7fcd75b745a0f13dc8"
+        },
+        "provenance.json": {
+          "path": "results/demo/lee2019_mi/psd-lr/provenance.json",
+          "sha256": "e2f1c2773849083186467cbe8c4e35ec5ed99d0c3733b1406a7c2ce9cacbeab3"
+        }
+      },
+      "report_dir": "reports/demo/lee2019_mi/psd-lr",
+      "run_provenance": {
+        "argv": [
+          "eeg-nullcheck",
+          "run",
+          "--moabb",
+          "Lee2019_MI",
+          "--subjects",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "--classes",
+          "left_hand,right_hand",
+          "--estimator",
+          "psd-lr",
+          "--out",
+          "reports/demo/lee2019_mi/psd-lr"
+        ],
+        "finished": "2026-12-18T22:18:12+00:00",
+        "git_sha": "5d8aa7686db17f7ef7fb70c9059b2ffc74b0473a",
+        "packages": {
+          "matplotlib": "3.11.2",
+          "mne": "1.13.2",
+          "mne-bids": "0.21.0",
+          "moabb": "1.7.2",
+          "numpy": "2.5.5",
+          "pyriemann": "0.12",
+          "scikit-learn": "1.10.0",
+          "scipy": "1.18.1"
+        },
+        "started": "2026-12-18T21:58:36+00:00"
+      }
+    }
+  ]
+}
