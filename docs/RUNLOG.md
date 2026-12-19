@@ -462,3 +462,13 @@
   channels with exactly the four renames; CBraMod, LaBraM and STEEGFormer use 19/19 with none; MIRepNet is SKIPPED.
 - Tests: 3 new unit tests (synonym map, selection, `check_channels`). `.venv/bin/pytest -q` → 256 passed, 346
   warnings in 807.29 s; ruff all checks passed; `mypy --strict src/` no issues in 39 source files.
+
+## 2026-12-19 — NC-V2-001: Mac container exports for the first GPU extraction batch
+
+- At `781de88`: `scripts/export_fm_container.py --config configs/demo/<name>.yaml --out ~/data/nullcheck-fm` for ds004504, bnci2014_001, lee2019_mi, then the `git archive` extractor folder (docs/FM_EXTRACTION.md §2). Data stay outside the repository. No score computed. Values below are read from each `export.json`:
+  - `ds004504`: dataset_id ds004504, 26888 epochs, 0 P5 windows, 19 channels, container_sha256 `d2e5a6bcfaa165158b362d11133165c2a056408c01c81933b6c1b38b45028fdc`.
+  - `bnci2014_001`: dataset_id BNCI2014_001, 2592 epochs, 2592 P5 windows, 22 channels, container_sha256 `1e4d4c37fba969e81d3be2dbfc83c98c24d061a2f021a26c265f1e5cdd4af87d`.
+  - `lee2019_mi`: dataset_id Lee2019_MI, 4000 epochs, 4000 P5 windows, 62 channels, container_sha256 `4a67fe6378e5ab7ba975a19c38b41d63ed1f65a0ea5981179e66b93b453271d0`.
+- `/usr/bin/time -l` (log in the session scratchpad): ds004504 76.86 s real, 7087265552 B peak footprint; bnci2014_001 26.48 s, 1971963920 B; lee2019_mi 1254.50 s, 17851823400 B (in swap on this 8 GB Mac, like the v1 D-C build).
+- Check: the archived extractor's `load_export` (scratch Python 3.12 venv from the pin file) re-hashed every file and every epoch of all three exports without error; the three archived files are byte-identical to HEAD.
+- Expected extractor outcomes from the real channel names: 15 npz, 3 MIRepNet `SKIPPED (channel map)`; EEGPT and Signal-JEPA use 19/19 ds004504 channels via the four logged IFCN renames.
