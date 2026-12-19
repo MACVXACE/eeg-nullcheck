@@ -364,3 +364,24 @@
   `BCIC-IV-2a` is not an alias. The test `test_outside_mentions_are_information_only` exercises outside-section
   detection with it as an unmapped target (GREEN, lines 29/30/37).
 - No network access in this step (offline fixtures; the SHA-sandwich test serves committed snapshot bytes).
+
+## 2026-12-19 — NC-V2-001 Step 2: P6 null cache + live per-permutation progress (v2 harness)
+
+- New: `src/eeg_nullcheck/fm/harness.py` (`run_audit`, `CachingEngine`, `Progress`, key/hash helpers),
+  `scripts/bench_p6_cache.py`, `tests/unit/test_v2_harness.py` (data-free: key sensitivity, oracle file set == the
+  20 `eval/LOCK.sha256` entries and hashes, progress throttling), `tests/realdata/test_v2_harness_real.py` (BNCI s1).
+  The owner named `tests/unit/test_v2_harness.py`. The bit-identity regression needs real data, so it lives in
+  `tests/realdata/` per CLAUDE.md §1, under a distinct basename to avoid a pytest module-name clash.
+- Hook: `CachingEngine(Engine)` overrides only `permutation_null` and calls the locked `engine._perm_one` (owner
+  Q8) through `joblib.Parallel(return_as="generator")` for per-permutation stderr progress. `run_audit` repeats the
+  locked `audit()` steps with that engine swapped into the context. No locked file edited or monkeypatched.
+- Cache key (owner Q9): `dataset_sha256`, `split_hash`, `seed`, `n_perm`, `family`, `oracle` (SHA-256 over the 20
+  locked files' hashes, computed inside the installed package) and versions (eeg_nullcheck, numpy, scipy, scikit-learn).
+  Each hit checks the stored pre-image and the null checksum and recomputes permutations 0–1 bit-exactly; otherwise
+  `NullCacheCorrupt` (NC-E017).
+- Regression (`tests/realdata/test_v2_harness_real.py`, 3 tests): `run_audit` equals locked `audit()` (JSON, timestamp
+  and runtime stripped) with no cache, cold cache, warm cache, and warm cache read with `n_jobs=2`. Edited copies of a
+  real cache entry (checksum broken; permutation 0 changed with a valid checksum; pre-image seed changed) each raise
+  `NullCacheCorrupt`. Standalone run: 9 passed in 191.33 s (with the unit file).
+- Q10 (hard `n_jobs=1` below 16 GiB) is enforced in the census (Module C), not in `run_audit`. The locked n_jobs
+  parity tests run `n_jobs=2` on this 8 GB machine.
