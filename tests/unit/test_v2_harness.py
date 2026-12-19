@@ -1,6 +1,6 @@
 """Data-free properties of the v2 harness (docs/V2_FM_PLAN.md §4): cache-key sensitivity, oracle fingerprint
 and progress throttling. The bit-identical regression against locked audit() needs real data and lives in
-tests/realdata/test_v2_harness.py. Fold index arrays here are small index arrays (CLAUDE.md §1 allows them in
+tests/realdata/test_v2_harness_real.py. Fold index arrays here are small index arrays (CLAUDE.md §1 allows them in
 tests/unit for combinatorial properties of splits); no signal is built.
 """
 

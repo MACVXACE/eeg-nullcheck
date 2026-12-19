@@ -300,6 +300,11 @@ def _alias_doc() -> dict[str, Any]:
     return doc
 
 
+def canonical_ids() -> list[str]:
+    """The canonical dataset ids of aliases.yaml (the datasets P7 and Module B know)."""
+    return sorted(_alias_doc()["datasets"])
+
+
 def target(canonical: str) -> Target:
     """Alias set of a dataset (aliases.yaml). An unmapped dataset matches only its own id."""
     entry = _alias_doc()["datasets"].get(canonical, {})

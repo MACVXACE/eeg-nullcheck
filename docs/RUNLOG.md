@@ -412,3 +412,38 @@
 - Owner approvals recorded: the 5th BIOT fixture, the realdata/unit split of the harness tests, the
   installed-package oracle hash, and Q10 enforced in `shortcut_census.py`. SPEC §2.4 NC-E013–E017 added by the owner
   (`2985e9f`).
+
+## 2026-12-19 — NC-V2-001 Module B: frozen-embedding bridge, ESFR, GPU extractor
+
+- New: `src/eeg_nullcheck/fm/embeddings.py`, `src/eeg_nullcheck/fm/models.yaml`, `scripts/extract_fm_embeddings.py`,
+  `scripts/fm_extract_requirements.txt`, `scripts/export_fm_container.py`, `docs/FM_EXTRACTION.md`,
+  `tests/unit/test_fm_embeddings.py` (30), `tests/realdata/test_fm_embeddings_real.py` (16). `contamination.py`
+  gains `canonical_ids()`. Plan §3.8 lists every difference from the pre-registered §3 text. No locked file changed.
+- What the module does:
+  - `export_container` writes the EEG bytes and per-epoch SHA-256 digests, with no labels or subject ids.
+  - `verify()` raises NC-E016 before any probe. It checks the npz SHA-256 and format, `container_sha256`, the task
+    digests epoch for epoch, the P5 digests, and the model block against the P7 card.
+  - `FrozenEmbedding` and `make_fm_lr` give a linear probe through the v2 harness. `identity_report` adds the
+    Q6 pooled P3-only diagnostic.
+  - `esfr()` is context only, with paired subject-bootstrap CIs from the locked `subject_bootstrap`.
+- Real-data checks on BNCI2014_001 s1 (and s1–2 for ESFR):
+  - frozen lookup of the locked psd-lr features (engine L1, `<f8`) gives a report identical to locked `audit()` with
+    psd-lr, timestamps, runtimes and the estimator repr stripped;
+  - ESFR is exactly 1 with CI [1, 1] for identical features;
+  - each edited copy (digest flipped, epochs reordered, row missing, container hash, `n_epochs`, NaN row, wrong
+    SHA, missing sidecar) raises NC-E016 before any probe starts.
+  No score was printed or stored outside pytest.
+- Extractor scratch smoke test, not committed and not in `.venv`:
+  - Python 3.12 venv in the session scratchpad with braindecode 2.1.0 and torch 2.16.0 (CPU);
+  - every roster class built from its constructor with no weights downloaded, on the real BNCI s1 export;
+  - the five channel-compatible models produced task and P5 embeddings, and `.venv` `verify()` accepted every file
+    with its real P7 card;
+  - MIRepNet's 45-channel template is missing channels on D-A, D-B and D-C, so the extractor writes
+    `SKIPPED (channel map)` (owner Q15).
+- Pins: torch 2.16.0's Linux wheel depends on CUDA 13 libraries, and numpy 2.5.5 and scipy 1.18.1 have no Python 3.11
+  wheels, so the GPU host needs Python 3.12 or later. Whether the wheel has sm_75 (T4) kernels was not checked; the
+  extractor refuses with a message and `--device cpu` is the fallback.
+- Note for Module C: `FrozenEmbedding` keeps each table as float64 for the whole process. The census should clear
+  `embeddings._TABLES` between models.
+- Commands: `.venv/bin/pytest -q` → 253 passed, 346 warnings in 771.88 s; `ruff check src tests scripts examples` →
+  all checks passed; `mypy --strict src/` → no issues in 39 source files.

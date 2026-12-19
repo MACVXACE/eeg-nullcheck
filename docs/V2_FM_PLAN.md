@@ -408,6 +408,28 @@ ESFR(FM) = (A_id(FM)  - c_id) / (A_id(ref) - c_id)
 4. **`.venv` purity:** `importlib.util.find_spec("torch")` and `find_spec("braindecode")` are `None`, and no
    `import torch|braindecode` appears under `src/` (AST).
 
+### 3.8 As implemented (Module B, 2026-12-19; owner instructions of the same day)
+
+Where the code differs from §3.1–§3.7, the code is listed here; nothing below changes a locked file.
+
+| Item | §3 text | Implemented |
+|---|---|---|
+| Test files | `tests/realdata/test_fm_bridge.py` | `tests/unit/test_fm_embeddings.py` (data-free) and `tests/realdata/test_fm_embeddings_real.py`, as the owner named them |
+| `container_sha256` | SHA-256 over task digests, pre digests, `y`, meta | Composed: schema line, the v2 `dataset_sha256` (eeg, aux, y, subject/session/run, line_freq, label_scope), `ch_names`, `sfreq`, `n_epochs`, task digests, packed `pre_valid` mask, valid-window digests |
+| Export of P5 windows | `eeg_pre.npy` + `pre_valid.npy` | `eeg_pre.npy` holds valid windows only (the extractor never reads NaN) plus `pre_index.npy`; the mask is inside `container_sha256` |
+| Task-digest check | every container digest present in the npz | Stricter: the npz digests equal the container's epoch for epoch, in order (owner: "epoch-for-epoch") |
+| Layer and pooling | per model in `models.yaml` | One setting for every model: braindecode's `model(x, return_features=True)["embedding"]`, fixed in `models.yaml` |
+| Extraction checks | §3.6 | Also: the README at the pinned revision must equal the P7-pinned SHA-256; every parameter outside `final_layer` must come from the checkpoint (braindecode's load record); exact version pins (`scripts/fm_extract_requirements.txt`) |
+| Channel map | checked per (model, dataset) | `models.yaml` mode `any` / `vocabulary` / `template`; never interpolated, zero-filled or renamed; a failed template writes `.skipped.json` (exit 3) |
+| ESFR inputs | two P3 outputs | `esfr(task_fm, task_ref, id_fm, id_ref)`. The task reports give the headline accuracy (auto scope). The identity reports give subject-ID accuracy: the task report itself when its P3 measured it (D-A), else a P3-only `fit_scope="pooled"` run (Q6), labelled as a pooled representation diagnostic |
+| ESFR CIs | none specified | Paired subject bootstrap with the locked `subject_bootstrap`, B and CI percentiles from `locked.yaml`, stream key `("ESFR", "bootstrap")`; no CI when any draw has `A_id(ref) - chance <= near_chance_delta` |
+| One-subject containers | not specified | No pooled identity run (subject ID needs two subjects); ESFR reports N/A |
+| Export script | `fm.embeddings.export_container` | Plus `scripts/export_fm_container.py`, which builds from `configs/demo/*.yaml` exactly as the v1 CLI does |
+
+Owner questions raised by the implementation (Q13–Q16: input units, pretraining preprocessing, channel template,
+10-20 name synonyms) are in `docs/FM_EXTRACTION.md` §7. `models.yaml` stays `owner_status: provisional` until they
+are answered.
+
 ---
 
 ## 4. Dataset-level P6 null cache and live `stderr` progress (v2 harness, `src/eeg_nullcheck/fm/harness.py`)
