@@ -112,6 +112,32 @@ def test_resample_ratios_for_the_roster_rates():
         x.resample_ratio(250.0, 200.5)
 
 
+def test_model_sfreq_uses_config_json_then_models_yaml_fallback():
+    x = _extractor()
+    spec = {"repo": "braindecode/m", "expected_sfreq": 200}
+    assert x.model_sfreq({"sfreq": 200}, spec) == (200.0, "config_json")
+    assert x.model_sfreq({"sfreq": 200.0}, spec) == (200.0, "config_json")
+    assert x.model_sfreq({}, spec) == (200.0, "models_yaml_fallback")
+    assert x.model_sfreq({"sfreq": None}, spec) == (200.0, "models_yaml_fallback")
+    assert x.model_sfreq({"sfreq": 256}, {"repo": "braindecode/m", "expected_sfreq": None}) == (256.0, "config_json")
+    with pytest.raises(x.ExtractionError, match=r"!= models\.yaml expected_sfreq"):
+        x.model_sfreq({"sfreq": 256}, spec)
+    for config in ({}, {"sfreq": None}):
+        with pytest.raises(x.ExtractionError, match=r"declares no sfreq and models\.yaml has no expected_sfreq"):
+            x.model_sfreq(config, {"repo": "braindecode/m", "expected_sfreq": None})
+
+
+def test_every_roster_model_has_an_expected_sfreq_with_evidence():
+    """The models.yaml fallback must exist for every model; STEEGFormer's 128 Hz is quoted from its pinned card."""
+    doc = yaml.safe_load((REPO / "src" / "eeg_nullcheck" / "fm" / "models.yaml").read_text())
+    rates = {name: spec["expected_sfreq"] for name, spec in doc["models"].items()}
+    assert rates == {"cbramod-pretrained": 200, "eegpt-pretrained": 256, "labram-pretrained": 200,
+                     "STEEGFormer-base": 128, "signal-jepa": 128, "mirepnet-pretrained": 250}
+    card = (next(FIX.glob("STEEGFormer-base@*")) / "README.md").read_text()
+    quote = "Preprocessing: notch, 0.1-64 Hz band-pass, 128 Hz, per-channel z-score (E.3)"
+    assert quote in card and quote in doc["models"]["STEEGFormer-base"]["sfreq_evidence"]
+
+
 def test_preprocess_length_and_epoch_locality():
     """resample_poly length arithmetic, and each epoch's output does not depend on its batch (epoch-local)."""
     x = _extractor()

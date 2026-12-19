@@ -24,7 +24,9 @@ preprocessing:
     container order. template: every vocabulary channel must exist, in vocabulary order, else the cell is SKIPPED
     (Q15)"
   - "scale: volts to input_unit (uV = x 1e6; owner Q13)"
-  - "resample_poly: 250 Hz to the sfreq in the pinned config.json, padtype='line' (the container's own method)"
+  - "resample_poly: 250 Hz to the sfreq in the pinned config.json, padtype='line' (the container's own method).
+    When config.json omits sfreq or sets it to null, expected_sfreq below is used; provenance records
+    sfreq_source (config_json or models_yaml_fallback). A declared sfreq must equal expected_sfreq"
   - "cast: float32"
 models:
   cbramod-pretrained:
@@ -78,8 +80,9 @@ models:
     init_kwargs: {}
     forward_kwargs: {}
     channels: {mode: vocabulary, vocabulary: "braindecode.models.steegformer:STEEGFORMER_CHANNEL_ORDER"}
-    expected_sfreq: null
-    sfreq_evidence: "none stated; the extractor uses config.json sfreq"
+    expected_sfreq: 128
+    sfreq_evidence: "card (pinned README, paper App. E.3): 'Preprocessing: notch, 0.1-64 Hz band-pass, 128 Hz,
+      per-channel z-score (E.3)'; braindecode 2.1.0 steegformer.py states no rate"
     input_unit: uV
     unit_source: assumed_uV_unverified
     unit_evidence: "none in braindecode 2.1.0 or the pinned card (owner Q13)"

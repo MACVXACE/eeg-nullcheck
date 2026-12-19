@@ -114,7 +114,12 @@ Download `/kaggle/working/embeddings` from the Output tab.
      in the npz provenance (`channels.renamed`), and `verify()` rejects any other rename (NC-E016);
   2. volts to µV for every model (Q13). `unit_source` records `card_documented` for Signal-JEPA and
      `assumed_uV_unverified` for the other five;
-  3. `resample_poly(padtype="line")` to the rate in the pinned `config.json`;
+  3. `resample_poly(padtype="line")` to the rate in the pinned `config.json`. When `config.json` omits `sfreq` or
+     sets it to `null` (CBraMod, LaBraM and STEEGFormer at their pinned revisions, per the owner's 2026-12-19
+     Colab run, exit 2), the rate is `models.yaml`
+     `expected_sfreq`: 200, 200 and 128 Hz, each with its `sfreq_evidence`. A declared rate must equal
+     `expected_sfreq`. The npz provenance records `sfreq_source` (`config_json` or `models_yaml_fallback`) on the
+     `resample_poly` step, next to the scale step's `unit_source`;
   4. float32.
 - **Not applied (Q14):** no band-pass, normalisation or Euclidean alignment. Session-level alignment would use test
   trials.

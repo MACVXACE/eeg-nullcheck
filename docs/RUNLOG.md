@@ -472,3 +472,29 @@
 - `/usr/bin/time -l` (log in the session scratchpad): ds004504 76.86 s real, 7087265552 B peak footprint; bnci2014_001 26.48 s, 1971963920 B; lee2019_mi 1254.50 s, 17851823400 B (in swap on this 8 GB Mac, like the v1 D-C build).
 - Check: the archived extractor's `load_export` (scratch Python 3.12 venv from the pin file) re-hashed every file and every epoch of all three exports without error; the three archived files are byte-identical to HEAD.
 - Expected extractor outcomes from the real channel names: 15 npz, 3 MIRepNet `SKIPPED (channel map)`; EEGPT and Signal-JEPA use 19/19 ds004504 channels via the four logged IFCN renames.
+
+## 2026-12-20 — NC-V2-001: sfreq fallback for configs without a rate (first GPU batch, exit 2)
+
+- Owner report from Colab (torch 2.16.0+cu132, T4): eegpt-pretrained and signal-jepa extracted on all three exports;
+  mirepnet-pretrained exited 3 (`SKIPPED (channel map)`, expected, Q15); cbramod-pretrained, labram-pretrained and
+  STEEGFormer-base exited 2 because their pinned `config.json` has no `sfreq` (missing or null).
+- `models.yaml`: STEEGFormer-base `expected_sfreq` null → 128. Evidence is the P7-pinned card (fixture SHA-256
+  `55dcbd85…` = `readme_sha256`): "Preprocessing: notch, 0.1-64 Hz band-pass, 128 Hz, per-channel z-score (E.3)".
+  The old evidence line ("none stated") was wrong. braindecode 2.1.0 `steegformer.py` (wheel read in the session
+  scratchpad, not installed) states no rate and discards `sfreq` in `__init__`; CBraMod and LaBraM do the same.
+  The paper and the GitHub repository were not fetched (CLAUDE.md §9). CBraMod and LaBraM keep 200.
+- Extractor: `model_sfreq(config, spec)` uses `config.json` `sfreq` when declared (it must equal `expected_sfreq`),
+  else `expected_sfreq`, else refuses. Provenance: `sfreq_source` (`config_json` | `models_yaml_fallback`) on the
+  `resample_poly` step, next to `unit_source` on the scale step; `model.config_sfreq` keeps the raw config value
+  (null for the fallback). braindecode `from_pretrained` fills `sfreq` from `config.json` only when the kwarg is not
+  given; the extractor always passes it.
+- Existing GPU outputs (6 npz, written by the `781de88` extractor: `script_sha256 4e67f372…`,
+  `models_yaml_sha256 43fae696…`, both equal to `git show 781de88`): `config.json` declared 256 (EEGPT) and 128
+  (Signal-JEPA), the unchanged `config_json` path, so no re-extraction. `verify()` checks neither
+  `extractor.*` hash nor `sfreq_source`. Scratch `verify()` with the P7 fixture cards (no score):
+  - BNCI2014_001 eegpt, signal-jepa: ACCEPTED (2592 epochs, 2592 P5 windows, renames {});
+  - ds004504 eegpt, signal-jepa: ACCEPTED (26888 epochs, P5 unsupported, renames T3→T7, T4→T8, T5→P7, T6→P8);
+  - Lee2019_MI eegpt, signal-jepa: ACCEPTED (4000 epochs, 4000 P5 windows, renames {}).
+- Tests: 2 new unit tests (fallback rules; every roster model has an `expected_sfreq`, STEEGFormer's quoted in its
+  card). `.venv/bin/pytest -q` → 258 passed, 346 warnings in 829.03 s; `ruff check src tests scripts examples` → all
+  checks passed; `mypy --strict src/` → no issues in 39 source files.

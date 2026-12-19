@@ -13,7 +13,8 @@ or, when the model's channels cannot be taken from the recording without interpo
 
 Every export file and every epoch digest is re-checked before the model runs. Preprocessing is epoch-local:
 channel selection by name (the only renaming is the owner-Q16 IFCN 1991 synonym map, logged), volts to the
-model's input unit, resample_poly to the model's config.json rate, float32. The embedding is braindecode's own
+model's input unit, resample_poly to the model's config.json rate (models.yaml expected_sfreq when config.json
+declares none; sfreq_source records which), float32. The embedding is braindecode's own
 model(x, return_features=True)["embedding"]. Every parameter outside the classification head must come from the
 pinned checkpoint, else the script refuses.
 
@@ -197,6 +198,19 @@ def resample_ratio(src: float, dst: float) -> tuple[int, int]:
     return f.numerator, f.denominator
 
 
+def model_sfreq(config: dict[str, Any], spec: dict[str, Any]) -> tuple[float, str]:
+    """(rate the model is fed, sfreq_source). config.json's sfreq when it declares one (it must equal models.yaml
+    expected_sfreq when that is set); models.yaml expected_sfreq when config.json omits sfreq or sets it to null."""
+    declared, expected = config.get("sfreq"), spec.get("expected_sfreq")
+    if declared is not None:
+        if expected is not None and float(declared) != float(expected):
+            raise ExtractionError(f"config.json sfreq {declared} != models.yaml expected_sfreq {expected}")
+        return float(declared), "config_json"
+    if expected is None:
+        raise ExtractionError(f"{spec['repo']} config.json declares no sfreq and models.yaml has no expected_sfreq")
+    return float(expected), "models_yaml_fallback"
+
+
 def out_samples(n: int, up: int, down: int) -> int:
     return math.ceil(n * up / down)
 
@@ -314,11 +328,7 @@ def main(argv: list[str] | None = None) -> int:
         raise ExtractionError(f"README.md at {spec['revision']} is {readme_sha}, models.yaml pins "
                               f"{spec['readme_sha256']}")
     config = json.loads(Path(files["config.json"]).read_text())
-    sfreq = config.get("sfreq")
-    if sfreq is None:
-        raise ExtractionError(f"{spec['repo']} config.json declares no sfreq")
-    if spec.get("expected_sfreq") is not None and float(sfreq) != float(spec["expected_sfreq"]):
-        raise ExtractionError(f"config.json sfreq {sfreq} != models.yaml expected_sfreq {spec['expected_sfreq']}")
+    sfreq, sfreq_source = model_sfreq(config, spec)
     up, down = resample_ratio(float(meta["sfreq"]), float(sfreq))
     scale = UNIT_SCALE[spec["input_unit"]] / UNIT_SCALE[meta["units"]]
     n_task = out_samples(meta["n_task_samples"], up, down)
@@ -356,7 +366,8 @@ def main(argv: list[str] | None = None) -> int:
                   "card_readme_sha256": readme_sha, "braindecode_card_datasets": card_datasets,
                   "class": spec["class"], "init_kwargs": spec.get("init_kwargs", {}),
                   "forward_kwargs": sorted(fwd), "config_sha256": sha256_file(files["config.json"]),
-                  "config_sfreq": sfreq, "weights": {n: sha256_file(files[n]) for n in spec["weights"]},
+                  "config_sfreq": config.get("sfreq"),
+                  "weights": {n: sha256_file(files[n]) for n in spec["weights"]},
                   "n_params": n_params, "untrained_outside_head": []},
         "channels": {"mode": spec["channels"]["mode"], "vocabulary": spec["channels"].get("vocabulary"),
                      "used": selected, "recording_names": [meta["ch_names"][i] for i in idx],
@@ -367,7 +378,7 @@ def main(argv: list[str] | None = None) -> int:
             {"op": "scale", "from": meta["units"], "to": spec["input_unit"], "factor": scale,
              "unit_source": spec["unit_source"]},
             {"op": "resample_poly", "from_hz": meta["sfreq"], "to_hz": sfreq, "up": up, "down": down,
-             "padtype": "line"},
+             "padtype": "line", "sfreq_source": sfreq_source},
             {"op": "cast", "dtype": "float32"}],
         "extraction": {"call": doc["embedding"]["call"], "pooling": doc["embedding"]["pooling"],
                        "d": int(emb.shape[1]), "device": args.device, "batch_size": args.batch_size,
