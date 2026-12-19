@@ -164,7 +164,7 @@ census number exists.
 
 | Canonical | Relation | Ids | Evidence |
 |---|---|---|---|
-| `ds004504` | same | `ds004504`, `on004504` | SPEC §6 (OpenNeuro snapshot 1.0.9); the `on` = OpenNeuro-copy convention in the card preamble (`labram-pretrained@c644177b`) |
+| `ds004504` | same | `ds004504` | SPEC §6 (OpenNeuro snapshot 1.0.9). The derived NEMAR id `on004504` was removed by the owner (2026-12-19, Q3): no card lists it |
 | `BNCI2014_001` | same | `BNCI2014_001`, `nm000139` | `STEEGFormer-base@150c4156` row "nm000139 … BCI Competition IV dataset 2a … MOABB BNCI2014_001"; `mirepnet-pretrained@34af751b` note |
 | `Lee2019_MI` | same | `Lee2019_MI`, `nm000338` | SPEC §6 / NC-34; `signal-jepa@d7ce10fd` row "nm000338 … MOABB Lee2019_MI" |
 | `Lee2019_MI` | same_cohort | `Lee2019_ERP`, `nm000323`, `Lee2019_SSVEP`, `nm000273` | `signal-jepa@d7ce10fd`: "Lee2019 subjects 1-40, all three paradigms pooled", so subject numbering is shared across paradigms |

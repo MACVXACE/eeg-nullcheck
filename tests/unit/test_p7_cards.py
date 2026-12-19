@@ -170,6 +170,7 @@ def test_outside_mentions_are_information_only():
 def test_alias_map_has_no_speculative_aliases():
     # owner Q3: BCIC-IV-2a is not an alias of BNCI2014_001
     assert c.target("BNCI2014_001").same == frozenset({"bnci2014_001", "nm000139"})
+    assert c.target("ds004504").same == frozenset({"ds004504"})               # no derived on004504
 
 
 def test_result_is_json_serialisable_and_carries_non_claims():

@@ -402,3 +402,13 @@
     the 21.9 s build).
 - No accuracy or score was printed or stored by the script. The verdict states appear only in the progress log.
 - D-A was not benchmarked (cold P6 alone is 13526.8–23421.0 s in the v1 demo JSONs).
+
+## 2026-12-19 — NC-V2-001: remove derived alias `on004504` (owner review of Steps 1–2)
+
+- The owner asked to remove the derived alias "`nm004504`". The alias map holds no such id; the only derived alias was
+  `on004504` (NEMAR `on` convention), so that one was removed from `src/eeg_nullcheck/fm/aliases.yaml`.
+  `ds004504` now matches only `ds004504`. `docs/V2_FM_PLAN.md` §2.3 updated. `test_alias_map_has_no_speculative_aliases`
+  pins it. The 42-check P7 matrix is unchanged (no fetched card lists either id).
+- Owner approvals recorded: the 5th BIOT fixture, the realdata/unit split of the harness tests, the
+  installed-package oracle hash, and Q10 enforced in `shortcut_census.py`. SPEC §2.4 NC-E013–E017 added by the owner
+  (`2985e9f`).
