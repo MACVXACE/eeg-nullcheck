@@ -309,3 +309,19 @@
 - Warning to note: sklearn 1.10 `FutureWarning` that `LogisticRegression(C=...)` is removed in 1.14 (the locked
   default estimators use `C=1.0`). Pinned at scikit-learn 1.10.0 in `requirements.lock.txt`.
 - Packet: `docs/GATE_3_PACKET.md`.
+
+## 2026-12-19 — NC-V2-001 Stop Gate 2: design and live card verification (branch `v2-fm-shortcut-tax`)
+
+- Change: `docs/V2_FM_PLAN.md` (design only). No `src/`, `scripts/`, test, config or locked file written
+  (`eval/LOCK.sha256` untouched). No torch/braindecode in `.venv` (checked with `importlib.util.find_spec`: both None).
+- Network (CLAUDE.md §9, NC-V2-001 allowlist only), read-only HTTPS GET with `curl -sS -f`, at 2026-12-19T08:00:59Z:
+  `https://huggingface.co/api/models?author=braindecode&limit=200` (148 repos);
+  `https://huggingface.co/api/models/braindecode/<repo>` and `https://huggingface.co/braindecode/<repo>/raw/main/README.md`
+  for 21 repos. The commit SHA of each of the 10 cards in the plan's Table 1 was read again after the fetch: all unchanged.
+  Snapshots stay in the session scratchpad (not committed; plan Q2). Commit SHAs and README SHA-256s: plan Table 1.
+- No metric was computed. Numbers quoted in the plan come from `results/demo/*/*/nullcheck-report.json`
+  (`probes.*.runtime_s`, `dataset.n_epochs`) and `results/demo/{ds004504_day8,day8_db_dc}.log` (peak memory footprint),
+  read by script; `hw.memsize` = 8589934592. RAM/hashing figures for v2 are labelled arithmetic estimates.
+- Checks (code unchanged since `d2ee2b2`): `.venv/bin/pytest -q`: 137 passed (0 failed, 0 skipped), 292 warnings,
+  497.25 s. `.venv/bin/ruff check src tests scripts examples`: clean. `.venv/bin/mypy --strict src/`: clean.
+- Stop: awaiting owner approval of `docs/V2_FM_PLAN.md` and decisions Q1–Q12 before any implementation.
