@@ -138,6 +138,15 @@ def test_every_roster_model_has_an_expected_sfreq_with_evidence():
     assert quote in card and quote in doc["models"]["STEEGFormer-base"]["sfreq_evidence"]
 
 
+def test_init_kwargs_are_the_pre_registered_compatibility_settings():
+    """Only settings that make the checkpoint load in full; LaBraM keeps its trained final norm (no fc_norm)."""
+    doc = yaml.safe_load((REPO / "src" / "eeg_nullcheck" / "fm" / "models.yaml").read_text())
+    assert {name: spec["init_kwargs"] for name, spec in doc["models"].items()} == {
+        "cbramod-pretrained": {}, "eegpt-pretrained": {"chan_proj_type": "none"},
+        "labram-pretrained": {"use_mean_pooling": False}, "STEEGFormer-base": {},
+        "signal-jepa": {"channel_embedding": "pretrain_aligned"}, "mirepnet-pretrained": {}}
+
+
 def test_preprocess_length_and_epoch_locality():
     """resample_poly length arithmetic, and each epoch's output does not depend on its batch (epoch-local)."""
     x = _extractor()

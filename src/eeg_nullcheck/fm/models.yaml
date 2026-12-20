@@ -63,7 +63,10 @@ models:
     readme_sha256: cd252e78f3a259d7e5fa7776fe552af893e4e1fb93d1b603a8c743bf9ff9ca64
     class: Labram
     weights: [model.safetensors]
-    init_kwargs: {}
+    # braindecode 2.1.0 defaults use_mean_pooling=True, which drops the checkpoint's trained final `norm` and adds an
+    # untrained fc_norm (refused: untrained outside the head). False keeps the trained per-token `norm`; the
+    # return_features embedding is still the mean over patch tokens (CLS excluded), as in `embedding` above.
+    init_kwargs: {"use_mean_pooling": false}
     forward_kwargs: {"ch_names": "$selected"}
     channels: {mode: vocabulary, vocabulary: "braindecode.models.labram:LABRAM_CHANNEL_ORDER"}
     expected_sfreq: 200

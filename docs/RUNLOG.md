@@ -498,3 +498,29 @@
 - Tests: 2 new unit tests (fallback rules; every roster model has an `expected_sfreq`, STEEGFormer's quoted in its
   card). `.venv/bin/pytest -q` → 258 passed, 346 warnings in 829.03 s; `ruff check src tests scripts examples` → all
   checks passed; `mypy --strict src/` → no issues in 39 source files.
+
+## 2026-12-20 — NC-V2-001: LaBraM use_mean_pooling=false; verify() on all 12 GPU npz files
+
+- Owner report from Kaggle (T4, torch 2.16.0+cu132, extractor `096f865`): cbramod-pretrained and STEEGFormer-base
+  extracted on all three exports; labram-pretrained exited 2 on all three, with `fc_norm.weight` and `fc_norm.bias`
+  untrained outside the head (braindecode 2.1.0 default `use_mean_pooling=True`). The owner checked on the Kaggle GPU
+  that `{"use_mean_pooling": False}` builds with `untrained_params == []`.
+- `models.yaml` labram-pretrained `init_kwargs: {"use_mean_pooling": false}`. Checked against braindecode 2.1.0
+  `labram.py` (the wheel in the session scratchpad, not installed):
+  - `True` sets `norm` to Identity and adds an initialised `fc_norm`; the loader drops the checkpoint's `norm.*`.
+  - `False` keeps the trained final per-token `norm`, with no `fc_norm`.
+  - `return_features` calls `forward_features(return_all_tokens=True)` and returns the patch tokens (CLS excluded)
+    as `features`. `EEGModuleMixin` mean-pools them into `embedding`, which is the pre-registered call and pooling.
+    The CLS readout documented for `False` belongs to the classification forward, which is never called.
+  - 500-sample epochs → 400 samples at 200 Hz → 2 patches; the checkpoint's 16 time slots cover them, so no slot keeps
+    its initialization.
+- The 12 files on disk are unaffected: none is LaBraM, and `verify()` reads neither `init_kwargs` nor the
+  `models.yaml` hash. The new CBraMod and STEEGFormer files record `script_sha256 a7f85e85…` and
+  `models_yaml_sha256 4191870a…` (= `096f865`), with `sfreq_source: models_yaml_fallback` (200 and 128 Hz,
+  `config_sfreq` null). Scratch `verify()` against rebuilt containers and the P7 fixture cards (no score):
+  - BNCI2014_001: cbramod (d 200), STEEGFormer (d 768), eegpt, signal-jepa ACCEPTED (2592 epochs, 2592 P5 windows);
+  - ds004504: all four ACCEPTED (26888 epochs, P5 unsupported; IFCN renames only for eegpt and signal-jepa);
+  - Lee2019_MI: all four ACCEPTED (4000 epochs, 4000 P5 windows).
+- Tests: 1 new unit test pins every model's `init_kwargs`. `.venv/bin/pytest -q` → 259 passed, 346 warnings in
+  798.87 s; `ruff check src tests scripts examples` → all checks passed; `mypy --strict src/` → no issues in 39
+  source files.

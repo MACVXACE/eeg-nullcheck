@@ -108,6 +108,13 @@ Download `/kaggle/working/embeddings` from the Output tab.
   - Audits are deterministic given the `.npz`.
 - **Embedding:** braindecode's own `model(x, return_features=True)["embedding"]` (mean over all non-feature axes),
   the same for every model, fixed in `src/eeg_nullcheck/fm/models.yaml` before any score exists.
+- **LaBraM `use_mean_pooling: false`** (`init_kwargs`, recorded in the npz `model.init_kwargs`). braindecode 2.1.0's
+  default (`True`) replaces the checkpoint's trained final per-token `norm` with an untrained `fc_norm`, so the
+  extractor refuses it (exit 2, `fc_norm.weight`, `fc_norm.bias`). With `False` every parameter outside the head
+  comes from the checkpoint. The `return_features` path still returns the patch tokens after that `norm`, and the
+  embedding is their mean, with CLS excluded. The CLS readout that braindecode documents for `False` applies only to
+  the classification forward, which is never called. Our 2 s epochs give 2 patches at 200 Hz, within the
+  checkpoint's 16 time slots, so no time slot keeps its initialization.
 - **Preprocessing (epoch-local):**
   1. channel selection by name. The only renaming is the owner-Q16 IFCN 1991 synonym map (T3→T7, T4→T8, T5→P7,
      T6→P8), used only when the model's vocabulary lacks the old name and has the new one. Every rename is logged
