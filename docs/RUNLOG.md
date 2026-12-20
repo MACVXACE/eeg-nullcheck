@@ -539,3 +539,25 @@
   - Lee2019_MI: 5 of 5 (4000 epochs, 4000 P5 windows).
 - Module C census not run. It needs the V2 pre-registration sign-off (plan §5.6, §9 step 4), and
   `scripts/shortcut_census.py` does not exist yet. Logged in `BLOCKED.md`. No FM score computed.
+
+## 2026-12-20 — NC-V2-001: V2 pre-registration packet signed (plan §5.6, §9 step 4)
+
+- `docs/V2_PREREG_PACKET.md` signed by the owner, Varun Bajpai, on 2026-12-20 (all 9 items approved; notes: none).
+  **Signed packet SHA-256: `1388c0cf74958a72775aa01592c29a8b556e64bc6fbd57fc8d5463c3afa50ac6`.** The census `plan.json` copies this value (packet §6 rule 1, §8).
+- `docs/V2_PREREG_MANIFEST.json` SHA-256 `241bc44fa47824aabbbbfafb9a570d864ac20667bc0ed5cfc68acba32dc44e40`. It
+  was generated in the session scratchpad at `479661c` from `~/data/nullcheck-fm`, `models.yaml`, the P7 fixtures
+  and `locked.yaml`. All 18 data files (15 npz, 3 `.skipped.json`) were re-hashed against it just before signing:
+  0 mismatches, 0 unlisted files.
+- Owner decisions recorded in the packet:
+  - S1: classical consistency check kept, with exact states and ints, floats within 1e-6 absolute, and printed
+    numbers within one unit of their last digit;
+  - S2: values only;
+  - FH1: accepted with AMBER excluded;
+  - non-blind classical rows: accepted;
+  - rule 7: descriptive follow-up only;
+  - pooled ESFR runs: 10 FM + 2 psd-lr reference.
+- Pre-sign check of Rule 6, against the full key tree of the six `results/demo/*/*/nullcheck-report.json`
+  (417 leaf paths): `provenance.mne_bids_version` and `provenance.root` (an absolute path, ds004504 only) were
+  added to "Not compared". No git, commit, platform or sklearn/numpy/scipy field exists in those reports.
+- P7, run offline on the pinned fixtures, reproduces all 18 §2.5 roster × dataset states. No FM score was computed.
+  `scripts/shortcut_census.py` is not written yet (next step: plan §9 step 5).

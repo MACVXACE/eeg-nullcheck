@@ -32,7 +32,7 @@
    (content = the GigaDB upload). `docs/DATA_LICENSES.md` and SPEC §6 still say "no file comes from NEMAR". Owner's
    call; not edited.
 
-## 2026-12-20 — NC-V2-001 Module C census requested before the V2 pre-registration sign-off (open, owner decision)
+## 2026-12-20 — NC-V2-001 Module C census requested before the V2 pre-registration sign-off (RESOLVED 2026-12-20)
 
 - **Request.** Run Module C (`scripts/shortcut_census.py`) on the 15 frozen-embedding npz files in
   `~/data/nullcheck-fm/embeddings/` with the pre-registered settings, and summarise the outputs.
@@ -48,3 +48,6 @@
 - **Owner decision needed.** Sign off a V2 pre-registration packet (to be drafted as `docs/V2_PREREG_PACKET.md`
   from §5.2, `models.yaml` and §2.5), including the exploratory hypotheses. Then Module C can be built as its own
   step, with tests, and run.
+- **Resolved 2026-12-20.** The owner signed `docs/V2_PREREG_PACKET.md` (SHA-256
+  `1388c0cf74958a72775aa01592c29a8b556e64bc6fbd57fc8d5463c3afa50ac6`; RUNLOG 2026-12-20). The sign-off blocker is
+  cleared. `scripts/shortcut_census.py` is still to be written (plan §9 step 5), which is work to do, not a blocker.
