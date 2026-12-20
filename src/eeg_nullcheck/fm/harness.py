@@ -41,7 +41,7 @@ from eeg_nullcheck.core import verdicts
 from eeg_nullcheck.core.splits import Fold
 from eeg_nullcheck.errors import NullCacheCorrupt
 from eeg_nullcheck.probes.audit import NEEDS_HEADLINE, PROBES, build_context, compute_headline
-from eeg_nullcheck.probes.engine import L1_CHUNK, Engine, FoldFeatures, Predictions, _perm_one
+from eeg_nullcheck.probes.engine import L1_CHUNK, Engine, FitEvent, FoldFeatures, Predictions, _perm_one
 from eeg_nullcheck.probes.result import AuditResult, ProbeResult
 
 PKG = Path(eeg_nullcheck.__file__).resolve().parent
@@ -233,6 +233,19 @@ class CachingEngine(Engine):
         return null, n_warn
 
 
+def fit_log_summary(events: Sequence[FitEvent]) -> list[dict[str, Any]]:
+    """One line per logged fold fit (record_fits=True): row counts, train/test disjointness and index hashes.
+    Permutation-null refits run in workers and are not logged (NC-31); they reuse these folds' index arrays."""
+    out = []
+    for e in events:
+        fit, pred = np.asarray(e.fit_rows, dtype="<i8"), np.asarray(e.predict_rows, dtype="<i8")
+        out.append({"probe": e.probe, "fold": e.fold, "n_fit": len(fit), "n_predict": len(pred),
+                    "disjoint": not np.intersect1d(fit, pred).size,
+                    "fit_rows_sha256": hashlib.sha256(np.ascontiguousarray(fit).data).hexdigest(),
+                    "predict_rows_sha256": hashlib.sha256(np.ascontiguousarray(pred).data).hexdigest()})
+    return out
+
+
 # --------------------------------------------------------------------------------------------- audit
 def run_audit(ds: AuditDataset, estimator: Any = None, cv: Any = None, claim: str = "auto",
               fit_scope: str = "auto", n_permutations: int | None = None, random_state: int | None = None,
@@ -289,4 +302,6 @@ def run_audit(ds: AuditDataset, estimator: Any = None, cv: Any = None, claim: st
                   "versions": numeric_versions(), "dataset_sha256": dsha or None,
                   "p6_cache_dir": str(cache) if cache is not None else None, "p6_cache": engine.p6_events,
                   "perm_computed": dict(engine.perm_computed), "wall_s": time.perf_counter() - t_all}
+    if record_fits:
+        provenance["fit_log"] = fit_log_summary(engine.fit_log)
     return result, provenance

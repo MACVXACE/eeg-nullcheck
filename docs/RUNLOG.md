@@ -561,3 +561,41 @@
   added to "Not compared". No git, commit, platform or sklearn/numpy/scipy field exists in those reports.
 - P7, run offline on the pinned fixtures, reproduces all 18 §2.5 roster × dataset states. No FM score was computed.
   `scripts/shortcut_census.py` is not written yet (next step: plan §9 step 5).
+
+## 2026-12-20 — NC-V2-001: Module C census built and tested (plan §9 step 5); live census NOT run
+
+- New: `src/eeg_nullcheck/fm/census.py` (logic), `scripts/shortcut_census.py` (thin CLI), `tests/unit/test_census.py`.
+  `fm/harness.py`: additive only. With `record_fits=True`, `run_audit` provenance (never the report) gains
+  `fit_log`: per logged fold fit, the row counts, train/test disjointness and index SHA-256s, for the Rule 7 hygiene
+  audit. No locked or owner-maintained file was touched.
+- Packet §6 rules as implemented:
+  1. `plan.json`: the signed packet SHA-256 (`1388c0cf…`, which must also appear in this RUNLOG), the manifest
+     (`241bc44f…`, pinned by the packet), every manifest `repo_files` hash, every `eval/LOCK.sha256` line, the
+     locked values, the 30 P7 fixture files, the 18 embedding files (sidecars included, no unlisted file allowed),
+     the six v1.0 classical reports (via `results/demo/SHA256SUMS`), the demo configs, and 36 ordered units
+     (21 audited + 3 MIRepNet P7-only + 12 pooled P3). Any drift raises `PinDrift` (an `MissingDataError`, NC-E000).
+     A resume with a different plan raises `PlanChanged`. A rebuilt container must equal its pinned
+     `container_sha256`.
+  2. `verify()` before every FM unit (15 task + 10 pooled). No except clause in `census.py` catches a NullCheck error
+     (AST test).
+  3. Rows are never dropped: MIRepNet shows `SKIPPED (channel map)` with its reason and P7 state, and D-A P5 shows the
+     locked `SKIPPED (no pre-cue windows (no cue onsets))`.
+  6. Field-by-field comparison with `results/demo/*/*/nullcheck-report.json`. The masked-number rule applies to
+     every `reason` key (verdict and P6 family reasons) and to `notes`, `deviations` and `not_scored`. Every other
+     string is exact. A failure stops the census and writes the first differing path to BLOCKED.md.
+  7. An idempotent BLOCKED.md entry with a hygiene audit. A logged fit with train/test overlap stops the census.
+  9. `census.lock` (O_CREAT|O_EXCL; a stale lock is reported, not removed), dataset-major order, writes via
+     tmp → fsync → os.replace with done.json last, n_jobs=1. P7 runs live once per card, and the fetched bytes go to
+     `units/_p7/` and are replayed on resume. A card whose commit, README SHA or P7 states differ from the
+     pre-registered ones stops with `CardRevisionMismatch`.
+- Pins checked on this machine with `build_plan()` (hashing only, nothing written): 18/18 data files, 30/30
+  fixtures, 20/20 locked files, scope 36 units. No container was built and no score was computed.
+- Tests are data-free: real v1.0 reports, real fixtures, and the three `.skipped.json` rebuilt byte for byte from the
+  signed manifest. The audit step is a stand-in returning v1.0 classical reports, in tmp only.
+  `.venv/bin/pytest -q` → 321 passed, 346 warnings in 927 s (before `test_fit_log_summary_reports_overlap_per_fold`
+  was added; the census, AST-gate and oracle-lock tests were then re-run: 65 passed). `ruff check src tests scripts
+  examples` → all checks passed. `mypy --strict src/` → no issues in 40 source files.
+- Observation for the owner (from the v1.0 JSONs, which are not blind): P1 is RED in all six classical reports
+  (D-A and D-C as well as D-B), and P1 uses no estimator. Every FM row will therefore have `summary_state` RED, and
+  the Rule 7 trigger cannot fire on any dataset. Packet §6 rule 7 says it applies to D-A and D-C. Not changed.
+- Live census command (not run): `.venv/bin/python scripts/shortcut_census.py --data ~/data/nullcheck-fm --out results/census`.
