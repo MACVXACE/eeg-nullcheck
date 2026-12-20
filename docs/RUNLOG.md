@@ -524,3 +524,18 @@
 - Tests: 1 new unit test pins every model's `init_kwargs`. `.venv/bin/pytest -q` → 259 passed, 346 warnings in
   798.87 s; `ruff check src tests scripts examples` → all checks passed; `mypy --strict src/` → no issues in 39
   source files.
+
+## 2026-12-20 — NC-V2-001: LaBraM extracted; verify() accepts all 15 npz; Module C census stopped (BLOCKED.md)
+
+- Owner report from Kaggle (T4, torch 2.16.0+cu132, `9adccd7` models.yaml SHA-256 `567c38c2…`): labram-pretrained
+  extracted on all three exports. `~/data/nullcheck-fm/embeddings/` holds 15 npz, 15 `.sha256` and 3 MIRepNet
+  `.skipped.json`.
+- LaBraM provenance (read from each npz): `script_sha256 a7f85e85…`, `models_yaml_sha256 567c38c2…`,
+  `init_kwargs {"use_mean_pooling": false}`, `sfreq_source models_yaml_fallback` (200 Hz, `config_sfreq` null),
+  d 200, `untrained_outside_head []`, channels used 22 / 19 / 62 (BNCI / ds004504 / Lee), no renames.
+- Scratch `verify()` against rebuilt containers and the P7 fixture cards (no score): 15/15 ACCEPTED.
+  - BNCI2014_001: 5 of 5 (2592 epochs, 2592 P5 windows);
+  - ds004504: 5 of 5 (26888 epochs, P5 unsupported; IFCN renames only for eegpt and signal-jepa);
+  - Lee2019_MI: 5 of 5 (4000 epochs, 4000 P5 windows).
+- Module C census not run. It needs the V2 pre-registration sign-off (plan §5.6, §9 step 4), and
+  `scripts/shortcut_census.py` does not exist yet. Logged in `BLOCKED.md`. No FM score computed.

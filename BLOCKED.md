@@ -31,3 +31,20 @@
 5. **D-C transfer route.** RUNLOG 2026-12-19 notes that the s02–s10 bytes came from a NEMAR nm000338 mirror
    (content = the GigaDB upload). `docs/DATA_LICENSES.md` and SPEC §6 still say "no file comes from NEMAR". Owner's
    call; not edited.
+
+## 2026-12-20 — NC-V2-001 Module C census requested before the V2 pre-registration sign-off (open, owner decision)
+
+- **Request.** Run Module C (`scripts/shortcut_census.py`) on the 15 frozen-embedding npz files in
+  `~/data/nullcheck-fm/embeddings/` with the pre-registered settings, and summarise the outputs.
+- **Why it stops here.**
+  1. `docs/V2_FM_PLAN.md` §9 puts step 4, the V2 pre-registration packet (§5.6) with owner sign-off, before step 5,
+     the census. §5.6 covers the roster, layer and pooling per model, Tier-1 datasets with the §2.5 P7
+     expectations, and directionless exploratory hypotheses (e.g. FH1), and says "before any FM score exists".
+     `docs/FM_EXTRACTION.md` §6: "Scores come only from audits run after the V2 pre-registration sign-off (plan
+     §5.6)". No V2 packet exists in `docs/`, and no sign-off appears in RUNLOG, TICKETS or this file.
+  2. `scripts/shortcut_census.py` does not exist. Module C (§5.3–§5.5: matrix, `plan.json`, resumable units,
+     `census.lock`, `census.json/.md/.svg`, live P7 once per card) is not yet implemented.
+- **State.** No FM score has been computed. `verify()` accepted the 15 npz files (RUNLOG 2026-12-20).
+- **Owner decision needed.** Sign off a V2 pre-registration packet (to be drafted as `docs/V2_PREREG_PACKET.md`
+  from §5.2, `models.yaml` and §2.5), including the exploratory hypotheses. Then Module C can be built as its own
+  step, with tests, and run.
