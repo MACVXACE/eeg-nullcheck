@@ -1,0 +1,63 @@
+name: publish
+
+# PyPI release via OIDC Trusted Publishing: no API token is stored in the repository.
+# One-time setup on pypi.org (owner): add a trusted publisher for project eeg-nullcheck with owner MACVXACE,
+# repository eeg-nullcheck, workflow publish.yml, environment pypi.
+# A published GitHub release builds and uploads. A manual run (workflow_dispatch) only builds and checks the
+# distributions (a dry run); it never uploads.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned build tools
+        run: python -m pip install build==1.6.1 twine==7.0.0
+      - name: Build sdist and wheel
+        run: python -m build
+      - name: twine check --strict
+        run: python -m twine check --strict dist/*
+      - name: Check distribution contents
+        run: |
+          set -euo pipefail
+          tar tzf dist/*.tar.gz > sdist.txt
+          grep -Eq '^[^/]+/LICENSE$' sdist.txt || { echo "LICENSE missing from the sdist"; exit 1; }
+          if grep -E '^[^/]+/(\.claude|results|reports|paper)/' sdist.txt; then
+            echo "excluded path found in the sdist"; exit 1
+          fi
+          python -m zipfile -l dist/*.whl > wheel.txt
+          grep -Eq 'dist-info/licenses/LICENSE' wheel.txt || { echo "LICENSE missing from the wheel"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/eeg-nullcheck
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

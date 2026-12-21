@@ -31,6 +31,7 @@ from typing import Any
 import yaml
 
 from eeg_nullcheck.config import locked
+from eeg_nullcheck.errors import MissingDataError
 
 PACKAGES = ("numpy", "scipy", "scikit-learn", "pyriemann", "mne", "mne-bids", "moabb", "matplotlib")
 REPORT_JSON, REPORT_HTML = "nullcheck-report.json", "nullcheck-report.html"
@@ -112,9 +113,18 @@ def spec_from_args(a: argparse.Namespace, argv: Sequence[str]) -> RunSpec:
 
 
 def demo_plan(config_dir: Path, out_root: Path) -> list[RunSpec]:
-    """The locked demo runs: every configs/demo/*.yaml x its estimators, in file-name order."""
+    """The locked demo runs: every configs/demo/*.yaml x its estimators, in file-name order.
+
+    Raises MissingDataError when there is no config (e.g. a pip install run outside a repository checkout): the demo
+    configs ship with the repository, not the wheel, and an empty plan must not pass as a completed demo."""
+    cfg_paths = sorted(config_dir.glob("*.yaml"))
+    if not cfg_paths:
+        raise MissingDataError(
+            f"`eeg-nullcheck demo` needs a repository checkout: no demo configs (*.yaml) in {config_dir.resolve()}. "
+            "The configs are not shipped in the wheel. Run it from the root of a clone of "
+            "https://github.com/MACVXACE/eeg-nullcheck, or use `eeg-nullcheck run` on your own data.")
     specs: list[RunSpec] = []
-    for cfg_path in sorted(config_dir.glob("*.yaml")):
+    for cfg_path in cfg_paths:
         cfg: dict[str, Any] = yaml.safe_load(cfg_path.read_text())
         for est in cfg["estimators"]:
             out = out_root / cfg_path.stem / est
