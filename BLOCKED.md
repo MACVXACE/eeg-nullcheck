@@ -51,3 +51,20 @@
 - **Resolved 2026-12-20.** The owner signed `docs/V2_PREREG_PACKET.md` (SHA-256
   `1388c0cf74958a72775aa01592c29a8b556e64bc6fbd57fc8d5463c3afa50ac6`; RUNLOG 2026-12-20). The sign-off blocker is
   cleared. `scripts/shortcut_census.py` is still to be written (plan §9 step 5), which is work to do, not a blocker.
+
+## 2026-12-21 — NC-V2-001 census stopped: Rule 6 classical consistency failure (bnci2014_001/ts-lr)
+
+- **First differing path:** `provenance.manifest` (exact): census `'/Users/macvxace/eeg-nullcheck/data/MANIFEST.sha256'`, v1.0 `'data/MANIFEST.sha256'`.
+- 1 difference(s) in 3049 compared values; the first 50 are in `units/bnci2014_001/ts-lr/unit.json`.
+- Census report SHA-256 `ff214d214b08f3012081e9ad290f80d87619bc12e80e54b179b1dd6117a75537`; v1.0 `results/demo/bnci2014_001/ts-lr/nullcheck-report.json` SHA-256 `1a91e1fa4d3be129f0961a8e99bd33ac1403f40d110094adbeaaa9c539257753`.
+- Presumed NullCheck bug (packet §6 rule 6). No tolerance is widened. The census stopped; this unit has no done.json.
+- **Resolved 2026-12-21 (NullCheck bug, census wiring only).** The census build hook was
+  `scripts/export_fm_container.build`, which passes `build_moabb` the absolute `REPO/data/MANIFEST.sha256`.
+  v1.0 `cli.execute` passes the relative `data/MANIFEST.sha256`. The census now uses `census_build`
+  (`scripts/shortcut_census.py`), which passes the manifest as `cli.execute` does. It verifies the same file, so the
+  container is the same. The export default is unchanged, because the pinned `export.json` files record the absolute
+  path. Rule 6, the packet, the manifest and every pinned hash are unchanged, and the plan is byte-identical
+  (`b6b5fc59…`). All 8 ds004504 units are still complete. Regression test:
+  `tests/unit/test_census.py::test_census_build_records_the_v1_manifest_path`. The owner re-runs the live census
+  from the repo root (RUNLOG 2026-12-21).
+<!-- census-rule6:c640fe0268dd17255eaaadfd10771bdc80920d72ca8b04820bf7a16c22fb2e9e:ff214d214b08f3012081e9ad290f80d87619bc12e80e54b179b1dd6117a75537 -->

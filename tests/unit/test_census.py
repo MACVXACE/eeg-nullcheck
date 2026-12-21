@@ -691,6 +691,35 @@ def test_script_wires_the_export_builder_and_default_hooks():
     assert "--data" in r.stdout and "--out" in r.stdout
 
 
+def test_census_build_records_the_v1_manifest_path(monkeypatch):
+    """Regression for the 2026-12-21 Rule 6 stop at bnci2014_001/ts-lr: provenance.manifest was the absolute path.
+    A census MOABB container must record the same manifest path as the v1.0 reports, check the same file, and
+    otherwise be built exactly as the export built it. The export default stays absolute, because the pinned
+    export.json files were written with it. The builders are replaced by recorders, so no data is loaded."""
+    monkeypatch.syspath_prepend(str(REPO / "scripts"))
+    import export_fm_container as X
+    import shortcut_census as S
+
+    calls = []
+    for name in ("build_moabb", "build_bids"):
+        monkeypatch.setattr(X, name, lambda *a, **k: calls.append((a, k)) or SimpleNamespace())
+    monkeypatch.delenv("NULLCHECK_MANIFEST", raising=False)
+    monkeypatch.chdir(REPO)
+    for ds in C.DATASETS:
+        cfg = REPO / C.CONFIGS / f"{STEM[ds]}.yaml"
+        calls.clear()
+        census_id, export_id = S.census_build(cfg)[1], X.build(cfg)[1]
+        (ca, ck), (ea, ek) = calls
+        assert census_id == export_id and ca == ea
+        if "manifest" not in ek:  # BIDS (ds004504): nothing changes
+            assert ck == ek
+            continue
+        v1_paths = {v1(STEM[ds], est)["provenance"]["manifest"] for est in C.CLASSICAL}
+        assert v1_paths == {str(ck["manifest"])} == {"data/MANIFEST.sha256"}
+        assert ck["manifest"].resolve() == ek["manifest"] == REPO / "data" / "MANIFEST.sha256"
+        assert {**ck, "manifest": None} == {**ek, "manifest": None}
+
+
 def test_fit_log_summary_reports_overlap_per_fold():
     import numpy as np
 

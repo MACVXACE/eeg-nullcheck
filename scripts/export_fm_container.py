@@ -24,12 +24,18 @@ from eeg_nullcheck.fm.embeddings import export_container
 REPO = Path(__file__).resolve().parents[1]
 
 
-def build(cfg_path: Path) -> tuple[AuditDataset, str]:
-    """(dataset, canonical P7 id) for one configs/demo/*.yaml, built as cli.execute builds it."""
+def build(cfg_path: Path, manifest: Path | None = None) -> tuple[AuditDataset, str]:
+    """(dataset, canonical P7 id) for one configs/demo/*.yaml, built as cli.execute builds it.
+
+    manifest: the MOABB data manifest, verified and recorded in provenance. None means NULLCHECK_MANIFEST, else the
+    absolute REPO/data/MANIFEST.sha256, which is what the pinned export.json files record. The census passes v1.0's
+    relative path instead (scripts/shortcut_census.py). The BIDS builder ignores it.
+    """
     cfg = yaml.safe_load(cfg_path.read_text())
     classes = tuple(cfg["classes"])
     if cfg["builder"] == "moabb":
-        manifest = Path(os.environ.get("NULLCHECK_MANIFEST", REPO / "data" / "MANIFEST.sha256"))
+        if manifest is None:
+            manifest = Path(os.environ.get("NULLCHECK_MANIFEST", REPO / "data" / "MANIFEST.sha256"))
         return build_moabb(cfg["dataset"], [int(s) for s in cfg["subjects"]], classes=classes,
                            manifest=manifest), str(cfg["dataset"])
     if cfg["builder"] == "bids":

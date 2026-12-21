@@ -599,3 +599,29 @@
   (D-A and D-C as well as D-B), and P1 uses no estimator. Every FM row will therefore have `summary_state` RED, and
   the Rule 7 trigger cannot fire on any dataset. Packet §6 rule 7 says it applies to D-A and D-C. Not changed.
 - Live census command (not run): `.venv/bin/python scripts/shortcut_census.py --data ~/data/nullcheck-fm --out results/census`.
+
+## 2026-12-21 — NC-V2-001: census Rule 6 stop (bnci2014_001/ts-lr, `provenance.manifest`) fixed; live census NOT re-run
+
+- Cause: `scripts/shortcut_census.py` used `export_fm_container.build` as its build hook. That function passes
+  `build_moabb` the absolute `REPO/data/MANIFEST.sha256`, while v1.0 `cli.execute` passes
+  `Path(os.environ.get("NULLCHECK_MANIFEST", "data/MANIFEST.sha256"))`. `build_moabb` records `str(manifest)`.
+  This affects BNCI2014_001 and Lee2019_MI only. ds004504 is built by `build_bids`, which takes no manifest.
+- Fix: `export_fm_container.build(cfg, manifest=None)`. The default (None → env, else absolute) is unchanged, so an
+  export stays as before: the pinned `export.json` files record the absolute path, and their SHA-256s still match the
+  signed manifest (3/3 checked). New `shortcut_census.census_build` passes the manifest as `cli.execute` does, and
+  `Hooks(build=census_build)` uses it. The census must be run from the repo root, as the v1.0 CLI was.
+- Pins: `container_sha256` does not hash provenance, and the census verifies the same manifest file. A fresh
+  `build_plan()` (hashing only, no unit run) is byte-identical to `results/census/plan.json` (SHA-256
+  `b6b5fc593362b17841bd198f2ac88cb394086c75de0c01e94f1c438c64affc5a`). `unit_complete` holds for 8/8 ds004504
+  units, checked by file hashes only; no ds004504 report or score was opened. Not modified: the packet, the manifest,
+  Rule 6, configs, `src/`.
+- Test: `tests/unit/test_census.py::test_census_build_records_the_v1_manifest_path`. The builders are recorders, so
+  no data is loaded. For BNCI2014_001 and Lee2019_MI: census path == both v1.0 reports' `provenance.manifest` ==
+  `data/MANIFEST.sha256`, and it resolves to the export's file. All other build arguments are identical. ds004504
+  calls are identical.
+- Commands: `.venv/bin/pytest -q tests/unit/test_census.py tests/test_oracle_lock.py tests/test_no_synthetic.py` →
+  66 passed. `.venv/bin/ruff check src tests scripts examples` → all checks passed. `.venv/bin/mypy --strict src/` →
+  no issues in 40 source files. `.venv/bin/pytest -q` → 323 passed, 346 warnings in 840 s.
+- BLOCKED.md 2026-12-21 Rule 6 entry marked resolved. Next (owner): from the repo root,
+  `.venv/bin/python scripts/shortcut_census.py --data ~/data/nullcheck-fm --out results/census` resumes at
+  bnci2014_001/ts-lr.
