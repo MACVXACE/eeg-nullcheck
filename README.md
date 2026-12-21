@@ -6,11 +6,11 @@ single-file HTML report saying, probe by probe, whether a shortcut could explain
 For BCI and clinical-EEG ML researchers, reviewers and neurotech teams who want to check a model before they make
 claims about it.
 
-![Identity panel (P3) from the D-A report: headline 0.901, Identity-Lookup 0.995, chance 0.500](reports/demo/ds004504/ts-lr/figures/p3_identity_lookup.png)
+![Identity panel (P3) from the D-A report: headline 0.901, Identity-Lookup 0.995, chance 0.500](https://raw.githubusercontent.com/MACVXACE/eeg-nullcheck/v2.0.0/reports/demo/ds004504/ts-lr/figures/p3_identity_lookup.png)
 
 *From the D-A demo report (OpenNeuro ds004504, Alzheimer's vs control, `ts-lr`, naive shuffled 5-fold):
 the shuffled split scores 0.901. Recognizing the subject and answering with that subject's training label scores
-0.995. Full report: [`reports/demo/ds004504/ts-lr/nullcheck-report.html`](reports/demo/ds004504/ts-lr/nullcheck-report.html)
+0.995. Full report: [`reports/demo/ds004504/ts-lr/nullcheck-report.html`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/reports/demo/ds004504/ts-lr/nullcheck-report.html)
 (JSON: `results/demo/ds004504/ts-lr/nullcheck-report.json`, `headline.score`, `probes.P3.metrics.lookup_accuracy`).*
 
 ## The six probes
@@ -26,7 +26,7 @@ the shuffled split scores 0.901. Recognizing the subject and answering with that
 
 Each probe returns **RED**, **AMBER**, **GREEN**, **SKIPPED** or **N/A** under verdict rules that were pre-registered
 and hash-locked before any demo result existed (`src/eeg_nullcheck/core/locked.yaml`, `eval/LOCK.sha256`, rationale in
-[`docs/THRESHOLDS.md`](docs/THRESHOLDS.md)).
+[`docs/THRESHOLDS.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/docs/THRESHOLDS.md)).
 
 ## Install
 
@@ -78,7 +78,7 @@ Your estimator must be scikit-learn compatible and clonable, take `(n_epochs, n_
 the same epoch-local processing (demean, resample to 250 Hz, line notch). NullCheck never filters continuous data.
 
 Runnable examples on real data (BNCI2014_001 subject 1; download it first, the examples never download):
-[`examples/from_epochs.py`](examples/from_epochs.py), [`examples/from_arrays.py`](examples/from_arrays.py).
+[`examples/from_epochs.py`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/examples/from_epochs.py), [`examples/from_arrays.py`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/examples/from_arrays.py).
 
 ```sh
 python examples/from_arrays.py --probes P1 P4 --out /tmp/nc   # quick: no estimator fits
@@ -101,7 +101,7 @@ missing or hash-mismatched file stops the run.
 
 ## GitHub Action (CI report gate)
 
-[`action.yml`](action.yml) gates an existing `nullcheck-report.json` in CI. It does not run an audit, because CI has no
+[`action.yml`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/action.yml) gates an existing `nullcheck-report.json` in CI. It does not run an audit, because CI has no
 data. Pin it to a commit of this repository:
 
 ```yaml
@@ -124,9 +124,9 @@ data. Pin it to a commit of this repository:
 ## Upstream RFC drafts (not submitted)
 
 Two draft outlines, not yet submitted upstream:
-- [`docs/rfc/braindecode_training_data.md`](docs/rfc/braindecode_training_data.md): machine-readable training data on
+- [`docs/rfc/braindecode_training_data.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/docs/rfc/braindecode_training_data.md): machine-readable training data on
   braindecode model cards;
-- [`docs/rfc/moabb_evaluation_hook.md`](docs/rfc/moabb_evaluation_hook.md): split visibility and accession semantics in
+- [`docs/rfc/moabb_evaluation_hook.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/docs/rfc/moabb_evaluation_hook.md): split visibility and accession semantics in
   MOABB.
 
 Each one lists the format and provenance gaps P7 and P1/P2 ran into in this repository.
@@ -160,7 +160,7 @@ mostly D-A (`results/demo/ds004504_day8.log`, `results/demo/day8_db_dc.log`).
 (`headline.score`, `honest.honest`, `honest.gap_pp`, `honest.gap_ci_pp`, `probes.P1–P6.verdict.state`.) P1 is RED on
 every run because a shuffled split shares the units each claim needs held out. That describes the split, not a
 shortcut. The pre-registered hypotheses H1–H3 held. The write-up, with H4–H5, is in
-[`docs/TECHNICAL_NOTE.md`](docs/TECHNICAL_NOTE.md).
+[`docs/TECHNICAL_NOTE.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/docs/TECHNICAL_NOTE.md).
 
 ## Foundation-model shortcut census (NC-V2-001)
 
@@ -172,13 +172,13 @@ locked states and never change `summary_state`:
 - ESFR = (FM subject-ID accuracy − chance) / (log-PSD subject-ID accuracy − chance).
 
 Roster, settings and exploratory hypotheses FH1–FH4 were signed before any FM score existed, in
-[`docs/V2_PREREG_PACKET.md`](docs/V2_PREREG_PACKET.md) (SHA-256
+[`docs/V2_PREREG_PACKET.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/docs/V2_PREREG_PACKET.md) (SHA-256
 `1388c0cf74958a72775aa01592c29a8b556e64bc6fbd57fc8d5463c3afa50ac6`). FH1–FH4 are reported as values only. Full matrix:
-[`results/census/census.md`](results/census/census.md). Every value is in
-[`results/census/census.json`](results/census/census.json), copied from
+[`results/census/census.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/results/census/census.md). Every value is in
+[`results/census/census.json`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/results/census/census.json), copied from
 `results/census/units/*/*/nullcheck-report.json`.
 
-![shortcut_tax_pp (P2 naive headline − honest, pp, paired CI) per estimator on D-A, D-B and D-C, with each model's P7 state](results/census/census.svg)
+![shortcut_tax_pp (P2 naive headline − honest, pp, paired CI) per estimator on D-A, D-B and D-C, with each model's P7 state](https://raw.githubusercontent.com/MACVXACE/eeg-nullcheck/v2.0.0/results/census/census.svg)
 
 - **Classical parity (Rule 6).** The census re-ran `ts-lr` and `psd-lr` on all three datasets. All six unit reports
   match their v1.0 demo reports, with 0 differences in 23,713 compared values (`census.json` `consistency`).
@@ -216,7 +216,7 @@ Roster, settings and exploratory hypotheses FH1–FH4 were signed before any FM 
 - NullCheck does not evaluate, name or score any published paper. Demo results are produced by NullCheck's own default pipelines on public data.
 - All probe results are **lower bounds** on confounding. Shortcuts not covered by P1–P6 can exist.
 
-Foundation-model census, P7 and ESFR (verbatim from [`results/census/census.md`](results/census/census.md)):
+Foundation-model census, P7 and ESFR (verbatim from [`results/census/census.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/results/census/census.md)):
 
 - P7 GREEN means the target dataset is not in this model card's declared training data. It does not mean these weights never saw it: a dataset missing from a card is not proof of absence.
 - P7 RED means the card declares the target dataset, or a corpus containing it, in the data that shaped these weights. It does not show that a downstream score is invalid, and it does not name or score any paper.
@@ -225,7 +225,7 @@ Foundation-model census, P7 and ESFR (verbatim from [`results/census/census.md`]
 
 ## Limitations
 
-Full list, each grounded in the measured demo numbers: [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md). In short:
+Full list, each grounded in the measured demo numbers: [`docs/LIMITATIONS.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/docs/LIMITATIONS.md). In short:
 
 - **Small N (FM1).** Wide CIs and coarse permutation p. The minimum p is 1/201 for estimator probes and 1/1001 for P3
   lookup and P4. Several demo p-values sit at that floor.
@@ -248,7 +248,7 @@ NullCheck builds on existing work. It is not the first leakage detector. Generic
 `leakproof` covers group overlap and leaky-vs-safe re-evaluation (what P1 and P2 do). The subject-identity shortcut in
 single-label-per-subject EEG tasks is published (Wang et al., arXiv 2410.03057); P3's Identity-Lookup operationalizes
 it. NullCheck's contribution is one EEG-native battery run against your own pipeline, pre-registered hash-locked
-verdicts, and a single-file report. See [`docs/PRIOR_ART.md`](docs/PRIOR_ART.md).
+verdicts, and a single-file report. See [`docs/PRIOR_ART.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/docs/PRIOR_ART.md).
 
 ## Dataset licences
 
@@ -260,7 +260,7 @@ NullCheck redistributes no raw or derivative data. Reports contain summary stati
 | D-B | BNCI2014_001 (BCI Competition IV 2a) | MOABB 1.7.2 | CC-BY-ND-4.0 (per MOABB metadata) |
 | D-C | Lee et al. 2019 (OpenBMI), `Lee2019_MI`, subjects 1–10 | MOABB 1.7.2 (GigaDB `.mat` files) | CC0-1.0 (DataCite, DOI 10.5524/100542) |
 
-Details and caveats: [`docs/DATA_LICENSES.md`](docs/DATA_LICENSES.md).
+Details and caveats: [`docs/DATA_LICENSES.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/docs/DATA_LICENSES.md).
 
 ## Development
 

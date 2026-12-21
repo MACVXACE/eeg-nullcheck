@@ -24,6 +24,7 @@ import hashlib
 import importlib.metadata
 import json
 import re
+import subprocess
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -32,10 +33,10 @@ import matplotlib as mpl
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 
-import eeg_nullcheck
 from eeg_nullcheck.fm.census import _ci, _f, p7_word
 
 REPO = Path(__file__).resolve().parents[1]
+RELEASE_TAG = "v2.0.0"  # the release that ships the census; the paper reports this version, not the working tree's
 CENSUS = Path("results/census/census.json")
 PLAN = Path("results/census/plan.json")
 UNITS = Path("results/census/units")
@@ -123,6 +124,16 @@ def tex_int(n: int) -> str:
 
 def tt(s: str) -> str:
     return r"\texttt{" + tex_escape(s) + "}"
+
+
+def release_version(repo: Path) -> str:
+    """`__version__` of the release tag. The census was published in this release; later version bumps of the
+    working tree (e.g. a packaging-only 2.0.1) must not change the version the paper reports."""
+    init = subprocess.run(["git", "-C", str(repo), "show", f"{RELEASE_TAG}:src/eeg_nullcheck/__init__.py"],
+                          capture_output=True, text=True, check=True).stdout
+    m = re.search(r'^__version__ = "([^"]+)"$', init, re.M)
+    need(m is not None, f"__version__ found at {RELEASE_TAG}")
+    return m.group(1) if m else ""
 
 
 def model_key(row: dict[str, Any]) -> str:
@@ -370,7 +381,8 @@ def build_macros(census: dict[str, Any], plan: dict[str, Any], repo: Path) -> Ma
     rep = json.loads((repo / UNITS / "bnci2014_001/ts-lr/nullcheck-report.json").read_text())
     need(rep["provenance"]["moabb_version"] == moabb_v, "installed moabb equals census report provenance")
     M.add("ncMoabbVersion", moabb_v, "importlib.metadata.version('moabb') == unit report provenance.moabb_version")
-    M.add("ncNullcheckVersion", eeg_nullcheck.__version__, "eeg_nullcheck.__version__")
+    M.add("ncNullcheckVersion", release_version(repo),
+          f"__version__ in git show {RELEASE_TAG}:src/eeg_nullcheck/__init__.py (release that ships the census)")
     mne_v = importlib.metadata.version("mne")
     need(rep["provenance"]["mne_version"] == mne_v, "installed mne equals census report provenance")
     M.add("ncMneVersion", mne_v, "importlib.metadata.version('mne') == unit report provenance.mne_version")
@@ -642,7 +654,7 @@ def fig_shortcut_tax(census: dict[str, Any], path: Path) -> None:
         handles += [Line2D([], [], marker=P7_MARKER[s], color=FM_C, mec="white", ms=6.5, lw=1.6,
                            label=f"frozen FM, P7 {s}") for s in ("GREEN", "AMBER", "RED")]
         fig.legend(handles=handles, loc="outside upper center", ncol=4, frameon=False)
-        fig.savefig(path, format="pdf", metadata=PDF_META)
+        fig.savefig(path, format="pdf", metadata=PDF_META, bbox_inches="tight", pad_inches=0.15)
 
 
 def _spread(ys: list[float], gap: float, lo: float, hi: float) -> list[float]:
@@ -712,7 +724,7 @@ def fig_esfr_vs_task(census: dict[str, Any], plan: dict[str, Any], path: Path) -
         handles = [Line2D([], [], marker=P7_MARKER[s], color=FM_C, mec="white", ms=6.5, lw=0,
                           label=f"frozen FM, P7 {s}") for s in ("GREEN", "AMBER", "RED")]
         fig.legend(handles=handles, loc="outside upper center", ncol=3, frameon=False)
-        fig.savefig(path, format="pdf", metadata=PDF_META)
+        fig.savefig(path, format="pdf", metadata=PDF_META, bbox_inches="tight", pad_inches=0.15)
 
 
 # --------------------------------------------------------------------------------------------- main

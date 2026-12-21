@@ -17,7 +17,7 @@ moabb 1.7.2). Re-run it before posting; it must end in `0 failed`:
 |---|---|
 | Source file | `docs/rfc/braindecode_training_data.md` |
 | Target repository | `braindecode/braindecode` on GitHub (URL as written in the committed card fixtures) |
-| Tab | **Issues** (new issue, feature request). Whether the repository has Discussions enabled was not checked (no network); if it has, an RFC with open questions may fit there better. Check before posting. |
+| Tab | **Discussions** or **Issues**: both are enabled on `braindecode/braindecode` (owner-checked 2026-12-21). Discussions suits an RFC with open questions (§5); Issues suits a concrete feature request. Owner's choice. |
 | Title | `RFC: machine-readable training-data block on braindecode Hugging Face model cards` |
 | Body | Line 1 below, then the file from `## 1. Problem` to the end, verbatim. |
 | Body line 1 | `Outline from NullCheck v2.0.0 (https://github.com/MACVXACE/eeg-nullcheck/tree/v2.0.0). Card facts are from snapshots committed at that tag.` |
@@ -39,7 +39,7 @@ Checks passed (`scripts/audit_rfcs.py`):
 Before posting:
 
 - [ ] Re-run `scripts/audit_rfcs.py`.
-- [ ] Check whether braindecode has a Discussions tab and pick Issues or Discussions.
+- [ ] Pick Discussions or Issues (both enabled).
 - [ ] Search existing braindecode issues for a duplicate.
 - [ ] §3 "Accessor" leaves the accessor name to upstream because braindecode is not installed here. Optionally
       inspect braindecode's current card accessor and name it.
@@ -50,7 +50,7 @@ Before posting:
 |---|---|
 | Source file | `docs/rfc/moabb_evaluation_hook.md` |
 | Target repository | `NeuroTechX/moabb` on GitHub (installed moabb 1.7.2 metadata: `Repository`, `Bug Tracker` = `https://github.com/NeuroTechX/moabb/issues`) |
-| Tab | **Issues** (the tracker moabb's package metadata declares). Discussions availability not checked. |
+| Tab | **Issues**: the tracker moabb's package metadata declares, and the tab MOABB uses (owner-checked 2026-12-21). |
 | Title | `RFC: opt-in on_split callback for evaluations, and documented nemar_id semantics` |
 | Body | Line 1 below, then the file from `## 1. Problem` to the end, verbatim. |
 | Body line 1 | `Outline from NullCheck v2.0.0 (https://github.com/MACVXACE/eeg-nullcheck/tree/v2.0.0), checked against moabb 1.7.2.` |

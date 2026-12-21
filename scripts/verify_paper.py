@@ -265,8 +265,10 @@ def expected_macros(census: dict[str, Any], plan: dict[str, Any], disk: dict[str
         E[f"ncCard{MODEL_WORD[m]}Commit"] = card["commit_sha"]
         E[f"ncCard{MODEL_WORD[m]}Readme"] = card["readme_sha256"]
     E["ncCardFetchDate"] = next(iter(census["p7_cards"].values()))["fetched_utc"][:10]
-    init = (REPO / "src/eeg_nullcheck/__init__.py").read_text()
-    E["ncNullcheckVersion"] = re.search(r'__version__ = "([^"]+)"', init).group(1)  # type: ignore[union-attr]
+    # release version from the tag's pyproject.toml (build_paper_assets reads the tag's __init__.py instead)
+    tag_pyproject = subprocess.run(["git", "-C", str(REPO), "show", f"{TAG}:pyproject.toml"], capture_output=True,
+                                   text=True, check=True).stdout
+    E["ncNullcheckVersion"] = re.search(r'^version = "([^"]+)"$', tag_pyproject, re.M).group(1)  # type: ignore[union-attr]
     for dist, nm in (("moabb", "Moabb"), ("mne", "Mne"), ("scikit-learn", "Sklearn"), ("pyriemann", "Pyriemann"),
                      ("mne-bids", "Mnebids")):
         E[f"nc{nm}Version"] = importlib.metadata.version(dist)

@@ -815,3 +815,67 @@
   `tests/test_oracle_lock.py` → 2 passed. `.venv/bin/python scripts/verify_paper.py` → 991 passed, 0 failed.
   `.venv/bin/python scripts/audit_rfcs.py` → 96 passed, 0 failed.
   `.venv/bin/pytest -q` → 358 passed, 346 warnings in 940.80 s (same count and warnings as v2.0.0).
+
+## 2026-12-21 — v2-deliverables polish: citations resolved, figure padding, checklist tabs, v2.0.1 packaging, fail-closed `demo`
+
+- **Pins (read-only, re-checked; all byte-identical to tag `v2.0.0`, which still points to `db31d28`):** packet
+  `1388c0cf…`, LOCK `9eb02604…`, plan `b6b5fc59…`, census.json `35e3b6f5…`, census.md `cd6976c1…`, census.svg
+  `d7bd8f34…`. `git diff v2.0.0 --stat` over `results/`, the packet, the manifest and `eval/` is empty.
+- **Citations.** All 13 `% VERIFY_CITE:` flags in `paper/references.bib` were resolved with bibliographic details the
+  owner supplied from primary sources (release years, full author lists, titles, DOIs, volumes, article numbers).
+  Each entry's `Source:` comment says which fields were also checked locally:
+  - ds004504: every field agrees with `~/data/ds004504/dataset_description.json` (Name, the 11 Authors in order,
+    License CC0, DatasetDOI v1.0.9, data descriptor) and `CHANGES` (`1.0.9 2026-05-20`);
+  - tangermann2012: the moabb 1.7.2 `BNCI2014_001` docstring lists the first 11 of the 18 authors, in the same order;
+  - lee2019: the `Lee2019_MI` docstring gives the first six authors and the last;
+  - the installed versions match the owner's release notes: mne 1.13.2, scikit-learn 1.10.0, pyriemann 0.12,
+    mne-bids 0.21.0, moabb 1.7.2;
+  - braindecode authors/title and the 17699192 DOI are verbatim in 10 committed card fixtures.
+  Not checkable offline: the remaining years, the Zenodo concept DOIs (moabb 10034223, braindecode 8214376), the arXiv
+  details, leakproof's author, and Brookshire et al. (owner-supplied). `unsrtnat` omits `doi` for `@misc`, so the two
+  concept DOIs are also given as links in `howpublished`.
+- **`\ncNullcheckVersion`** now comes from `git show v2.0.0:src/eeg_nullcheck/__init__.py` (the release that ships the
+  census), not the working tree; `verify_paper.py` checks it against `git show v2.0.0:pyproject.toml`. It stays
+  `2.0.0` after the 2.0.1 bump, and `macros.tex` is byte-identical before and after the bump (`3ea23d7d…`). The
+  census unit reports themselves record `oracle.version` `1.0.0` (computed before the release bump).
+- **Figures:** both saved with `bbox_inches="tight", pad_inches=0.15`. Measured on a 115 px/in render: top margin
+  above the legend 0.148 in (fig1 and fig2), other sides ≥ 0.295 in; the fig1 legend no longer touches the left
+  edge. fig1 `e91301cf…`, fig2 `d4508e72…`.
+- **Paper:** Tectonic 0.16.9, 15 pages, 0 errors, 0 undefined references/citations, 0 overfull hboxes; BibTeX warns
+  "empty year" only for the six model-repository entries. `verify_paper.py`: 991 passed, 0 failed; 0 `VERIFY_CITE`
+  markers in `references.bib` and `main.tex`.
+- **RFC checklist:** braindecode → Discussions or Issues (both enabled, owner-checked); MOABB → Issues, with the §4
+  "code backing first" blocker kept. `audit_rfcs.py`: 96 passed, 0 failed.
+- **v2.0.1 packaging (pyproject.toml, `__version__`):**
+  - `LICENSE` added (BSD-3-Clause; the body is byte-identical to the installed contourpy 1.4.0 BSD-3-Clause text, with
+    copyright "2026, Varun Bajpai");
+  - PEP 639 metadata: `license = "BSD-3-Clause"` and `license-files = ["LICENSE"]`. The build requirement is raised to
+    `hatchling>=1.27`, the first release with PEP 639 `license-files`;
+  - `[project.urls]`;
+  - 11 classifiers, all valid in `trove-classifiers` and none deprecated. Python 3.12/3.13 are listed from local
+    wheel smoke tests and 3.15 from CI and the full suite; 3.14 is not listed because nothing tests it;
+  - an sdist `include` list.
+- **README:** the 15 relative links (14 unique) and 2 relative images now use `blob/v2.0.0/` and
+  `raw.githubusercontent.com/…/v2.0.0/` URLs. Every target exists at the tag. The AI disclosure is unchanged.
+- **`demo` fail-closed (`cli.py`, not a locked file):** `demo_plan` raises `MissingDataError` (NC-E000) when
+  `configs/demo/` holds no `*.yaml`, before anything is written. New test
+  `tests/unit/test_cli_unit.py::test_demo_fails_closed_outside_a_checkout`: it fails on the old `cli.py` ("DID NOT
+  RAISE") and passes on the fix.
+- **`.github/workflows/publish.yml`:**
+  - triggers: release published, plus `workflow_dispatch` as a build-only dry run (the publish job has
+    `if: github.event_name == 'release'`);
+  - build job: Python 3.12, pinned `build==1.6.1` and `twine==7.0.0` (new workflow-only tools, pinned per §5),
+    `twine check --strict`, and an sdist/wheel content check;
+  - publish job: environment `pypi`, `id-token: write`, `pypa/gh-action-pypi-publish@release/v1`.
+- **Dry run (scratch dir, deleted afterwards; no upload):** `pyproject-build` 1.6.1 → wheel 123,887 B (`3c5c8acc…`),
+  sdist 116,052 B (`01631785…`; was 2,751,365 B at 2.0.0). The sdist has 50 entries: 43 under `src/`, plus
+  `LICENSE`, `README.md`, `SPEC.md`, `eval/LOCK.sha256`, `pyproject.toml`, `PKG-INFO` and `.gitignore`. It contains
+  no `.claude/`, `results/`, `reports/`, `paper/`, `tests/`, `docs/` or `BLOCKED.md`. The wheel carries
+  `dist-info/licenses/LICENSE`. `twine check --strict`: both PASSED. Fresh venvs on Python 3.12 and 3.13:
+  `__version__ == "2.0.1"`; `eeg-nullcheck --help` exits 0; `eeg-nullcheck demo` in an empty directory exits 1 with
+  NC-E000 and writes nothing. The `.venv` editable-install metadata still reads 2.0.0 until `pip install -e .`; no
+  code reads it.
+- Commands: `.venv/bin/ruff check src tests scripts examples` → all checks passed. `.venv/bin/mypy --strict src/` →
+  no issues in 40 source files (the new scripts also pass). no-synthetic + oracle lock → 2 passed.
+  `scripts/verify_paper.py` → 991 passed, 0 failed. `scripts/audit_rfcs.py` → 96 passed, 0 failed.
+  `.venv/bin/pytest -q` → 359 passed (358 + the new demo test), 346 warnings (unchanged) in 905.88 s.

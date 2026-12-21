@@ -7,7 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from eeg_nullcheck.cli import build_parser, collect_demo, demo_plan, spec_from_args
+from eeg_nullcheck.cli import build_parser, collect_demo, demo_plan, main, spec_from_args
+from eeg_nullcheck.errors import MissingDataError
 from eeg_nullcheck.report.html import _p, chip
 
 REPO = Path(__file__).resolve().parents[2]
@@ -64,6 +65,19 @@ def test_demo_plan_matches_locked_configs():
     assert lee.subjects == tuple(str(i) for i in range(1, 11))  # NC-15
     da = next(s for s in plan if s.builder == "bids")
     assert (da.task, da.label_column, da.classes, da.segment_s) == ("eyesclosed", "Group", ("A", "C"), 2.0)
+
+
+def test_demo_fails_closed_outside_a_checkout(tmp_path, monkeypatch):
+    """Installed from a wheel and run outside a repository checkout, `demo` has no configs/demo/*.yaml. It must raise
+    MissingDataError before writing anything, never exit 0 with an empty results/provenance.json."""
+    monkeypatch.chdir(tmp_path)
+    with pytest.raises(MissingDataError, match=r"\[NC-E000\].*needs a repository checkout"):
+        main(["demo"])
+    assert list(tmp_path.iterdir()) == []
+    (tmp_path / "configs" / "demo").mkdir(parents=True)  # the folder alone, with no config in it, also fails
+    with pytest.raises(MissingDataError):
+        demo_plan(tmp_path / "configs" / "demo", tmp_path / "reports")
+    assert not (tmp_path / "results").exists()
 
 
 def test_p_value_shows_minimum_attainable():

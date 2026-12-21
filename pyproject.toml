@@ -1,15 +1,29 @@
 [build-system]
-requires = ["hatchling>=1.25"]
+requires = ["hatchling>=1.27"]  # PEP 639 license / license-files
 build-backend = "hatchling.build"
 
 [project]
 name = "eeg-nullcheck"
-version = "2.0.0"
+version = "2.0.1"
 description = "Shortcut and leakage probes for EEG/BCI decoding results, with a single-file HTML report."
 readme = "README.md"
 requires-python = ">=3.12"
-license = { text = "BSD-3-Clause" }
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
 authors = [{ name = "Varun Bajpai" }]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
 dependencies = [
   "numpy>=2.0",
   "scipy>=1.14",
@@ -23,6 +37,12 @@ dependencies = [
   "matplotlib>=3.9",
 ]
 
+[project.urls]
+Homepage = "https://github.com/MACVXACE/eeg-nullcheck"
+Repository = "https://github.com/MACVXACE/eeg-nullcheck"
+Issues = "https://github.com/MACVXACE/eeg-nullcheck/issues"
+Changelog = "https://github.com/MACVXACE/eeg-nullcheck/releases"
+
 [project.scripts]
 eeg-nullcheck = "eeg_nullcheck.cli:main"
 
@@ -31,6 +51,10 @@ dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13", "types-PyYAML", "pandas-stubs"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/eeg_nullcheck"]
+
+[tool.hatch.build.targets.sdist]
+# package source plus the oracle spec and lock only: no results/, reports/, paper/, tests/, .claude/ or BLOCKED.md
+include = ["/src/eeg_nullcheck", "/pyproject.toml", "/README.md", "/LICENSE", "/SPEC.md", "/eval/LOCK.sha256"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
