@@ -31,3 +31,40 @@
 5. **D-C transfer route.** RUNLOG 2026-12-19 notes that the s02–s10 bytes came from a NEMAR nm000338 mirror
    (content = the GigaDB upload). `docs/DATA_LICENSES.md` and SPEC §6 still say "no file comes from NEMAR". Owner's
    call; not edited.
+
+## 2026-12-20 — NC-V2-001 Module C census requested before the V2 pre-registration sign-off (RESOLVED 2026-12-20)
+
+- **Request.** Run Module C (`scripts/shortcut_census.py`) on the 15 frozen-embedding npz files in
+  `~/data/nullcheck-fm/embeddings/` with the pre-registered settings, and summarise the outputs.
+- **Why it stops here.**
+  1. `docs/V2_FM_PLAN.md` §9 puts step 4, the V2 pre-registration packet (§5.6) with owner sign-off, before step 5,
+     the census. §5.6 covers the roster, layer and pooling per model, Tier-1 datasets with the §2.5 P7
+     expectations, and directionless exploratory hypotheses (e.g. FH1), and says "before any FM score exists".
+     `docs/FM_EXTRACTION.md` §6: "Scores come only from audits run after the V2 pre-registration sign-off (plan
+     §5.6)". No V2 packet exists in `docs/`, and no sign-off appears in RUNLOG, TICKETS or this file.
+  2. `scripts/shortcut_census.py` does not exist. Module C (§5.3–§5.5: matrix, `plan.json`, resumable units,
+     `census.lock`, `census.json/.md/.svg`, live P7 once per card) is not yet implemented.
+- **State.** No FM score has been computed. `verify()` accepted the 15 npz files (RUNLOG 2026-12-20).
+- **Owner decision needed.** Sign off a V2 pre-registration packet (to be drafted as `docs/V2_PREREG_PACKET.md`
+  from §5.2, `models.yaml` and §2.5), including the exploratory hypotheses. Then Module C can be built as its own
+  step, with tests, and run.
+- **Resolved 2026-12-20.** The owner signed `docs/V2_PREREG_PACKET.md` (SHA-256
+  `1388c0cf74958a72775aa01592c29a8b556e64bc6fbd57fc8d5463c3afa50ac6`; RUNLOG 2026-12-20). The sign-off blocker is
+  cleared. `scripts/shortcut_census.py` is still to be written (plan §9 step 5), which is work to do, not a blocker.
+
+## 2026-12-21 — NC-V2-001 census stopped: Rule 6 classical consistency failure (bnci2014_001/ts-lr)
+
+- **First differing path:** `provenance.manifest` (exact): census `'/Users/macvxace/eeg-nullcheck/data/MANIFEST.sha256'`, v1.0 `'data/MANIFEST.sha256'`.
+- 1 difference(s) in 3049 compared values; the first 50 are in `units/bnci2014_001/ts-lr/unit.json`.
+- Census report SHA-256 `ff214d214b08f3012081e9ad290f80d87619bc12e80e54b179b1dd6117a75537`; v1.0 `results/demo/bnci2014_001/ts-lr/nullcheck-report.json` SHA-256 `1a91e1fa4d3be129f0961a8e99bd33ac1403f40d110094adbeaaa9c539257753`.
+- Presumed NullCheck bug (packet §6 rule 6). No tolerance is widened. The census stopped; this unit has no done.json.
+- **Resolved 2026-12-21 (NullCheck bug, census wiring only).** The census build hook was
+  `scripts/export_fm_container.build`, which passes `build_moabb` the absolute `REPO/data/MANIFEST.sha256`.
+  v1.0 `cli.execute` passes the relative `data/MANIFEST.sha256`. The census now uses `census_build`
+  (`scripts/shortcut_census.py`), which passes the manifest as `cli.execute` does. It verifies the same file, so the
+  container is the same. The export default is unchanged, because the pinned `export.json` files record the absolute
+  path. Rule 6, the packet, the manifest and every pinned hash are unchanged, and the plan is byte-identical
+  (`b6b5fc59…`). All 8 ds004504 units are still complete. Regression test:
+  `tests/unit/test_census.py::test_census_build_records_the_v1_manifest_path`. The owner re-runs the live census
+  from the repo root (RUNLOG 2026-12-21).
+<!-- census-rule6:c640fe0268dd17255eaaadfd10771bdc80920d72ca8b04820bf7a16c22fb2e9e:ff214d214b08f3012081e9ad290f80d87619bc12e80e54b179b1dd6117a75537 -->

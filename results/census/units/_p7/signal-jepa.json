@@ -1,0 +1,324 @@
+{
+  "commit_sha": "d7ce10fd888f1ea167bc587d8a9cc702c7ad9adb",
+  "fetched_utc": "2026-12-20T15:57:16Z",
+  "model": "signal-jepa",
+  "p7": {
+    "BNCI2014_001": {
+      "metrics": {
+        "card": {
+          "base_chain": [],
+          "base_model": [],
+          "commit_sha": "d7ce10fd888f1ea167bc587d8a9cc702c7ad9adb",
+          "datasets": [
+            "nm000338",
+            "nm000323",
+            "nm000273"
+          ],
+          "fetched_utc": "2026-12-20T15:57:16Z",
+          "frontmatter_keys": [
+            "license",
+            "library_name",
+            "tags",
+            "pipeline_tag",
+            "datasets"
+          ],
+          "incomplete_list": false,
+          "nonrelease_terms": [],
+          "notes": [
+            "S-JEPA self-supervised pre-training (16 s examples, 60 % spatial mask, run adeuwv4s) on Lee2019 subjects 1-40, all three paradigms pooled, no labels; subjects 41-47 = SSL validation set used for early stopping / best-checkpoint selection; subjects 48-54 not used for these weights (downstream evaluation only). Includes a 62-row pos_encoder.pos_encoder_spat.weight aligned with the Lee2019 pre-training channel order; this tensor is not in the original .pth.",
+            "Sources: arXiv:2403.11772 (HTML), section DATASETS; https://huggingface.co/api/models/braindecode/signal-jepa/commits/main (commit 9e20126cf5); braindecode check: tensor-byte sha256 check  -> compare_sjepa.json; W/bd/braindecode/models/signal_jepa.py."
+          ],
+          "readme_sha256": "3953406b63ec5eb2a9fe5ef8ff13860d59410a40181fd1a0adeb4cecf015e0b9",
+          "repo": "braindecode/signal-jepa",
+          "rows": [
+            {
+              "description": "Lee et al. 2019 OpenBMI, motor imagery paradigm (54 subjects, 62 EEG channels), MOABB Lee2019_MI",
+              "id": "nm000338",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Lee et al. 2019 OpenBMI, ERP (P300 speller) paradigm, MOABB Lee2019_ERP",
+              "id": "nm000323",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Lee et al. 2019 OpenBMI, SSVEP paradigm, MOABB Lee2019_SSVEP",
+              "id": "nm000273",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            }
+          ],
+          "source": "live",
+          "tags": [
+            "eeg",
+            "foundation-model",
+            "self-supervised",
+            "signal-jepa"
+          ],
+          "training_section": true,
+          "unresolved_base": [],
+          "weights": [
+            "model.safetensors",
+            "pytorch_model.bin"
+          ]
+        },
+        "non_claims": [
+          "P7 GREEN means the target dataset is not in this model card's declared training data. It does not mean these weights never saw it: a dataset missing from a card is not proof of absence.",
+          "P7 RED means the card declares the target dataset, or a corpus containing it, in the data that shaped these weights. It does not show that a downstream score is invalid, and it does not name or score any paper.",
+          "P7 reads only the card's `datasets:` list and its braindecode training-data table. Subject-, session- and validation-level notes are printed verbatim and never change the verdict."
+        ],
+        "outside_mentions": [],
+        "schema": "nullcheck-p7/1",
+        "target": "BNCI2014_001",
+        "target_ids": [
+          "bnci2014_001",
+          "nm000139"
+        ],
+        "target_same_cohort_ids": [],
+        "triggers": []
+      },
+      "n_convergence_warnings": 0,
+      "notes": [
+        "braindecode/signal-jepa: S-JEPA self-supervised pre-training (16 s examples, 60 % spatial mask, run adeuwv4s) on Lee2019 subjects 1-40, all three paradigms pooled, no labels; subjects 41-47 = SSL validation set used for early stopping / best-checkpoint selection; subjects 48-54 not used for these weights (downstream evaluation only). Includes a 62-row pos_encoder.pos_encoder_spat.weight aligned with the Lee2019 pre-training channel order; this tensor is not in the original .pth.",
+        "braindecode/signal-jepa: Sources: arXiv:2403.11772 (HTML), section DATASETS; https://huggingface.co/api/models/braindecode/signal-jepa/commits/main (commit 9e20126cf5); braindecode check: tensor-byte sha256 check  -> compare_sjepa.json; W/bd/braindecode/models/signal_jepa.py."
+      ],
+      "null": [],
+      "probe": "P7",
+      "runtime_s": 0.0008645839989185333,
+      "verdict": {
+        "reason": "BNCI2014_001 is not in this card's declared training data",
+        "state": "GREEN"
+      }
+    },
+    "Lee2019_MI": {
+      "metrics": {
+        "card": {
+          "base_chain": [],
+          "base_model": [],
+          "commit_sha": "d7ce10fd888f1ea167bc587d8a9cc702c7ad9adb",
+          "datasets": [
+            "nm000338",
+            "nm000323",
+            "nm000273"
+          ],
+          "fetched_utc": "2026-12-20T15:57:16Z",
+          "frontmatter_keys": [
+            "license",
+            "library_name",
+            "tags",
+            "pipeline_tag",
+            "datasets"
+          ],
+          "incomplete_list": false,
+          "nonrelease_terms": [],
+          "notes": [
+            "S-JEPA self-supervised pre-training (16 s examples, 60 % spatial mask, run adeuwv4s) on Lee2019 subjects 1-40, all three paradigms pooled, no labels; subjects 41-47 = SSL validation set used for early stopping / best-checkpoint selection; subjects 48-54 not used for these weights (downstream evaluation only). Includes a 62-row pos_encoder.pos_encoder_spat.weight aligned with the Lee2019 pre-training channel order; this tensor is not in the original .pth.",
+            "Sources: arXiv:2403.11772 (HTML), section DATASETS; https://huggingface.co/api/models/braindecode/signal-jepa/commits/main (commit 9e20126cf5); braindecode check: tensor-byte sha256 check  -> compare_sjepa.json; W/bd/braindecode/models/signal_jepa.py."
+          ],
+          "readme_sha256": "3953406b63ec5eb2a9fe5ef8ff13860d59410a40181fd1a0adeb4cecf015e0b9",
+          "repo": "braindecode/signal-jepa",
+          "rows": [
+            {
+              "description": "Lee et al. 2019 OpenBMI, motor imagery paradigm (54 subjects, 62 EEG channels), MOABB Lee2019_MI",
+              "id": "nm000338",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Lee et al. 2019 OpenBMI, ERP (P300 speller) paradigm, MOABB Lee2019_ERP",
+              "id": "nm000323",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Lee et al. 2019 OpenBMI, SSVEP paradigm, MOABB Lee2019_SSVEP",
+              "id": "nm000273",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            }
+          ],
+          "source": "live",
+          "tags": [
+            "eeg",
+            "foundation-model",
+            "self-supervised",
+            "signal-jepa"
+          ],
+          "training_section": true,
+          "unresolved_base": [],
+          "weights": [
+            "model.safetensors",
+            "pytorch_model.bin"
+          ]
+        },
+        "non_claims": [
+          "P7 GREEN means the target dataset is not in this model card's declared training data. It does not mean these weights never saw it: a dataset missing from a card is not proof of absence.",
+          "P7 RED means the card declares the target dataset, or a corpus containing it, in the data that shaped these weights. It does not show that a downstream score is invalid, and it does not name or score any paper.",
+          "P7 reads only the card's `datasets:` list and its braindecode training-data table. Subject-, session- and validation-level notes are printed verbatim and never change the verdict."
+        ],
+        "outside_mentions": [],
+        "schema": "nullcheck-p7/1",
+        "target": "Lee2019_MI",
+        "target_ids": [
+          "lee2019_mi",
+          "nm000338"
+        ],
+        "target_same_cohort_ids": [
+          "lee2019_erp",
+          "lee2019_ssvep",
+          "nm000273",
+          "nm000323"
+        ],
+        "triggers": [
+          {
+            "detail": "`nm000338` (datasets:; table row, stage pretraining)",
+            "rule": "R1"
+          },
+          {
+            "detail": "`nm000323` (datasets:; table row, stage pretraining): same subject cohort as Lee2019_MI",
+            "rule": "A1"
+          },
+          {
+            "detail": "`nm000273` (datasets:; table row, stage pretraining): same subject cohort as Lee2019_MI",
+            "rule": "A1"
+          }
+        ]
+      },
+      "n_convergence_warnings": 0,
+      "notes": [
+        "braindecode/signal-jepa: S-JEPA self-supervised pre-training (16 s examples, 60 % spatial mask, run adeuwv4s) on Lee2019 subjects 1-40, all three paradigms pooled, no labels; subjects 41-47 = SSL validation set used for early stopping / best-checkpoint selection; subjects 48-54 not used for these weights (downstream evaluation only). Includes a 62-row pos_encoder.pos_encoder_spat.weight aligned with the Lee2019 pre-training channel order; this tensor is not in the original .pth.",
+        "braindecode/signal-jepa: Sources: arXiv:2403.11772 (HTML), section DATASETS; https://huggingface.co/api/models/braindecode/signal-jepa/commits/main (commit 9e20126cf5); braindecode check: tensor-byte sha256 check  -> compare_sjepa.json; W/bd/braindecode/models/signal_jepa.py."
+      ],
+      "null": [],
+      "probe": "P7",
+      "runtime_s": 0.002753834007307887,
+      "verdict": {
+        "reason": "Lee2019_MI is declared in this model's training data: `nm000338` (datasets:; table row, stage pretraining)",
+        "state": "RED"
+      }
+    },
+    "ds004504": {
+      "metrics": {
+        "card": {
+          "base_chain": [],
+          "base_model": [],
+          "commit_sha": "d7ce10fd888f1ea167bc587d8a9cc702c7ad9adb",
+          "datasets": [
+            "nm000338",
+            "nm000323",
+            "nm000273"
+          ],
+          "fetched_utc": "2026-12-20T15:57:16Z",
+          "frontmatter_keys": [
+            "license",
+            "library_name",
+            "tags",
+            "pipeline_tag",
+            "datasets"
+          ],
+          "incomplete_list": false,
+          "nonrelease_terms": [],
+          "notes": [
+            "S-JEPA self-supervised pre-training (16 s examples, 60 % spatial mask, run adeuwv4s) on Lee2019 subjects 1-40, all three paradigms pooled, no labels; subjects 41-47 = SSL validation set used for early stopping / best-checkpoint selection; subjects 48-54 not used for these weights (downstream evaluation only). Includes a 62-row pos_encoder.pos_encoder_spat.weight aligned with the Lee2019 pre-training channel order; this tensor is not in the original .pth.",
+            "Sources: arXiv:2403.11772 (HTML), section DATASETS; https://huggingface.co/api/models/braindecode/signal-jepa/commits/main (commit 9e20126cf5); braindecode check: tensor-byte sha256 check  -> compare_sjepa.json; W/bd/braindecode/models/signal_jepa.py."
+          ],
+          "readme_sha256": "3953406b63ec5eb2a9fe5ef8ff13860d59410a40181fd1a0adeb4cecf015e0b9",
+          "repo": "braindecode/signal-jepa",
+          "rows": [
+            {
+              "description": "Lee et al. 2019 OpenBMI, motor imagery paradigm (54 subjects, 62 EEG channels), MOABB Lee2019_MI",
+              "id": "nm000338",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Lee et al. 2019 OpenBMI, ERP (P300 speller) paradigm, MOABB Lee2019_ERP",
+              "id": "nm000323",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Lee et al. 2019 OpenBMI, SSVEP paradigm, MOABB Lee2019_SSVEP",
+              "id": "nm000273",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            }
+          ],
+          "source": "live",
+          "tags": [
+            "eeg",
+            "foundation-model",
+            "self-supervised",
+            "signal-jepa"
+          ],
+          "training_section": true,
+          "unresolved_base": [],
+          "weights": [
+            "model.safetensors",
+            "pytorch_model.bin"
+          ]
+        },
+        "non_claims": [
+          "P7 GREEN means the target dataset is not in this model card's declared training data. It does not mean these weights never saw it: a dataset missing from a card is not proof of absence.",
+          "P7 RED means the card declares the target dataset, or a corpus containing it, in the data that shaped these weights. It does not show that a downstream score is invalid, and it does not name or score any paper.",
+          "P7 reads only the card's `datasets:` list and its braindecode training-data table. Subject-, session- and validation-level notes are printed verbatim and never change the verdict."
+        ],
+        "outside_mentions": [],
+        "schema": "nullcheck-p7/1",
+        "target": "ds004504",
+        "target_ids": [
+          "ds004504"
+        ],
+        "target_same_cohort_ids": [],
+        "triggers": []
+      },
+      "n_convergence_warnings": 0,
+      "notes": [
+        "braindecode/signal-jepa: S-JEPA self-supervised pre-training (16 s examples, 60 % spatial mask, run adeuwv4s) on Lee2019 subjects 1-40, all three paradigms pooled, no labels; subjects 41-47 = SSL validation set used for early stopping / best-checkpoint selection; subjects 48-54 not used for these weights (downstream evaluation only). Includes a 62-row pos_encoder.pos_encoder_spat.weight aligned with the Lee2019 pre-training channel order; this tensor is not in the original .pth.",
+        "braindecode/signal-jepa: Sources: arXiv:2403.11772 (HTML), section DATASETS; https://huggingface.co/api/models/braindecode/signal-jepa/commits/main (commit 9e20126cf5); braindecode check: tensor-byte sha256 check  -> compare_sjepa.json; W/bd/braindecode/models/signal_jepa.py."
+      ],
+      "null": [],
+      "probe": "P7",
+      "runtime_s": 0.0010035830200649798,
+      "verdict": {
+        "reason": "ds004504 is not in this card's declared training data",
+        "state": "GREEN"
+      }
+    }
+  },
+  "readme_sha256": "3953406b63ec5eb2a9fe5ef8ff13860d59410a40181fd1a0adeb4cecf015e0b9",
+  "repo": "braindecode/signal-jepa",
+  "responses": [
+    {
+      "sha256": "b6dc0464de6b675b33afab10bc222587d93ed726078743c09a87b64023e99bb9",
+      "text": "{\"_id\":\"69e2309ae1d0bd1e6f2b72a1\",\"id\":\"braindecode/signal-jepa\",\"private\":false,\"pipeline_tag\":\"feature-extraction\",\"library_name\":\"braindecode\",\"tags\":[\"braindecode\",\"pytorch\",\"safetensors\",\"eeg\",\"foundation-model\",\"self-supervised\",\"signal-jepa\",\"feature-extraction\",\"dataset:nm000338\",\"dataset:nm000323\",\"dataset:nm000273\",\"arxiv:2403.11772\",\"license:mit\",\"region:us\"],\"downloads\":2236,\"likes\":2,\"modelId\":\"braindecode/signal-jepa\",\"author\":\"braindecode\",\"sha\":\"d7ce10fd888f1ea167bc587d8a9cc702c7ad9adb\",\"lastModified\":\"2026-11-09T10:28:04.000Z\",\"gated\":false,\"disabled\":false,\"model-index\":null,\"config\":{},\"cardData\":{\"license\":\"mit\",\"library_name\":\"braindecode\",\"tags\":[\"eeg\",\"foundation-model\",\"self-supervised\",\"signal-jepa\"],\"pipeline_tag\":\"feature-extraction\",\"datasets\":[\"nm000338\",\"nm000323\",\"nm000273\"]},\"siblings\":[{\"rfilename\":\".gitattributes\"},{\"rfilename\":\"README.md\"},{\"rfilename\":\"config.json\"},{\"rfilename\":\"model.safetensors\"},{\"rfilename\":\"pytorch_model.bin\"}],\"spaces\":[],\"createdAt\":\"2026-04-17T13:07:38.000Z\",\"safetensors\":{\"parameters\":{\"F32\":3456852},\"total\":3456852,\"totalFileSize\":13847488},\"usedStorage\":27743539,\"hashAlgorithm\":\"sha1\",\"storageVersion\":1}",
+      "url": "https://huggingface.co/api/models/braindecode/signal-jepa"
+    },
+    {
+      "sha256": "3953406b63ec5eb2a9fe5ef8ff13860d59410a40181fd1a0adeb4cecf015e0b9",
+      "text": "---\nlicense: mit\nlibrary_name: braindecode\ntags:\n  - eeg\n  - foundation-model\n  - self-supervised\n  - signal-jepa\npipeline_tag: feature-extraction\ndatasets:\n- nm000338\n- nm000323\n- nm000273\n---\n\n![sjepa](https://cdn-uploads.huggingface.co/production/uploads/646e0135174cc96d509582a6/DS-cXrFyxZ78hK48ft0iU.png)\n\n# Signal-JEPA\n \nSelf-supervised pre-trained weights for the Signal-JEPA foundation model from\n[Guetschel et al. (2024)](https://arxiv.org/abs/2403.11772), packaged for use\nwith [braindecode](https://braindecode.org/). See the full API reference in\nthe docs: [`braindecode.models.SignalJEPA`](https://braindecode.org/stable/generated/braindecode.models.SignalJEPA.html).\n\nThe model was pre-trained on the Lee2019 dataset (62 EEG channels in the\n10-10 layout, sampled at 128 Hz). The repo ships the weights together with a\n`config.json` so they can be loaded in one line with\n`YourModelClass.from_pretrained(repo_id, ...)`.\n\n## Available checkpoints\n\nTwo variants are published:\n\n| repo ID | channel embedding included | when to use |\n| --- | --- | --- |\n| [`braindecode/signal-jepa`](https://huggingface.co/braindecode/signal-jepa) | \u2713 62-row `_ChannelEmbedding` aligned with the pre-training layout | your recording channels are a **subset** (by name, case-insensitive) of the 62 pre-training channels \u2014 you want to reuse the learned spatial embeddings |\n| [`braindecode/signal-jepa_without-chans`](https://huggingface.co/braindecode/signal-jepa_without-chans) | \u2717 only the SSL backbone (feature encoder + transformer) | your channels are **not** a subset of the pre-training set, or you prefer to train channel embeddings from scratch |\n\nIf you are unsure, start with `braindecode/signal-jepa_without-chans`: it\nalways works, regardless of your electrode layout.\n\n<!-- braindecode:training-data -->\n## Training data\n\nThe data that shaped these weights. The ids are the `datasets:` field of this card,\nwhich braindecode reads into `model.card_data.datasets` when you call\n`from_pretrained` (MOABB class names for MOABB datasets, OpenNeuro / NEMAR\naccessions, Hub ids otherwise). `nm`/`on` ids are datasets on [NEMAR](https://nemar.org)\n(`on` = NEMAR's copy of the OpenNeuro dataset with the same number). Rows marked\n`private:` are data the authors did not release; they are not in `datasets:`.\n\n| `datasets:` id | Dataset | Stage | Modality |\n|---|---|---|---|\n| [`nm000338`](https://nemar.org/dataset/nm000338) | [Lee et al. 2019 OpenBMI, motor imagery paradigm (54 subjects, 62 EEG channels), MOABB Lee2019_MI](https://moabb.neurotechx.com/docs/generated/moabb.datasets.Lee2019_MI.html) | pretraining | EEG |\n| [`nm000323`](https://nemar.org/dataset/nm000323) | [Lee et al. 2019 OpenBMI, ERP (P300 speller) paradigm, MOABB Lee2019_ERP](https://moabb.neurotechx.com/docs/generated/moabb.datasets.Lee2019_ERP.html) | pretraining | EEG |\n| [`nm000273`](https://nemar.org/dataset/nm000273) | [Lee et al. 2019 OpenBMI, SSVEP paradigm, MOABB Lee2019_SSVEP](https://moabb.neurotechx.com/docs/generated/moabb.datasets.Lee2019_SSVEP.html) | pretraining | EEG |\n\n- S-JEPA self-supervised pre-training (16 s examples, 60 % spatial mask, run adeuwv4s) on Lee2019 subjects 1-40, all three paradigms pooled, no labels; subjects 41-47 = SSL validation set used for early stopping / best-checkpoint selection; subjects 48-54 not used for these weights (downstream evaluation only). Includes a 62-row pos_encoder.pos_encoder_spat.weight aligned with the Lee2019 pre-training channel order; this tensor is not in the original .pth.\n- Sources: arXiv:2403.11772 (HTML), section DATASETS; https://huggingface.co/api/models/braindecode/signal-jepa/commits/main (commit 9e20126cf5); braindecode check: tensor-byte sha256 check  -> compare_sjepa.json; W/bd/braindecode/models/signal_jepa.py.\n\n\n## Quick start\n\n### Base model (pre-training architecture)\n\nThe base model outputs contextual features, not class predictions. Use it\nfor downstream feature extraction or further SSL.\n\n```python\nfrom braindecode.models import SignalJEPA\n\n# With the pre-trained channel embeddings (recording channels \u2282 pre-train set):\nmodel = SignalJEPA.from_pretrained(\"braindecode/signal-jepa\")\n\n# Or: with your own channels, kept aligned to the pre-training embedding table\nmodel = SignalJEPA.from_pretrained(\n    \"braindecode/signal-jepa\",\n    chs_info=raw.info[\"chs\"],           # subset of the 62 pre-training channels\n    channel_embedding=\"pretrain_aligned\",\n)\n\n# Or: without pre-trained channel embeddings (any electrode layout):\nmodel = SignalJEPA.from_pretrained(\n    \"braindecode/signal-jepa_without-chans\",\n    chs_info=raw.info[\"chs\"],\n    strict=False,  # the channel-embedding weight is intentionally missing\n)\n```\n\n### Downstream architectures\n\nThree classification architectures are introduced in the paper:\n\n- **a) Contextual** \u2014 uses the full transformer encoder\n- **b) Post-local** \u2014 discards the transformer; spatial convolution after local features\n- **c) Pre-local** \u2014 discards the transformer; spatial convolution before local features\n\nAll three add a freshly-initialized classification head on top of the SSL\nbackbone. The head is **not** part of the checkpoint and will be trained from\nscratch during fine-tuning; pass `strict=False` so `from_pretrained` does not\ncomplain about those missing keys.\n\n```python\nfrom braindecode.models import (\n    SignalJEPA_Contextual,\n    SignalJEPA_PreLocal,\n    SignalJEPA_PostLocal,\n)\n\n# a) Contextual \u2014 keeps the transformer\nmodel = SignalJEPA_Contextual.from_pretrained(\n    \"braindecode/signal-jepa\",          # or \"signal-jepa_without-chans\"\n    n_times=256,                         # e.g. 2 s at 128 Hz\n    n_outputs=4,\n    strict=False,                        # ignore un-trained classification head\n)\n\n# b) Post-local \u2014 transformer discarded\nmodel = SignalJEPA_PostLocal.from_pretrained(\n    \"braindecode/signal-jepa_without-chans\",\n    n_chans=19,\n    n_times=256,\n    n_outputs=4,\n    strict=False,\n)\n\n# c) Pre-local \u2014 transformer discarded\nmodel = SignalJEPA_PreLocal.from_pretrained(\n    \"braindecode/signal-jepa_without-chans\",\n    n_chans=19,\n    n_times=256,\n    n_outputs=4,\n    strict=False,\n)\n```\n\nSee the braindecode tutorial\n[Fine-tuning a Foundation Model (Signal-JEPA)](https://braindecode.org/stable/auto_examples/advanced_training/plot_finetune_foundation_model.html)\nfor a complete example including layer freezing and training with\n`skorch.EEGClassifier`.\n\n## Channel embedding modes\n\n`SignalJEPA` and `SignalJEPA_Contextual` accept a `channel_embedding` kwarg:\n\n- `\"scratch\"` (default): the `_ChannelEmbedding` table has one row per user\n  channel, initialized from `chs_info`. Compatible with the\n  `without-chans` checkpoint.\n- `\"pretrain_aligned\"`: the table has 62 rows in the pre-training order,\n  `forward` indexes into the subset matching your `chs_info` (matched by\n  channel name, case-insensitive). Compatible with the full checkpoint.\n\n`from_pretrained` picks the right mode automatically based on the checkpoint's\n`config.json`; override with the `channel_embedding=` kwarg if needed.\n\n## Citation\n\n```bibtex\n@article{guetschel2024sjepa,\n  title   = {S-JEPA: towards seamless cross-dataset transfer\n             through dynamic spatial attention},\n  author  = {Guetschel, Pierre and Moreau, Thomas and Tangermann, Michael},\n  journal = {arXiv preprint arXiv:2403.11772},\n  year    = {2024},\n}\n```\n\n\n## Cite Braindecode\n\nIf you use this braindecode port in scientific work, cite the software on Zenodo,\n[doi:10.5281/zenodo.17699192](https://doi.org/10.5281/zenodo.17699192),\nand the original model and datasets cited above.\n\n```bibtex\n@software{braindecode,\n  author = {Aristimunha, Bruno and\n            Guetschel, Pierre and\n            Wimpff, Martin and\n            Gemein, Lukas and\n            Rommel, Cedric and\n            Banville, Hubert and\n            Sliwowski, Maciej and\n            Wilson, Daniel and\n            Brandt, Simon and\n            Gnassounou, Th\u00e9o and\n            Paillard, Joseph and\n            {Junqueira Lopes}, Bruna and\n            Sedlar, Sara and\n            Moreau, Thomas and\n            Chevallier, Sylvain and\n            Gramfort, Alexandre and\n            Schirrmeister, Robin Tibor},\n  title = {Braindecode: toolbox for decoding raw electrophysiological brain data\n           with deep learning models},\n  url = {https://github.com/braindecode/braindecode},\n  doi = {10.5281/zenodo.17699192},\n  publisher = {Zenodo},\n  license = {BSD-3-Clause},\n}\n```\n",
+      "url": "https://huggingface.co/braindecode/signal-jepa/raw/main/README.md"
+    }
+  ],
+  "schema": "nullcheck-census-p7/1"
+}

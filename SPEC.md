@@ -152,6 +152,12 @@ For each epoch window `[t0, t1]` relative to its anchor:
 | NC-E009 | `--moabb` dataset not in verified list | The list |
 | NC-E010 | `mne_bids.read_raw_bids` failed | File path + original exception |
 | NC-E011 | Estimator not clonable or not sklearn-compatible | Failing check |
+| NC-E012 | `AuditDataset`, builder input, split, DSP, or locked config fails an internal consistency check (array shape/dtype/finiteness, `sfreq`, metadata/labels/trial indices, channel names, `aux`/`eeg_pre`/`pre_valid` invariants, split session/block counts, or invalid windows/classes) | Failing check and offending field, shape, or value |
+| NC-E013 | P7 URL outside the NC-V2-001 read-only Hugging Face allowlist, or a repo that is not `braindecode/<name>` (raised before any socket opens) | The refused URL or repo |
+| NC-E014 | Model card revision or content disagrees: commit SHA changed during the fetch; Hub metadata has no valid SHA or names another repo; README `datasets:` ≠ Hub `cardData.datasets`; snapshot folder name ≠ its `api.json` SHA; census only: a stored response fails its SHA-256, a URL returns different bytes or was not fetched in this run, the live card ≠ the pinned commit/README, or the live P7 verdict ≠ the pre-registered one | Repo or URL and the two differing values |
+| NC-E015 | Model card format changed: frontmatter not a mapping or not closed by `---`; marker not followed by `## Training data`; no table, changed header or no separator line; a row without 4 cells or without a backticked id | The offending line or value |
+| NC-E016 | Frozen-embedding file fails a Module B check: sidecar, file SHA-256, npz keys, provenance schema, array dtype/shape/finiteness, P5 pre-window table, channel names or renames, model kind or card fields, container fields or hash, per-epoch or per-P5-window SHA-256 | Which check failed and the two values |
+| NC-E017 | A cached P6 null is unreadable, or fails its stored key pre-image, its checksum, or the recomputation of permutations 0–1 | Cache file path and the failed check |
 
 Every error is a subclass of `NullCheckError`. **No error path falls back to other or substitute data.**
 
@@ -406,6 +412,15 @@ Task name `eyesclosed`, verified Day 1 (snapshot `1.0.9`).
 - reviewer mode (audit from a released dataset + code);
 - the privacy module (the waveform re-identification report);
 - an online/pseudo-online causality probe.
+
+### Owner-Approved Ticket `NC-V2-001` (Branch `v2-fm-shortcut-tax`, 2026-12-19)
+
+Authorized strictly outside locked `eval/LOCK.sha256` files (`core/**`, `probes/**`, `container.py`, `pipelines.py`):
+1. **Probe P7 (`src/eeg_nullcheck/fm/contamination.py`):** Pretraining contamination auditor parsing live Braindecode Hugging Face model cards (`datasets:` frontmatter, `private:` corpora, incomplete-list disclaimers) with card commit-SHA provenance and conservative `RED`/`AMBER`/`GREEN` verdicts.
+2. **Frozen-Embedding Audit Bridge (`src/eeg_nullcheck/fm/embeddings.py`) + Standalone GPU Extractor (`scripts/extract_fm_embeddings.py`):** Audits pre-extracted `.npz` foundation-model embeddings (with SHA-256 provenance) under locked P1–P6 semantics plus Embedding Subject-Fingerprinting Ratio; `.venv/` stays pure NumPy/SciPy/MNE/sklearn (zero `torch`/`braindecode` installed in `.venv/`).
+3. **Dataset-Level P6 Null Cache & Live Progress Logging (v2 harness):** Caches P6 null distributions keyed by `(dataset_sha256, split_hash, seed, n_perm)` so additional models on the same dataset reuse the identical P6 null without re-running 200 permutations, with live `stderr` ETA progress.
+4. **"The EEG Shortcut Tax" Census (`scripts/shortcut_census.py`):** Resumable multi-dataset benchmark across Classical decoders vs. Frozen EEG Foundation Models outputting hashed JSON, Markdown table, and SVG figure.
+5. **CI Action & Upstream RFC:** Minimal GitHub Action (`action.yml`) plus code-backed integration RFCs for Braindecode and MOABB.
 
 ## 11. Repo layout
 

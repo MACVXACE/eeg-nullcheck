@@ -1,0 +1,242 @@
+{
+  "commit_sha": "f97752d786867c45e8da6a18c22d2ed542592b6e",
+  "fetched_utc": "2026-12-20T15:57:09Z",
+  "model": "cbramod-pretrained",
+  "p7": {
+    "BNCI2014_001": {
+      "metrics": {
+        "card": {
+          "base_chain": [],
+          "base_model": [],
+          "commit_sha": "f97752d786867c45e8da6a18c22d2ed542592b6e",
+          "datasets": [
+            "TUEG"
+          ],
+          "fetched_utc": "2026-12-20T15:57:09Z",
+          "frontmatter_keys": [
+            "license",
+            "datasets",
+            "library_name"
+          ],
+          "incomplete_list": false,
+          "nonrelease_terms": [],
+          "notes": [
+            "patch-based masked EEG reconstruction; 19 channels, 200 Hz, 30-s samples; 1,109,545 samples (>9,000 h) after cleaning; full TUEG (TUAB/TUEV not removed in the main model)",
+            "`TUEG` (the TUH EEG Corpus) contains the recordings of its sub-corpora TUAB, TUEV, TUSZ, TUAR, TUSL and TUEP; an evaluation on one of those is not held out from these weights unless the authors removed it.",
+            "Sources: arXiv:2412.07236 Sec. 3.1 (Pre-training Dataset); arXiv:2412.07236 Appendix E.7; https://github.com/wjq-learning/CBraMod README; tensor hash check: weighting666/CBraMod pretrained_weights.pth vs hosted model.safetensors."
+          ],
+          "readme_sha256": "03451ee0f5d699db0eec6ea5b562de545c4d0245713533edbbcdd35b8d6f90f3",
+          "repo": "braindecode/cbramod-pretrained",
+          "rows": [
+            {
+              "description": "Temple University Hospital EEG Corpus (TUH EEG)",
+              "id": "TUEG",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            }
+          ],
+          "source": "live",
+          "tags": [],
+          "training_section": true,
+          "unresolved_base": [],
+          "weights": [
+            "model.safetensors",
+            "pytorch_model.bin"
+          ]
+        },
+        "non_claims": [
+          "P7 GREEN means the target dataset is not in this model card's declared training data. It does not mean these weights never saw it: a dataset missing from a card is not proof of absence.",
+          "P7 RED means the card declares the target dataset, or a corpus containing it, in the data that shaped these weights. It does not show that a downstream score is invalid, and it does not name or score any paper.",
+          "P7 reads only the card's `datasets:` list and its braindecode training-data table. Subject-, session- and validation-level notes are printed verbatim and never change the verdict."
+        ],
+        "outside_mentions": [],
+        "schema": "nullcheck-p7/1",
+        "target": "BNCI2014_001",
+        "target_ids": [
+          "bnci2014_001",
+          "nm000139"
+        ],
+        "target_same_cohort_ids": [],
+        "triggers": []
+      },
+      "n_convergence_warnings": 0,
+      "notes": [
+        "braindecode/cbramod-pretrained: patch-based masked EEG reconstruction; 19 channels, 200 Hz, 30-s samples; 1,109,545 samples (>9,000 h) after cleaning; full TUEG (TUAB/TUEV not removed in the main model)",
+        "braindecode/cbramod-pretrained: `TUEG` (the TUH EEG Corpus) contains the recordings of its sub-corpora TUAB, TUEV, TUSZ, TUAR, TUSL and TUEP; an evaluation on one of those is not held out from these weights unless the authors removed it.",
+        "braindecode/cbramod-pretrained: Sources: arXiv:2412.07236 Sec. 3.1 (Pre-training Dataset); arXiv:2412.07236 Appendix E.7; https://github.com/wjq-learning/CBraMod README; tensor hash check: weighting666/CBraMod pretrained_weights.pth vs hosted model.safetensors."
+      ],
+      "null": [],
+      "probe": "P7",
+      "runtime_s": 0.0013992089952807873,
+      "verdict": {
+        "reason": "BNCI2014_001 is not in this card's declared training data",
+        "state": "GREEN"
+      }
+    },
+    "Lee2019_MI": {
+      "metrics": {
+        "card": {
+          "base_chain": [],
+          "base_model": [],
+          "commit_sha": "f97752d786867c45e8da6a18c22d2ed542592b6e",
+          "datasets": [
+            "TUEG"
+          ],
+          "fetched_utc": "2026-12-20T15:57:09Z",
+          "frontmatter_keys": [
+            "license",
+            "datasets",
+            "library_name"
+          ],
+          "incomplete_list": false,
+          "nonrelease_terms": [],
+          "notes": [
+            "patch-based masked EEG reconstruction; 19 channels, 200 Hz, 30-s samples; 1,109,545 samples (>9,000 h) after cleaning; full TUEG (TUAB/TUEV not removed in the main model)",
+            "`TUEG` (the TUH EEG Corpus) contains the recordings of its sub-corpora TUAB, TUEV, TUSZ, TUAR, TUSL and TUEP; an evaluation on one of those is not held out from these weights unless the authors removed it.",
+            "Sources: arXiv:2412.07236 Sec. 3.1 (Pre-training Dataset); arXiv:2412.07236 Appendix E.7; https://github.com/wjq-learning/CBraMod README; tensor hash check: weighting666/CBraMod pretrained_weights.pth vs hosted model.safetensors."
+          ],
+          "readme_sha256": "03451ee0f5d699db0eec6ea5b562de545c4d0245713533edbbcdd35b8d6f90f3",
+          "repo": "braindecode/cbramod-pretrained",
+          "rows": [
+            {
+              "description": "Temple University Hospital EEG Corpus (TUH EEG)",
+              "id": "TUEG",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            }
+          ],
+          "source": "live",
+          "tags": [],
+          "training_section": true,
+          "unresolved_base": [],
+          "weights": [
+            "model.safetensors",
+            "pytorch_model.bin"
+          ]
+        },
+        "non_claims": [
+          "P7 GREEN means the target dataset is not in this model card's declared training data. It does not mean these weights never saw it: a dataset missing from a card is not proof of absence.",
+          "P7 RED means the card declares the target dataset, or a corpus containing it, in the data that shaped these weights. It does not show that a downstream score is invalid, and it does not name or score any paper.",
+          "P7 reads only the card's `datasets:` list and its braindecode training-data table. Subject-, session- and validation-level notes are printed verbatim and never change the verdict."
+        ],
+        "outside_mentions": [],
+        "schema": "nullcheck-p7/1",
+        "target": "Lee2019_MI",
+        "target_ids": [
+          "lee2019_mi",
+          "nm000338"
+        ],
+        "target_same_cohort_ids": [
+          "lee2019_erp",
+          "lee2019_ssvep",
+          "nm000273",
+          "nm000323"
+        ],
+        "triggers": []
+      },
+      "n_convergence_warnings": 0,
+      "notes": [
+        "braindecode/cbramod-pretrained: patch-based masked EEG reconstruction; 19 channels, 200 Hz, 30-s samples; 1,109,545 samples (>9,000 h) after cleaning; full TUEG (TUAB/TUEV not removed in the main model)",
+        "braindecode/cbramod-pretrained: `TUEG` (the TUH EEG Corpus) contains the recordings of its sub-corpora TUAB, TUEV, TUSZ, TUAR, TUSL and TUEP; an evaluation on one of those is not held out from these weights unless the authors removed it.",
+        "braindecode/cbramod-pretrained: Sources: arXiv:2412.07236 Sec. 3.1 (Pre-training Dataset); arXiv:2412.07236 Appendix E.7; https://github.com/wjq-learning/CBraMod README; tensor hash check: weighting666/CBraMod pretrained_weights.pth vs hosted model.safetensors."
+      ],
+      "null": [],
+      "probe": "P7",
+      "runtime_s": 0.002928458998212591,
+      "verdict": {
+        "reason": "Lee2019_MI is not in this card's declared training data",
+        "state": "GREEN"
+      }
+    },
+    "ds004504": {
+      "metrics": {
+        "card": {
+          "base_chain": [],
+          "base_model": [],
+          "commit_sha": "f97752d786867c45e8da6a18c22d2ed542592b6e",
+          "datasets": [
+            "TUEG"
+          ],
+          "fetched_utc": "2026-12-20T15:57:09Z",
+          "frontmatter_keys": [
+            "license",
+            "datasets",
+            "library_name"
+          ],
+          "incomplete_list": false,
+          "nonrelease_terms": [],
+          "notes": [
+            "patch-based masked EEG reconstruction; 19 channels, 200 Hz, 30-s samples; 1,109,545 samples (>9,000 h) after cleaning; full TUEG (TUAB/TUEV not removed in the main model)",
+            "`TUEG` (the TUH EEG Corpus) contains the recordings of its sub-corpora TUAB, TUEV, TUSZ, TUAR, TUSL and TUEP; an evaluation on one of those is not held out from these weights unless the authors removed it.",
+            "Sources: arXiv:2412.07236 Sec. 3.1 (Pre-training Dataset); arXiv:2412.07236 Appendix E.7; https://github.com/wjq-learning/CBraMod README; tensor hash check: weighting666/CBraMod pretrained_weights.pth vs hosted model.safetensors."
+          ],
+          "readme_sha256": "03451ee0f5d699db0eec6ea5b562de545c4d0245713533edbbcdd35b8d6f90f3",
+          "repo": "braindecode/cbramod-pretrained",
+          "rows": [
+            {
+              "description": "Temple University Hospital EEG Corpus (TUH EEG)",
+              "id": "TUEG",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            }
+          ],
+          "source": "live",
+          "tags": [],
+          "training_section": true,
+          "unresolved_base": [],
+          "weights": [
+            "model.safetensors",
+            "pytorch_model.bin"
+          ]
+        },
+        "non_claims": [
+          "P7 GREEN means the target dataset is not in this model card's declared training data. It does not mean these weights never saw it: a dataset missing from a card is not proof of absence.",
+          "P7 RED means the card declares the target dataset, or a corpus containing it, in the data that shaped these weights. It does not show that a downstream score is invalid, and it does not name or score any paper.",
+          "P7 reads only the card's `datasets:` list and its braindecode training-data table. Subject-, session- and validation-level notes are printed verbatim and never change the verdict."
+        ],
+        "outside_mentions": [],
+        "schema": "nullcheck-p7/1",
+        "target": "ds004504",
+        "target_ids": [
+          "ds004504"
+        ],
+        "target_same_cohort_ids": [],
+        "triggers": []
+      },
+      "n_convergence_warnings": 0,
+      "notes": [
+        "braindecode/cbramod-pretrained: patch-based masked EEG reconstruction; 19 channels, 200 Hz, 30-s samples; 1,109,545 samples (>9,000 h) after cleaning; full TUEG (TUAB/TUEV not removed in the main model)",
+        "braindecode/cbramod-pretrained: `TUEG` (the TUH EEG Corpus) contains the recordings of its sub-corpora TUAB, TUEV, TUSZ, TUAR, TUSL and TUEP; an evaluation on one of those is not held out from these weights unless the authors removed it.",
+        "braindecode/cbramod-pretrained: Sources: arXiv:2412.07236 Sec. 3.1 (Pre-training Dataset); arXiv:2412.07236 Appendix E.7; https://github.com/wjq-learning/CBraMod README; tensor hash check: weighting666/CBraMod pretrained_weights.pth vs hosted model.safetensors."
+      ],
+      "null": [],
+      "probe": "P7",
+      "runtime_s": 0.005945333978161216,
+      "verdict": {
+        "reason": "ds004504 is not in this card's declared training data",
+        "state": "GREEN"
+      }
+    }
+  },
+  "readme_sha256": "03451ee0f5d699db0eec6ea5b562de545c4d0245713533edbbcdd35b8d6f90f3",
+  "repo": "braindecode/cbramod-pretrained",
+  "responses": [
+    {
+      "sha256": "222dea407f211b69975f90b1320fbf8ae3caa94f4febb47b05b424a06d6b5094",
+      "text": "{\"_id\":\"6964cb5260f3360dd33b71ca\",\"id\":\"braindecode/cbramod-pretrained\",\"private\":false,\"library_name\":\"braindecode\",\"tags\":[\"braindecode\",\"pytorch\",\"safetensors\",\"dataset:TUEG\",\"arxiv:2412.07236\",\"license:bsd-3-clause\",\"region:us\"],\"downloads\":46626,\"likes\":2,\"modelId\":\"braindecode/cbramod-pretrained\",\"author\":\"braindecode\",\"sha\":\"f97752d786867c45e8da6a18c22d2ed542592b6e\",\"lastModified\":\"2026-11-23T16:21:22.000Z\",\"gated\":false,\"disabled\":false,\"model-index\":null,\"config\":{},\"cardData\":{\"license\":\"bsd-3-clause\",\"datasets\":[\"TUEG\"],\"library_name\":\"braindecode\"},\"siblings\":[{\"rfilename\":\".gitattributes\"},{\"rfilename\":\"README.md\"},{\"rfilename\":\"config.json\"},{\"rfilename\":\"model.safetensors\"},{\"rfilename\":\"pytorch_model.bin\"}],\"spaces\":[\"sethington/steadystate\"],\"createdAt\":\"2026-01-12T10:22:10.000Z\",\"safetensors\":{\"parameters\":{\"F32\":4924000},\"total\":4924000,\"totalFileSize\":19717952},\"usedStorage\":39485999,\"hashAlgorithm\":\"sha1\",\"storageVersion\":1}",
+      "url": "https://huggingface.co/api/models/braindecode/cbramod-pretrained"
+    },
+    {
+      "sha256": "03451ee0f5d699db0eec6ea5b562de545c4d0245713533edbbcdd35b8d6f90f3",
+      "text": "---\nlicense: bsd-3-clause\ndatasets:\n- TUEG\nlibrary_name: braindecode\n---\n\n\n<!-- braindecode:training-data -->\n## Training data\n\nThe data that shaped these weights. The ids are the `datasets:` field of this card,\nwhich braindecode reads into `model.card_data.datasets` when you call\n`from_pretrained` (MOABB class names for MOABB datasets, OpenNeuro / NEMAR\naccessions, Hub ids otherwise). `nm`/`on` ids are datasets on [NEMAR](https://nemar.org)\n(`on` = NEMAR's copy of the OpenNeuro dataset with the same number). Rows marked\n`private:` are data the authors did not release; they are not in `datasets:`.\n\n| `datasets:` id | Dataset | Stage | Modality |\n|---|---|---|---|\n| `TUEG` | [Temple University Hospital EEG Corpus (TUH EEG)](https://isip.piconepress.com/projects/nedc/html/tuh_eeg/) | pretraining | EEG |\n\n- patch-based masked EEG reconstruction; 19 channels, 200 Hz, 30-s samples; 1,109,545 samples (>9,000 h) after cleaning; full TUEG (TUAB/TUEV not removed in the main model)\n- `TUEG` (the TUH EEG Corpus) contains the recordings of its sub-corpora TUAB, TUEV, TUSZ, TUAR, TUSL and TUEP; an evaluation on one of those is not held out from these weights unless the authors removed it.\n- Sources: arXiv:2412.07236 Sec. 3.1 (Pre-training Dataset); arXiv:2412.07236 Appendix E.7; https://github.com/wjq-learning/CBraMod README; tensor hash check: weighting666/CBraMod pretrained_weights.pth vs hosted model.safetensors.\n\n\n\n## Cite Braindecode\n\nIf you use this braindecode port in scientific work, cite the software on Zenodo,\n[doi:10.5281/zenodo.17699192](https://doi.org/10.5281/zenodo.17699192),\nand the original model and datasets cited above.\n\n```bibtex\n@software{braindecode,\n  author = {Aristimunha, Bruno and\n            Guetschel, Pierre and\n            Wimpff, Martin and\n            Gemein, Lukas and\n            Rommel, Cedric and\n            Banville, Hubert and\n            Sliwowski, Maciej and\n            Wilson, Daniel and\n            Brandt, Simon and\n            Gnassounou, Th\u00e9o and\n            Paillard, Joseph and\n            {Junqueira Lopes}, Bruna and\n            Sedlar, Sara and\n            Moreau, Thomas and\n            Chevallier, Sylvain and\n            Gramfort, Alexandre and\n            Schirrmeister, Robin Tibor},\n  title = {Braindecode: toolbox for decoding raw electrophysiological brain data\n           with deep learning models},\n  url = {https://github.com/braindecode/braindecode},\n  doi = {10.5281/zenodo.17699192},\n  publisher = {Zenodo},\n  license = {BSD-3-Clause},\n}\n```\n",
+      "url": "https://huggingface.co/braindecode/cbramod-pretrained/raw/main/README.md"
+    }
+  ],
+  "schema": "nullcheck-census-p7/1"
+}

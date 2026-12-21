@@ -1,0 +1,123 @@
+{
+  "build_s": 21.898565249997773,
+  "cold_warm_reports_identical": true,
+  "command": "python scripts/bench_p6_cache.py",
+  "created": "2026-12-19T09:16:47Z",
+  "dataset": {
+    "dataset_sha256": "1bfcbf64bc5352b43cde75cd7e1ec30a0c551bde2efe5f239b8b540fda878ee1",
+    "n_epochs": 2592,
+    "name": "BNCI2014_001",
+    "subjects": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "estimator": "ts-lr (locked default)",
+  "git_dirty": false,
+  "git_sha": "53a687cbd0d812c094ec94cf6851a9244ad0a8f4",
+  "host": {
+    "machine": "arm64",
+    "physical_memory_bytes": 8589934592,
+    "python": "3.15.2",
+    "system": "Darwin"
+  },
+  "n_jobs": 1,
+  "oracle_sha256": "95c6dac09c3f10e543182a3b2ffa6148b26222d31c94f5744c8cc3f242304f9c",
+  "p6_runtime_s": {
+    "cold": 246.13666858299985,
+    "warm": 4.450244082996505
+  },
+  "p6_speedup": 55.308577235895655,
+  "peak_rss_bytes": 1632845824,
+  "runs": {
+    "cold": {
+      "p6_cache": [
+        {
+          "file": "p6null_3c77119685737526e488e2534ac8ce4f.npz",
+          "file_sha256": "07f1e772b4e91445490cf3c0c4ce42b1ebdac45b5b4bdbbadf1fd89481fbb832",
+          "key": "3c77119685737526e488e2534ac8ce4f55694a49a973ed4fa45f54513ace0d76",
+          "n_perm": 200,
+          "n_perm_computed": 200,
+          "probe": "P6/eog",
+          "status": "miss"
+        },
+        {
+          "file": "p6null_faeacb52588e7380f90f79de96bde275.npz",
+          "file_sha256": "3c86a4e67f809dc290b05cc6ed318a140a66ad3c284d7b3c81170559d6e4cd1c",
+          "key": "faeacb52588e7380f90f79de96bde2754c50e94d059c9c90331db83570660701",
+          "n_perm": 200,
+          "n_perm_computed": 200,
+          "probe": "P6/eeg_high",
+          "status": "miss"
+        }
+      ],
+      "perm_computed": {
+        "P5": 200,
+        "P6/eeg_high": 200,
+        "P6/eog": 200
+      },
+      "probe_runtime_s": {
+        "P1": 0.01187404099619016,
+        "P2": 3.34366491700348,
+        "P3": 0.003448999996180646,
+        "P4": 91.44759045798855,
+        "P5": 61.35445579199586,
+        "P6": 246.13666858299985
+      },
+      "report_sha256_stripped": "cccbed703cbbe804dcc3422819609d9a87472f9e722c6835b51b814829575dfe",
+      "wall_s": 412.6451219169976
+    },
+    "warm": {
+      "p6_cache": [
+        {
+          "file": "p6null_3c77119685737526e488e2534ac8ce4f.npz",
+          "file_sha256": "07f1e772b4e91445490cf3c0c4ce42b1ebdac45b5b4bdbbadf1fd89481fbb832",
+          "key": "3c77119685737526e488e2534ac8ce4f55694a49a973ed4fa45f54513ace0d76",
+          "n_perm": 200,
+          "n_perm_computed": 2,
+          "probe": "P6/eog",
+          "status": "hit"
+        },
+        {
+          "file": "p6null_faeacb52588e7380f90f79de96bde275.npz",
+          "file_sha256": "3c86a4e67f809dc290b05cc6ed318a140a66ad3c284d7b3c81170559d6e4cd1c",
+          "key": "faeacb52588e7380f90f79de96bde2754c50e94d059c9c90331db83570660701",
+          "n_perm": 200,
+          "n_perm_computed": 2,
+          "probe": "P6/eeg_high",
+          "status": "hit"
+        }
+      ],
+      "perm_computed": {
+        "P5": 200,
+        "P6/eeg_high": 2,
+        "P6/eog": 2
+      },
+      "probe_runtime_s": {
+        "P1": 0.010868458994082175,
+        "P2": 3.2135732080059825,
+        "P3": 0.0033545830083312467,
+        "P4": 89.8358174169989,
+        "P5": 63.327459542008,
+        "P6": 4.450244082996505
+      },
+      "report_sha256_stripped": "cccbed703cbbe804dcc3422819609d9a87472f9e722c6835b51b814829575dfe",
+      "wall_s": 172.42667775000155
+    }
+  },
+  "schema": "nullcheck-v2-p6-cache-bench/1",
+  "versions": {
+    "eeg_nullcheck": "1.0.0",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1"
+  },
+  "wall_speedup": 2.3931628637842493
+}

@@ -1,0 +1,421 @@
+{
+  "commit_sha": "34af751b8acb937f30771c38d44c853bb011db79",
+  "fetched_utc": "2026-12-20T15:57:18Z",
+  "model": "mirepnet-pretrained",
+  "p7": {
+    "BNCI2014_001": {
+      "metrics": {
+        "card": {
+          "base_chain": [],
+          "base_model": [],
+          "commit_sha": "34af751b8acb937f30771c38d44c853bb011db79",
+          "datasets": [
+            "nm000171",
+            "on004362",
+            "nm000250",
+            "nm000146",
+            "nm000115",
+            "nm000338",
+            "nm000245"
+          ],
+          "fetched_utc": "2026-12-20T15:57:18Z",
+          "frontmatter_keys": [
+            "library_name",
+            "license",
+            "tags",
+            "datasets"
+          ],
+          "incomplete_list": false,
+          "nonrelease_terms": [],
+          "notes": [
+            "Hybrid pretraining: masked token reconstruction + supervised MI classification (the released 3-output head = left hand / right hand / feet union of pretraining labels; order undocumented). Downstream datasets (BNCI2014_001, BNCI2015_001, BNCI2014_004, AlexMI) were NOT used for these weights.",
+            "Sources: arXiv:2507.20254v1, Section IV-A Datasets; https://github.com/staraink/MIRepNet README @ edb80d7."
+          ],
+          "readme_sha256": "475fed72276ae40560a6684fe97a7a3a162e91e6c7032d3ffe841da337bc94da",
+          "repo": "braindecode/mirepnet-pretrained",
+          "rows": [
+            {
+              "description": "BNCI 2014-002 (Steyrl et al., right hand vs both feet MI)",
+              "id": "nm000171",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "PhysioNet EEG Motor Movement/Imagery Dataset (BCI2000)",
+              "id": "on004362",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Dreyer et al. 2023 large left/right hand MI dataset (87 subjects; A+B+C)",
+              "id": "nm000250",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Yi et al. 2014 simple/compound limb MI (Weibo2014)",
+              "id": "nm000146",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Zhou et al. 2016 three-class MI",
+              "id": "nm000115",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Lee et al. 2019 OpenBMI, motor-imagery part",
+              "id": "nm000338",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Cho et al. 2017 left/right hand MI (GigaDB)",
+              "id": "nm000245",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            }
+          ],
+          "source": "live",
+          "tags": [
+            "braindecode",
+            "eeg",
+            "motor-imagery",
+            "foundation-model"
+          ],
+          "training_section": true,
+          "unresolved_base": [],
+          "weights": [
+            "model.safetensors",
+            "pytorch_model.bin"
+          ]
+        },
+        "non_claims": [
+          "P7 GREEN means the target dataset is not in this model card's declared training data. It does not mean these weights never saw it: a dataset missing from a card is not proof of absence.",
+          "P7 RED means the card declares the target dataset, or a corpus containing it, in the data that shaped these weights. It does not show that a downstream score is invalid, and it does not name or score any paper.",
+          "P7 reads only the card's `datasets:` list and its braindecode training-data table. Subject-, session- and validation-level notes are printed verbatim and never change the verdict."
+        ],
+        "outside_mentions": [],
+        "schema": "nullcheck-p7/1",
+        "target": "BNCI2014_001",
+        "target_ids": [
+          "bnci2014_001",
+          "nm000139"
+        ],
+        "target_same_cohort_ids": [],
+        "triggers": []
+      },
+      "n_convergence_warnings": 0,
+      "notes": [
+        "braindecode/mirepnet-pretrained: Hybrid pretraining: masked token reconstruction + supervised MI classification (the released 3-output head = left hand / right hand / feet union of pretraining labels; order undocumented). Downstream datasets (BNCI2014_001, BNCI2015_001, BNCI2014_004, AlexMI) were NOT used for these weights.",
+        "braindecode/mirepnet-pretrained: Sources: arXiv:2507.20254v1, Section IV-A Datasets; https://github.com/staraink/MIRepNet README @ edb80d7."
+      ],
+      "null": [],
+      "probe": "P7",
+      "runtime_s": 0.0010611659963615239,
+      "verdict": {
+        "reason": "BNCI2014_001 is not in this card's declared training data",
+        "state": "GREEN"
+      }
+    },
+    "Lee2019_MI": {
+      "metrics": {
+        "card": {
+          "base_chain": [],
+          "base_model": [],
+          "commit_sha": "34af751b8acb937f30771c38d44c853bb011db79",
+          "datasets": [
+            "nm000171",
+            "on004362",
+            "nm000250",
+            "nm000146",
+            "nm000115",
+            "nm000338",
+            "nm000245"
+          ],
+          "fetched_utc": "2026-12-20T15:57:18Z",
+          "frontmatter_keys": [
+            "library_name",
+            "license",
+            "tags",
+            "datasets"
+          ],
+          "incomplete_list": false,
+          "nonrelease_terms": [],
+          "notes": [
+            "Hybrid pretraining: masked token reconstruction + supervised MI classification (the released 3-output head = left hand / right hand / feet union of pretraining labels; order undocumented). Downstream datasets (BNCI2014_001, BNCI2015_001, BNCI2014_004, AlexMI) were NOT used for these weights.",
+            "Sources: arXiv:2507.20254v1, Section IV-A Datasets; https://github.com/staraink/MIRepNet README @ edb80d7."
+          ],
+          "readme_sha256": "475fed72276ae40560a6684fe97a7a3a162e91e6c7032d3ffe841da337bc94da",
+          "repo": "braindecode/mirepnet-pretrained",
+          "rows": [
+            {
+              "description": "BNCI 2014-002 (Steyrl et al., right hand vs both feet MI)",
+              "id": "nm000171",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "PhysioNet EEG Motor Movement/Imagery Dataset (BCI2000)",
+              "id": "on004362",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Dreyer et al. 2023 large left/right hand MI dataset (87 subjects; A+B+C)",
+              "id": "nm000250",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Yi et al. 2014 simple/compound limb MI (Weibo2014)",
+              "id": "nm000146",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Zhou et al. 2016 three-class MI",
+              "id": "nm000115",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Lee et al. 2019 OpenBMI, motor-imagery part",
+              "id": "nm000338",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Cho et al. 2017 left/right hand MI (GigaDB)",
+              "id": "nm000245",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            }
+          ],
+          "source": "live",
+          "tags": [
+            "braindecode",
+            "eeg",
+            "motor-imagery",
+            "foundation-model"
+          ],
+          "training_section": true,
+          "unresolved_base": [],
+          "weights": [
+            "model.safetensors",
+            "pytorch_model.bin"
+          ]
+        },
+        "non_claims": [
+          "P7 GREEN means the target dataset is not in this model card's declared training data. It does not mean these weights never saw it: a dataset missing from a card is not proof of absence.",
+          "P7 RED means the card declares the target dataset, or a corpus containing it, in the data that shaped these weights. It does not show that a downstream score is invalid, and it does not name or score any paper.",
+          "P7 reads only the card's `datasets:` list and its braindecode training-data table. Subject-, session- and validation-level notes are printed verbatim and never change the verdict."
+        ],
+        "outside_mentions": [],
+        "schema": "nullcheck-p7/1",
+        "target": "Lee2019_MI",
+        "target_ids": [
+          "lee2019_mi",
+          "nm000338"
+        ],
+        "target_same_cohort_ids": [
+          "lee2019_erp",
+          "lee2019_ssvep",
+          "nm000273",
+          "nm000323"
+        ],
+        "triggers": [
+          {
+            "detail": "`nm000338` (datasets:; table row, stage pretraining)",
+            "rule": "R1"
+          }
+        ]
+      },
+      "n_convergence_warnings": 0,
+      "notes": [
+        "braindecode/mirepnet-pretrained: Hybrid pretraining: masked token reconstruction + supervised MI classification (the released 3-output head = left hand / right hand / feet union of pretraining labels; order undocumented). Downstream datasets (BNCI2014_001, BNCI2015_001, BNCI2014_004, AlexMI) were NOT used for these weights.",
+        "braindecode/mirepnet-pretrained: Sources: arXiv:2507.20254v1, Section IV-A Datasets; https://github.com/staraink/MIRepNet README @ edb80d7."
+      ],
+      "null": [],
+      "probe": "P7",
+      "runtime_s": 0.0018734170007519424,
+      "verdict": {
+        "reason": "Lee2019_MI is declared in this model's training data: `nm000338` (datasets:; table row, stage pretraining)",
+        "state": "RED"
+      }
+    },
+    "ds004504": {
+      "metrics": {
+        "card": {
+          "base_chain": [],
+          "base_model": [],
+          "commit_sha": "34af751b8acb937f30771c38d44c853bb011db79",
+          "datasets": [
+            "nm000171",
+            "on004362",
+            "nm000250",
+            "nm000146",
+            "nm000115",
+            "nm000338",
+            "nm000245"
+          ],
+          "fetched_utc": "2026-12-20T15:57:18Z",
+          "frontmatter_keys": [
+            "library_name",
+            "license",
+            "tags",
+            "datasets"
+          ],
+          "incomplete_list": false,
+          "nonrelease_terms": [],
+          "notes": [
+            "Hybrid pretraining: masked token reconstruction + supervised MI classification (the released 3-output head = left hand / right hand / feet union of pretraining labels; order undocumented). Downstream datasets (BNCI2014_001, BNCI2015_001, BNCI2014_004, AlexMI) were NOT used for these weights.",
+            "Sources: arXiv:2507.20254v1, Section IV-A Datasets; https://github.com/staraink/MIRepNet README @ edb80d7."
+          ],
+          "readme_sha256": "475fed72276ae40560a6684fe97a7a3a162e91e6c7032d3ffe841da337bc94da",
+          "repo": "braindecode/mirepnet-pretrained",
+          "rows": [
+            {
+              "description": "BNCI 2014-002 (Steyrl et al., right hand vs both feet MI)",
+              "id": "nm000171",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "PhysioNet EEG Motor Movement/Imagery Dataset (BCI2000)",
+              "id": "on004362",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Dreyer et al. 2023 large left/right hand MI dataset (87 subjects; A+B+C)",
+              "id": "nm000250",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Yi et al. 2014 simple/compound limb MI (Weibo2014)",
+              "id": "nm000146",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Zhou et al. 2016 three-class MI",
+              "id": "nm000115",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Lee et al. 2019 OpenBMI, motor-imagery part",
+              "id": "nm000338",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Cho et al. 2017 left/right hand MI (GigaDB)",
+              "id": "nm000245",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            }
+          ],
+          "source": "live",
+          "tags": [
+            "braindecode",
+            "eeg",
+            "motor-imagery",
+            "foundation-model"
+          ],
+          "training_section": true,
+          "unresolved_base": [],
+          "weights": [
+            "model.safetensors",
+            "pytorch_model.bin"
+          ]
+        },
+        "non_claims": [
+          "P7 GREEN means the target dataset is not in this model card's declared training data. It does not mean these weights never saw it: a dataset missing from a card is not proof of absence.",
+          "P7 RED means the card declares the target dataset, or a corpus containing it, in the data that shaped these weights. It does not show that a downstream score is invalid, and it does not name or score any paper.",
+          "P7 reads only the card's `datasets:` list and its braindecode training-data table. Subject-, session- and validation-level notes are printed verbatim and never change the verdict."
+        ],
+        "outside_mentions": [],
+        "schema": "nullcheck-p7/1",
+        "target": "ds004504",
+        "target_ids": [
+          "ds004504"
+        ],
+        "target_same_cohort_ids": [],
+        "triggers": []
+      },
+      "n_convergence_warnings": 0,
+      "notes": [
+        "braindecode/mirepnet-pretrained: Hybrid pretraining: masked token reconstruction + supervised MI classification (the released 3-output head = left hand / right hand / feet union of pretraining labels; order undocumented). Downstream datasets (BNCI2014_001, BNCI2015_001, BNCI2014_004, AlexMI) were NOT used for these weights.",
+        "braindecode/mirepnet-pretrained: Sources: arXiv:2507.20254v1, Section IV-A Datasets; https://github.com/staraink/MIRepNet README @ edb80d7."
+      ],
+      "null": [],
+      "probe": "P7",
+      "runtime_s": 0.0010527499835006893,
+      "verdict": {
+        "reason": "ds004504 is not in this card's declared training data",
+        "state": "GREEN"
+      }
+    }
+  },
+  "readme_sha256": "475fed72276ae40560a6684fe97a7a3a162e91e6c7032d3ffe841da337bc94da",
+  "repo": "braindecode/mirepnet-pretrained",
+  "responses": [
+    {
+      "sha256": "b1b4b90d433e76f36640b6635d15791daa55c2d714001e220149202cce9b2e46",
+      "text": "{\"_id\":\"6a9551e58d43fe60c5f7397a\",\"id\":\"braindecode/mirepnet-pretrained\",\"private\":false,\"library_name\":\"braindecode\",\"tags\":[\"braindecode\",\"pytorch\",\"safetensors\",\"eeg\",\"motor-imagery\",\"foundation-model\",\"dataset:nm000171\",\"dataset:on004362\",\"dataset:nm000250\",\"dataset:nm000146\",\"dataset:nm000115\",\"dataset:nm000338\",\"dataset:nm000245\",\"arxiv:2507.20254\",\"license:mit\",\"region:us\"],\"downloads\":1782,\"likes\":0,\"modelId\":\"braindecode/mirepnet-pretrained\",\"author\":\"braindecode\",\"sha\":\"34af751b8acb937f30771c38d44c853bb011db79\",\"lastModified\":\"2026-11-09T10:30:11.000Z\",\"gated\":false,\"disabled\":false,\"model-index\":null,\"config\":{},\"cardData\":{\"library_name\":\"braindecode\",\"license\":\"mit\",\"tags\":[\"braindecode\",\"eeg\",\"motor-imagery\",\"foundation-model\"],\"datasets\":[\"nm000171\",\"on004362\",\"nm000250\",\"nm000146\",\"nm000115\",\"nm000338\",\"nm000245\"]},\"siblings\":[{\"rfilename\":\".gitattributes\"},{\"rfilename\":\"LICENSE\"},{\"rfilename\":\"README.md\"},{\"rfilename\":\"config.json\"},{\"rfilename\":\"convert_mirepnet_checkpoint.py\"},{\"rfilename\":\"mirepnet_channels.json\"},{\"rfilename\":\"model.safetensors\"},{\"rfilename\":\"pytorch_model.bin\"}],\"spaces\":[],\"createdAt\":\"2026-08-31T10:05:25.000Z\",\"safetensors\":{\"parameters\":{\"F32\":5143299},\"total\":5143299,\"totalFileSize\":20583836},\"usedStorage\":41197402,\"hashAlgorithm\":\"sha1\",\"storageVersion\":1}",
+      "url": "https://huggingface.co/api/models/braindecode/mirepnet-pretrained"
+    },
+    {
+      "sha256": "475fed72276ae40560a6684fe97a7a3a162e91e6c7032d3ffe841da337bc94da",
+      "text": "---\nlibrary_name: braindecode\nlicense: mit\ntags:\n- braindecode\n- eeg\n- motor-imagery\n- foundation-model\ndatasets:\n- nm000171\n- on004362\n- nm000250\n- nm000146\n- nm000115\n- nm000338\n- nm000245\n---\n\n# MIRepNet\n\nBraindecode-format re-host of the official MIRepNet checkpoint released by\nLiu et al. The checkpoint can be loaded directly through Braindecode's standard\nHugging Face integration:\n\n```python\nfrom braindecode.models import MIRepNet\n\nmodel = MIRepNet.from_pretrained(\"braindecode/mirepnet-pretrained\")\n\n# Fine-tuning for another task replaces the released three-class head.\nmodel = MIRepNet.from_pretrained(\n    \"braindecode/mirepnet-pretrained\",\n    n_outputs=4,\n)\n```\n\n## Released configuration\n\n- 45 channels in the order stored in `mirepnet_channels.json`\n- 1,000 samples at 250 Hz\n- 256-dimensional embedding\n- 6 Transformer blocks with 8 heads\n- 3-output supervised pretraining head\n\nThe paper's 8--30 Hz filtering, resampling, channel-template preparation, and\nEuclidean alignment are preprocessing steps and are not performed by the model.\n\n## Provenance and conversion\n\n- Official code: https://github.com/staraink/MIRepNet at revision\n  `edb80d7605f75ba8b72b417a124cc9db07385f72`\n- Official checkpoint: https://huggingface.co/starself/MIRepNet at revision\n  `9bac0439c0d3e9ffdb40ca675d61a51b439a446e`\n- Source file: `MIRepNet.pth`, SHA-256\n  `432288958007e344a5a84a9ffe9d0e5e5c0cb616aef86c85522375a3f4da9aaf`\n\nAll 109 downstream tensors were converted. The 34 pretraining-only tensors\n(`mask_token`, `decoder.*`, and the upstream `embedding.chan_embed.weight`,\nwhich is not used by the released forward pass) were intentionally omitted.\nAgainst the official implementation, maximum absolute error was `2.38e-7` for\npooled features and `1.19e-7` for logits. The conversion is reproducible with\n`convert_mirepnet_checkpoint.py`.\n\nThe source code and checkpoint are distributed under the MIT License. The\noriginal copyright notice is preserved in `LICENSE`.\n\n<!-- braindecode:training-data -->\n## Training data\n\nThe data that shaped these weights. The ids are the `datasets:` field of this card,\nwhich braindecode reads into `model.card_data.datasets` when you call\n`from_pretrained` (MOABB class names for MOABB datasets, OpenNeuro / NEMAR\naccessions, Hub ids otherwise). `nm`/`on` ids are datasets on [NEMAR](https://nemar.org)\n(`on` = NEMAR's copy of the OpenNeuro dataset with the same number). Rows marked\n`private:` are data the authors did not release; they are not in `datasets:`.\n\n| `datasets:` id | Dataset | Stage | Modality |\n|---|---|---|---|\n| [`nm000171`](https://nemar.org/dataset/nm000171) | [BNCI 2014-002 (Steyrl et al., right hand vs both feet MI)](https://moabb.neurotechx.com/docs/generated/moabb.datasets.BNCI2014_002.html) | pretraining | EEG |\n| [`on004362`](https://nemar.org/dataset/on004362) | [PhysioNet EEG Motor Movement/Imagery Dataset (BCI2000)](https://physionet.org/content/eegmmidb/1.0.0/) | pretraining | EEG |\n| [`nm000250`](https://nemar.org/dataset/nm000250) | [Dreyer et al. 2023 large left/right hand MI dataset (87 subjects; A+B+C)](https://moabb.neurotechx.com/docs/generated/moabb.datasets.Dreyer2023.html) | pretraining | EEG |\n| [`nm000146`](https://nemar.org/dataset/nm000146) | [Yi et al. 2014 simple/compound limb MI (Weibo2014)](https://moabb.neurotechx.com/docs/generated/moabb.datasets.Weibo2014.html) | pretraining | EEG |\n| [`nm000115`](https://nemar.org/dataset/nm000115) | [Zhou et al. 2016 three-class MI](https://moabb.neurotechx.com/docs/generated/moabb.datasets.Zhou2016.html) | pretraining | EEG |\n| [`nm000338`](https://nemar.org/dataset/nm000338) | [Lee et al. 2019 OpenBMI, motor-imagery part](https://moabb.neurotechx.com/docs/generated/moabb.datasets.Lee2019_MI.html) | pretraining | EEG |\n| [`nm000245`](https://nemar.org/dataset/nm000245) | [Cho et al. 2017 left/right hand MI (GigaDB)](https://moabb.neurotechx.com/docs/generated/moabb.datasets.Cho2017.html) | pretraining | EEG |\n\n- Hybrid pretraining: masked token reconstruction + supervised MI classification (the released 3-output head = left hand / right hand / feet union of pretraining labels; order undocumented). Downstream datasets (BNCI2014_001, BNCI2015_001, BNCI2014_004, AlexMI) were NOT used for these weights.\n- Sources: arXiv:2507.20254v1, Section IV-A Datasets; https://github.com/staraink/MIRepNet README @ edb80d7.\n\n\n## Limitations\n\nThe official repository does not document the semantic ordering of the three\npretraining-head outputs. Replace the head with `n_outputs=...` and fine-tune it\nfor downstream use unless that label mapping has been independently verified.\nDataset licenses are separate from the checkpoint's MIT license.\n\n## Citation\n\n```bibtex\n@article{LIU2026115966,\n  title = {MIRepNet: A pipeline and pre-trained model for EEG-based motor imagery classification},\n  journal = {Knowledge-Based Systems},\n  volume = {343},\n  pages = {115966},\n  year = {2026},\n  issn = {0950-7051},\n  doi = {10.1016/j.knosys.2026.115966},\n  url = {https://www.sciencedirect.com/science/article/pii/S0950705126006921},\n  author = {Dingkun Liu and Zhu Chen and Jingwei Luo and Shijie Lian and Yuheng Chen and Shaojie Hou and Xiaolian Zhu and Dongrui Wu}\n}\n```\n\n\n## Cite Braindecode\n\nIf you use this braindecode port in scientific work, cite the software on Zenodo,\n[doi:10.5281/zenodo.17699192](https://doi.org/10.5281/zenodo.17699192),\nand the original model and datasets cited above.\n\n```bibtex\n@software{braindecode,\n  author = {Aristimunha, Bruno and\n            Guetschel, Pierre and\n            Wimpff, Martin and\n            Gemein, Lukas and\n            Rommel, Cedric and\n            Banville, Hubert and\n            Sliwowski, Maciej and\n            Wilson, Daniel and\n            Brandt, Simon and\n            Gnassounou, Th\u00e9o and\n            Paillard, Joseph and\n            {Junqueira Lopes}, Bruna and\n            Sedlar, Sara and\n            Moreau, Thomas and\n            Chevallier, Sylvain and\n            Gramfort, Alexandre and\n            Schirrmeister, Robin Tibor},\n  title = {Braindecode: toolbox for decoding raw electrophysiological brain data\n           with deep learning models},\n  url = {https://github.com/braindecode/braindecode},\n  doi = {10.5281/zenodo.17699192},\n  publisher = {Zenodo},\n  license = {BSD-3-Clause},\n}\n```\n",
+      "url": "https://huggingface.co/braindecode/mirepnet-pretrained/raw/main/README.md"
+    }
+  ],
+  "schema": "nullcheck-census-p7/1"
+}

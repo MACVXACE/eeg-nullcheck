@@ -1,6 +1,6 @@
 """NullCheck: shortcut and leakage probes for EEG/BCI decoding results."""
 
-__version__ = "1.0.0"
+__version__ = "2.0.0"
 
 from eeg_nullcheck.api import (  # after __version__: submodules read it during import
     AuditDataset,

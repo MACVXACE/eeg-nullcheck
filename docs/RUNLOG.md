@@ -309,3 +309,454 @@
 - Warning to note: sklearn 1.10 `FutureWarning` that `LogisticRegression(C=...)` is removed in 1.14 (the locked
   default estimators use `C=1.0`). Pinned at scikit-learn 1.10.0 in `requirements.lock.txt`.
 - Packet: `docs/GATE_3_PACKET.md`.
+
+## 2026-12-19 — NC-V2-001 Stop Gate 2: design and live card verification (branch `v2-fm-shortcut-tax`)
+
+- Change: `docs/V2_FM_PLAN.md` (design only). No `src/`, `scripts/`, test, config or locked file written
+  (`eval/LOCK.sha256` untouched). No torch/braindecode in `.venv` (checked with `importlib.util.find_spec`: both None).
+- Network (CLAUDE.md §9, NC-V2-001 allowlist only), read-only HTTPS GET with `curl -sS -f`, at 2026-12-19T08:00:59Z:
+  `https://huggingface.co/api/models?author=braindecode&limit=200` (148 repos);
+  `https://huggingface.co/api/models/braindecode/<repo>` and `https://huggingface.co/braindecode/<repo>/raw/main/README.md`
+  for 21 repos. The commit SHA of each of the 10 cards in the plan's Table 1 was read again after the fetch: all unchanged.
+  Snapshots stay in the session scratchpad (not committed; plan Q2). Commit SHAs and README SHA-256s: plan Table 1.
+- No metric was computed. Numbers quoted in the plan come from `results/demo/*/*/nullcheck-report.json`
+  (`probes.*.runtime_s`, `dataset.n_epochs`) and `results/demo/{ds004504_day8,day8_db_dc}.log` (peak memory footprint),
+  read by script; `hw.memsize` = 8589934592. RAM/hashing figures for v2 are labelled arithmetic estimates.
+- Checks (code unchanged since `d2ee2b2`): `.venv/bin/pytest -q`: 137 passed (0 failed, 0 skipped), 292 warnings,
+  497.25 s. `.venv/bin/ruff check src tests scripts examples`: clean. `.venv/bin/mypy --strict src/`: clean.
+- Stop: awaiting owner approval of `docs/V2_FM_PLAN.md` and decisions Q1–Q12 before any implementation.
+
+## 2026-12-19 — NC-V2-001: commit HF card snapshots as fixtures (owner-approved in session, plan Q2)
+
+- Added `tests/fixtures/hf_cards/<repo>@<sha12>/{README.md,api.json}` for the 10 cards in `docs/V2_FM_PLAN.md`
+  Table 1. These are byte-exact copies of the 2026-12-19T08:00:59Z fetch (no new network access), plus
+  `tests/fixtures/hf_cards/SHA256SUMS` (`shasum -a 256`, 20 files).
+- Checks by script: each README SHA-256 appears in plan Table 1 (10/10); each folder's `<sha12>` equals `api.json`
+  `sha` (10/10); `shasum -a 256 -c SHA256SUMS`: 20 OK, 0 failed. Total size 116 KB.
+- Not committed (still only in the session scratchpad): the other 11 fetched repos (`SignalJEPA-pretrained`,
+  `signal-jepa_without-chans`, `Labram-Braindecode`, `biot-pretrained-prest-16chs`, `biot-pretrained-shhs-prest-18chs`,
+  `codebrain-pretrained`, `eegdino-small-pretrained`, `EEGX`, `samba-2s-pretrained`, `Labram`, `REVE`).
+- Checks: `.venv/bin/pytest -q`: 137 passed (0 failed, 0 skipped), 292 warnings, 502.23 s. ruff clean. mypy --strict
+  clean. No code, locked file or metric changed.
+- Stop: awaiting owner review of Q1–Q12.
+
+## 2026-12-19 — NC-V2-001: owner sign-off Q1–Q12; remaining verdict-table card fixtures
+
+- Owner decisions Q1–Q12 recorded in `docs/V2_FM_PLAN.md` §10.
+- Added fixtures (byte-exact copies of the 2026-12-19T08:00:59Z fetch; no new network access):
+  `EEGX@c5920117ed3b`, `samba-2s-pretrained@8bec15ce19c3`, `Labram@014817361085` and `REVE@8d9dc98c5a90` (the 4 remaining
+  cards in the plan's §2.5 verdict table), plus `biot-pretrained-shhs-prest-18chs@499cd87f693b`, the `base_model` parent
+  of `biot-pretrained-six-datasets-18chs`, which P7 must resolve offline. `tests/fixtures/hf_cards/SHA256SUMS` was
+  regenerated: 15 cards, 30 files, `shasum -a 256 -c`: 30 OK.
+
+## 2026-12-19 — NC-V2-001 Step 1: Module A, P7 pretraining-contamination auditor
+
+- New: `src/eeg_nullcheck/fm/{__init__.py,contamination.py,aliases.yaml}`, `tests/unit/test_p7_cards.py`. Appended
+  `NC-E013 CardNotAllowlisted`, `NC-E014 CardRevisionMismatch`, `NC-E015 CardFormatChanged`,
+  `NC-E016 EmbeddingProvenanceError` (used in Module B) and `NC-E017 NullCacheCorrupt` to `errors.py` (not locked).
+  No locked file touched. No new dependency (stdlib `urllib`, pinned pyyaml).
+- P7 runs fully offline on `tests/fixtures/hf_cards/`. It reproduces the 42-check matrix pre-registered in
+  `docs/V2_FM_PLAN.md` §2.5 (14 cards × D-A/D-B/D-C) with no change to the plan: RED = signal-jepa and
+  mirepnet on Lee2019_MI, STEEGFormer-base on BNCI2014_001; GREEN = eegpt, cbramod, bendr on all three, plus
+  signal-jepa and mirepnet on D-A/D-B; N/A = Labram, REVE (no weights); AMBER otherwise.
+- The alias map holds only the evidence-backed ids (owner Q3). `on004504` follows NEMAR's documented
+  `on` = OpenNeuro-copy convention quoted in the card preamble; no card lists it. EEGPT's downstream prose mention of
+  `BCIC-IV-2a` is not an alias. The test `test_outside_mentions_are_information_only` exercises outside-section
+  detection with it as an unmapped target (GREEN, lines 29/30/37).
+- No network access in this step (offline fixtures; the SHA-sandwich test serves committed snapshot bytes).
+
+## 2026-12-19 — NC-V2-001 Step 2: P6 null cache + live per-permutation progress (v2 harness)
+
+- New: `src/eeg_nullcheck/fm/harness.py` (`run_audit`, `CachingEngine`, `Progress`, key/hash helpers),
+  `scripts/bench_p6_cache.py`, `tests/unit/test_v2_harness.py` (data-free: key sensitivity, oracle file set == the
+  20 `eval/LOCK.sha256` entries and hashes, progress throttling), `tests/realdata/test_v2_harness_real.py` (BNCI s1).
+  The owner named `tests/unit/test_v2_harness.py`. The bit-identity regression needs real data, so it lives in
+  `tests/realdata/` per CLAUDE.md §1, under a distinct basename to avoid a pytest module-name clash.
+- Hook: `CachingEngine(Engine)` overrides only `permutation_null` and calls the locked `engine._perm_one` (owner
+  Q8) through `joblib.Parallel(return_as="generator")` for per-permutation stderr progress. `run_audit` repeats the
+  locked `audit()` steps with that engine swapped into the context. No locked file edited or monkeypatched.
+- Cache key (owner Q9): `dataset_sha256`, `split_hash`, `seed`, `n_perm`, `family`, `oracle` (SHA-256 over the 20
+  locked files' hashes, computed inside the installed package) and versions (eeg_nullcheck, numpy, scipy, scikit-learn).
+  Each hit checks the stored pre-image and the null checksum and recomputes permutations 0–1 bit-exactly; otherwise
+  `NullCacheCorrupt` (NC-E017).
+- Regression (`tests/realdata/test_v2_harness_real.py`, 3 tests): `run_audit` equals locked `audit()` (JSON, timestamp
+  and runtime stripped) with no cache, cold cache, warm cache, and warm cache read with `n_jobs=2`. Edited copies of a
+  real cache entry (checksum broken; permutation 0 changed with a valid checksum; pre-image seed changed) each raise
+  `NullCacheCorrupt`. Standalone run: 9 passed in 191.33 s (with the unit file).
+- Q10 (hard `n_jobs=1` below 16 GiB) is enforced in the census (Module C), not in `run_audit`. The locked n_jobs
+  parity tests run `n_jobs=2` on this 8 GB machine.
+
+## 2026-12-19 — NC-V2-001 Step 2: P6 cache benchmark on D-B (BNCI2014_001, subjects 1–9)
+
+- Command: `/usr/bin/time -l .venv/bin/python scripts/bench_p6_cache.py > results/v2/p6_cache_bench.log 2>&1` at
+  `53a687c` (`git_dirty` false). Locked defaults: ts-lr, locked seed and n_perm, `n_jobs=1`. Cold run into a fresh temp
+  cache, then a warm run reading it. Output: `results/v2/p6_cache_bench.json` (and `.log`, including live progress).
+- Every number below is from `results/v2/p6_cache_bench.json`, read by script:
+  - `n_epochs` 2592; `dataset_sha256` `1bfcbf64bc5352b43cde75cd7e1ec30a0c551bde2efe5f239b8b540fda878ee1`.
+  - P6 `runtime_s`: cold 246.14, warm 4.45 (`p6_speedup` 55.31). Audit wall: cold 412.6 s, warm 172.4 s
+    (`wall_speedup` 2.39). The remaining warm time is P4 (89.8 s) and P5 (63.3 s), which are estimator- or
+    label-dependent and not cached.
+  - `perm_computed`: cold P6/eog 200 and P6/eeg_high 200; warm 2 each (hit verification), P5 200 in both runs.
+  - Cache events: cold miss/miss, warm hit/hit. `cold_warm_reports_identical`: true.
+  - `peak_rss_bytes` 1632845824; `/usr/bin/time -l` peak memory footprint 1971095568 B, 611.19 s real (includes
+    the 21.9 s build).
+- No accuracy or score was printed or stored by the script. The verdict states appear only in the progress log.
+- D-A was not benchmarked (cold P6 alone is 13526.8–23421.0 s in the v1 demo JSONs).
+
+## 2026-12-19 — NC-V2-001: remove derived alias `on004504` (owner review of Steps 1–2)
+
+- The owner asked to remove the derived alias "`nm004504`". The alias map holds no such id; the only derived alias was
+  `on004504` (NEMAR `on` convention), so that one was removed from `src/eeg_nullcheck/fm/aliases.yaml`.
+  `ds004504` now matches only `ds004504`. `docs/V2_FM_PLAN.md` §2.3 updated. `test_alias_map_has_no_speculative_aliases`
+  pins it. The 42-check P7 matrix is unchanged (no fetched card lists either id).
+- Owner approvals recorded: the 5th BIOT fixture, the realdata/unit split of the harness tests, the
+  installed-package oracle hash, and Q10 enforced in `shortcut_census.py`. SPEC §2.4 NC-E013–E017 added by the owner
+  (`2985e9f`).
+
+## 2026-12-19 — NC-V2-001 Module B: frozen-embedding bridge, ESFR, GPU extractor
+
+- New: `src/eeg_nullcheck/fm/embeddings.py`, `src/eeg_nullcheck/fm/models.yaml`, `scripts/extract_fm_embeddings.py`,
+  `scripts/fm_extract_requirements.txt`, `scripts/export_fm_container.py`, `docs/FM_EXTRACTION.md`,
+  `tests/unit/test_fm_embeddings.py` (30), `tests/realdata/test_fm_embeddings_real.py` (16). `contamination.py`
+  gains `canonical_ids()`. Plan §3.8 lists every difference from the pre-registered §3 text. No locked file changed.
+- What the module does:
+  - `export_container` writes the EEG bytes and per-epoch SHA-256 digests, with no labels or subject ids.
+  - `verify()` raises NC-E016 before any probe. It checks the npz SHA-256 and format, `container_sha256`, the task
+    digests epoch for epoch, the P5 digests, and the model block against the P7 card.
+  - `FrozenEmbedding` and `make_fm_lr` give a linear probe through the v2 harness. `identity_report` adds the
+    Q6 pooled P3-only diagnostic.
+  - `esfr()` is context only, with paired subject-bootstrap CIs from the locked `subject_bootstrap`.
+- Real-data checks on BNCI2014_001 s1 (and s1–2 for ESFR):
+  - frozen lookup of the locked psd-lr features (engine L1, `<f8`) gives a report identical to locked `audit()` with
+    psd-lr, timestamps, runtimes and the estimator repr stripped;
+  - ESFR is exactly 1 with CI [1, 1] for identical features;
+  - each edited copy (digest flipped, epochs reordered, row missing, container hash, `n_epochs`, NaN row, wrong
+    SHA, missing sidecar) raises NC-E016 before any probe starts.
+  No score was printed or stored outside pytest.
+- Extractor scratch smoke test, not committed and not in `.venv`:
+  - Python 3.12 venv in the session scratchpad with braindecode 2.1.0 and torch 2.16.0 (CPU);
+  - every roster class built from its constructor with no weights downloaded, on the real BNCI s1 export;
+  - the five channel-compatible models produced task and P5 embeddings, and `.venv` `verify()` accepted every file
+    with its real P7 card;
+  - MIRepNet's 45-channel template is missing channels on D-A, D-B and D-C, so the extractor writes
+    `SKIPPED (channel map)` (owner Q15).
+- Pins: torch 2.16.0's Linux wheel depends on CUDA 13 libraries, and numpy 2.5.5 and scipy 1.18.1 have no Python 3.11
+  wheels, so the GPU host needs Python 3.12 or later. Whether the wheel has sm_75 (T4) kernels was not checked; the
+  extractor refuses with a message and `--device cpu` is the fallback.
+- Note for Module C: `FrozenEmbedding` keeps each table as float64 for the whole process. The census should clear
+  `embeddings._TABLES` between models.
+- Commands: `.venv/bin/pytest -q` → 253 passed, 346 warnings in 771.88 s; `ruff check src tests scripts examples` →
+  all checks passed; `mypy --strict src/` → no issues in 39 source files.
+
+## 2026-12-19 — NC-V2-001: owner decisions Q13–Q16 applied to Module B extraction
+
+- `models.yaml`: `owner_status: approved`; µV for all six models with `unit_source` (`card_documented` for
+  signal-jepa, `assumed_uV_unverified` for the rest; Q13); no extra preprocessing (Q14); MIRepNet stays SKIPPED
+  without interpolation (Q15); `channel_synonyms` = IFCN 1991 T3→T7, T4→T8, T5→P7, T6→P8 only (Q16).
+- Extractor: a synonym is used only when the model vocabulary lacks the recording's name, has the synonym, and the
+  recording has no channel of that name. The npz provenance logs `channels.renamed`, `recording_names`,
+  `synonym_map`, and `unit_source` on the scale step. `embeddings.verify()` gains `check_channels`: NC-E016 for any
+  rename outside the map or any recording name not in the audited container.
+- Scratch check (Python 3.12 venv outside `.venv`, installed from `scripts/fm_extract_requirements.txt`; `check_pins`
+  passes): with braindecode 2.1.0's own vocabularies on the ds004504 channel names, EEGPT and Signal-JEPA use 19/19
+  channels with exactly the four renames; CBraMod, LaBraM and STEEGFormer use 19/19 with none; MIRepNet is SKIPPED.
+- Tests: 3 new unit tests (synonym map, selection, `check_channels`). `.venv/bin/pytest -q` → 256 passed, 346
+  warnings in 807.29 s; ruff all checks passed; `mypy --strict src/` no issues in 39 source files.
+
+## 2026-12-19 — NC-V2-001: Mac container exports for the first GPU extraction batch
+
+- At `781de88`: `scripts/export_fm_container.py --config configs/demo/<name>.yaml --out ~/data/nullcheck-fm` for ds004504, bnci2014_001, lee2019_mi, then the `git archive` extractor folder (docs/FM_EXTRACTION.md §2). Data stay outside the repository. No score computed. Values below are read from each `export.json`:
+  - `ds004504`: dataset_id ds004504, 26888 epochs, 0 P5 windows, 19 channels, container_sha256 `d2e5a6bcfaa165158b362d11133165c2a056408c01c81933b6c1b38b45028fdc`.
+  - `bnci2014_001`: dataset_id BNCI2014_001, 2592 epochs, 2592 P5 windows, 22 channels, container_sha256 `1e4d4c37fba969e81d3be2dbfc83c98c24d061a2f021a26c265f1e5cdd4af87d`.
+  - `lee2019_mi`: dataset_id Lee2019_MI, 4000 epochs, 4000 P5 windows, 62 channels, container_sha256 `4a67fe6378e5ab7ba975a19c38b41d63ed1f65a0ea5981179e66b93b453271d0`.
+- `/usr/bin/time -l` (log in the session scratchpad): ds004504 76.86 s real, 7087265552 B peak footprint; bnci2014_001 26.48 s, 1971963920 B; lee2019_mi 1254.50 s, 17851823400 B (in swap on this 8 GB Mac, like the v1 D-C build).
+- Check: the archived extractor's `load_export` (scratch Python 3.12 venv from the pin file) re-hashed every file and every epoch of all three exports without error; the three archived files are byte-identical to HEAD.
+- Expected extractor outcomes from the real channel names: 15 npz, 3 MIRepNet `SKIPPED (channel map)`; EEGPT and Signal-JEPA use 19/19 ds004504 channels via the four logged IFCN renames.
+
+## 2026-12-20 — NC-V2-001: sfreq fallback for configs without a rate (first GPU batch, exit 2)
+
+- Owner report from Colab (torch 2.16.0+cu132, T4): eegpt-pretrained and signal-jepa extracted on all three exports;
+  mirepnet-pretrained exited 3 (`SKIPPED (channel map)`, expected, Q15); cbramod-pretrained, labram-pretrained and
+  STEEGFormer-base exited 2 because their pinned `config.json` has no `sfreq` (missing or null).
+- `models.yaml`: STEEGFormer-base `expected_sfreq` null → 128. Evidence is the P7-pinned card (fixture SHA-256
+  `55dcbd85…` = `readme_sha256`): "Preprocessing: notch, 0.1-64 Hz band-pass, 128 Hz, per-channel z-score (E.3)".
+  The old evidence line ("none stated") was wrong. braindecode 2.1.0 `steegformer.py` (wheel read in the session
+  scratchpad, not installed) states no rate and discards `sfreq` in `__init__`; CBraMod and LaBraM do the same.
+  The paper and the GitHub repository were not fetched (CLAUDE.md §9). CBraMod and LaBraM keep 200.
+- Extractor: `model_sfreq(config, spec)` uses `config.json` `sfreq` when declared (it must equal `expected_sfreq`),
+  else `expected_sfreq`, else refuses. Provenance: `sfreq_source` (`config_json` | `models_yaml_fallback`) on the
+  `resample_poly` step, next to `unit_source` on the scale step; `model.config_sfreq` keeps the raw config value
+  (null for the fallback). braindecode `from_pretrained` fills `sfreq` from `config.json` only when the kwarg is not
+  given; the extractor always passes it.
+- Existing GPU outputs (6 npz, written by the `781de88` extractor: `script_sha256 4e67f372…`,
+  `models_yaml_sha256 43fae696…`, both equal to `git show 781de88`): `config.json` declared 256 (EEGPT) and 128
+  (Signal-JEPA), the unchanged `config_json` path, so no re-extraction. `verify()` checks neither
+  `extractor.*` hash nor `sfreq_source`. Scratch `verify()` with the P7 fixture cards (no score):
+  - BNCI2014_001 eegpt, signal-jepa: ACCEPTED (2592 epochs, 2592 P5 windows, renames {});
+  - ds004504 eegpt, signal-jepa: ACCEPTED (26888 epochs, P5 unsupported, renames T3→T7, T4→T8, T5→P7, T6→P8);
+  - Lee2019_MI eegpt, signal-jepa: ACCEPTED (4000 epochs, 4000 P5 windows, renames {}).
+- Tests: 2 new unit tests (fallback rules; every roster model has an `expected_sfreq`, STEEGFormer's quoted in its
+  card). `.venv/bin/pytest -q` → 258 passed, 346 warnings in 829.03 s; `ruff check src tests scripts examples` → all
+  checks passed; `mypy --strict src/` → no issues in 39 source files.
+
+## 2026-12-20 — NC-V2-001: LaBraM use_mean_pooling=false; verify() on all 12 GPU npz files
+
+- Owner report from Kaggle (T4, torch 2.16.0+cu132, extractor `096f865`): cbramod-pretrained and STEEGFormer-base
+  extracted on all three exports; labram-pretrained exited 2 on all three, with `fc_norm.weight` and `fc_norm.bias`
+  untrained outside the head (braindecode 2.1.0 default `use_mean_pooling=True`). The owner checked on the Kaggle GPU
+  that `{"use_mean_pooling": False}` builds with `untrained_params == []`.
+- `models.yaml` labram-pretrained `init_kwargs: {"use_mean_pooling": false}`. Checked against braindecode 2.1.0
+  `labram.py` (the wheel in the session scratchpad, not installed):
+  - `True` sets `norm` to Identity and adds an initialised `fc_norm`; the loader drops the checkpoint's `norm.*`.
+  - `False` keeps the trained final per-token `norm`, with no `fc_norm`.
+  - `return_features` calls `forward_features(return_all_tokens=True)` and returns the patch tokens (CLS excluded)
+    as `features`. `EEGModuleMixin` mean-pools them into `embedding`, which is the pre-registered call and pooling.
+    The CLS readout documented for `False` belongs to the classification forward, which is never called.
+  - 500-sample epochs → 400 samples at 200 Hz → 2 patches; the checkpoint's 16 time slots cover them, so no slot keeps
+    its initialization.
+- The 12 files on disk are unaffected: none is LaBraM, and `verify()` reads neither `init_kwargs` nor the
+  `models.yaml` hash. The new CBraMod and STEEGFormer files record `script_sha256 a7f85e85…` and
+  `models_yaml_sha256 4191870a…` (= `096f865`), with `sfreq_source: models_yaml_fallback` (200 and 128 Hz,
+  `config_sfreq` null). Scratch `verify()` against rebuilt containers and the P7 fixture cards (no score):
+  - BNCI2014_001: cbramod (d 200), STEEGFormer (d 768), eegpt, signal-jepa ACCEPTED (2592 epochs, 2592 P5 windows);
+  - ds004504: all four ACCEPTED (26888 epochs, P5 unsupported; IFCN renames only for eegpt and signal-jepa);
+  - Lee2019_MI: all four ACCEPTED (4000 epochs, 4000 P5 windows).
+- Tests: 1 new unit test pins every model's `init_kwargs`. `.venv/bin/pytest -q` → 259 passed, 346 warnings in
+  798.87 s; `ruff check src tests scripts examples` → all checks passed; `mypy --strict src/` → no issues in 39
+  source files.
+
+## 2026-12-20 — NC-V2-001: LaBraM extracted; verify() accepts all 15 npz; Module C census stopped (BLOCKED.md)
+
+- Owner report from Kaggle (T4, torch 2.16.0+cu132, `9adccd7` models.yaml SHA-256 `567c38c2…`): labram-pretrained
+  extracted on all three exports. `~/data/nullcheck-fm/embeddings/` holds 15 npz, 15 `.sha256` and 3 MIRepNet
+  `.skipped.json`.
+- LaBraM provenance (read from each npz): `script_sha256 a7f85e85…`, `models_yaml_sha256 567c38c2…`,
+  `init_kwargs {"use_mean_pooling": false}`, `sfreq_source models_yaml_fallback` (200 Hz, `config_sfreq` null),
+  d 200, `untrained_outside_head []`, channels used 22 / 19 / 62 (BNCI / ds004504 / Lee), no renames.
+- Scratch `verify()` against rebuilt containers and the P7 fixture cards (no score): 15/15 ACCEPTED.
+  - BNCI2014_001: 5 of 5 (2592 epochs, 2592 P5 windows);
+  - ds004504: 5 of 5 (26888 epochs, P5 unsupported; IFCN renames only for eegpt and signal-jepa);
+  - Lee2019_MI: 5 of 5 (4000 epochs, 4000 P5 windows).
+- Module C census not run. It needs the V2 pre-registration sign-off (plan §5.6, §9 step 4), and
+  `scripts/shortcut_census.py` does not exist yet. Logged in `BLOCKED.md`. No FM score computed.
+
+## 2026-12-20 — NC-V2-001: V2 pre-registration packet signed (plan §5.6, §9 step 4)
+
+- `docs/V2_PREREG_PACKET.md` signed by the owner, Varun Bajpai, on 2026-12-20 (all 9 items approved; notes: none).
+  **Signed packet SHA-256: `1388c0cf74958a72775aa01592c29a8b556e64bc6fbd57fc8d5463c3afa50ac6`.** The census `plan.json` copies this value (packet §6 rule 1, §8).
+- `docs/V2_PREREG_MANIFEST.json` SHA-256 `241bc44fa47824aabbbbfafb9a570d864ac20667bc0ed5cfc68acba32dc44e40`. It
+  was generated in the session scratchpad at `479661c` from `~/data/nullcheck-fm`, `models.yaml`, the P7 fixtures
+  and `locked.yaml`. All 18 data files (15 npz, 3 `.skipped.json`) were re-hashed against it just before signing:
+  0 mismatches, 0 unlisted files.
+- Owner decisions recorded in the packet:
+  - S1: classical consistency check kept, with exact states and ints, floats within 1e-6 absolute, and printed
+    numbers within one unit of their last digit;
+  - S2: values only;
+  - FH1: accepted with AMBER excluded;
+  - non-blind classical rows: accepted;
+  - rule 7: descriptive follow-up only;
+  - pooled ESFR runs: 10 FM + 2 psd-lr reference.
+- Pre-sign check of Rule 6, against the full key tree of the six `results/demo/*/*/nullcheck-report.json`
+  (417 leaf paths): `provenance.mne_bids_version` and `provenance.root` (an absolute path, ds004504 only) were
+  added to "Not compared". No git, commit, platform or sklearn/numpy/scipy field exists in those reports.
+- P7, run offline on the pinned fixtures, reproduces all 18 §2.5 roster × dataset states. No FM score was computed.
+  `scripts/shortcut_census.py` is not written yet (next step: plan §9 step 5).
+
+## 2026-12-20 — NC-V2-001: Module C census built and tested (plan §9 step 5); live census NOT run
+
+- New: `src/eeg_nullcheck/fm/census.py` (logic), `scripts/shortcut_census.py` (thin CLI), `tests/unit/test_census.py`.
+  `fm/harness.py`: additive only. With `record_fits=True`, `run_audit` provenance (never the report) gains
+  `fit_log`: per logged fold fit, the row counts, train/test disjointness and index SHA-256s, for the Rule 7 hygiene
+  audit. No locked or owner-maintained file was touched.
+- Packet §6 rules as implemented:
+  1. `plan.json`: the signed packet SHA-256 (`1388c0cf…`, which must also appear in this RUNLOG), the manifest
+     (`241bc44f…`, pinned by the packet), every manifest `repo_files` hash, every `eval/LOCK.sha256` line, the
+     locked values, the 30 P7 fixture files, the 18 embedding files (sidecars included, no unlisted file allowed),
+     the six v1.0 classical reports (via `results/demo/SHA256SUMS`), the demo configs, and 36 ordered units
+     (21 audited + 3 MIRepNet P7-only + 12 pooled P3). Any drift raises `PinDrift` (an `MissingDataError`, NC-E000).
+     A resume with a different plan raises `PlanChanged`. A rebuilt container must equal its pinned
+     `container_sha256`.
+  2. `verify()` before every FM unit (15 task + 10 pooled). No except clause in `census.py` catches a NullCheck error
+     (AST test).
+  3. Rows are never dropped: MIRepNet shows `SKIPPED (channel map)` with its reason and P7 state, and D-A P5 shows the
+     locked `SKIPPED (no pre-cue windows (no cue onsets))`.
+  6. Field-by-field comparison with `results/demo/*/*/nullcheck-report.json`. The masked-number rule applies to
+     every `reason` key (verdict and P6 family reasons) and to `notes`, `deviations` and `not_scored`. Every other
+     string is exact. A failure stops the census and writes the first differing path to BLOCKED.md.
+  7. An idempotent BLOCKED.md entry with a hygiene audit. A logged fit with train/test overlap stops the census.
+  9. `census.lock` (O_CREAT|O_EXCL; a stale lock is reported, not removed), dataset-major order, writes via
+     tmp → fsync → os.replace with done.json last, n_jobs=1. P7 runs live once per card, and the fetched bytes go to
+     `units/_p7/` and are replayed on resume. A card whose commit, README SHA or P7 states differ from the
+     pre-registered ones stops with `CardRevisionMismatch`.
+- Pins checked on this machine with `build_plan()` (hashing only, nothing written): 18/18 data files, 30/30
+  fixtures, 20/20 locked files, scope 36 units. No container was built and no score was computed.
+- Tests are data-free: real v1.0 reports, real fixtures, and the three `.skipped.json` rebuilt byte for byte from the
+  signed manifest. The audit step is a stand-in returning v1.0 classical reports, in tmp only.
+  `.venv/bin/pytest -q` → 321 passed, 346 warnings in 927 s (before `test_fit_log_summary_reports_overlap_per_fold`
+  was added; the census, AST-gate and oracle-lock tests were then re-run: 65 passed). `ruff check src tests scripts
+  examples` → all checks passed. `mypy --strict src/` → no issues in 40 source files.
+- Observation for the owner (from the v1.0 JSONs, which are not blind): P1 is RED in all six classical reports
+  (D-A and D-C as well as D-B), and P1 uses no estimator. Every FM row will therefore have `summary_state` RED, and
+  the Rule 7 trigger cannot fire on any dataset. Packet §6 rule 7 says it applies to D-A and D-C. Not changed.
+- Live census command (not run): `.venv/bin/python scripts/shortcut_census.py --data ~/data/nullcheck-fm --out results/census`.
+
+## 2026-12-21 — NC-V2-001: census Rule 6 stop (bnci2014_001/ts-lr, `provenance.manifest`) fixed; live census NOT re-run
+
+- Cause: `scripts/shortcut_census.py` used `export_fm_container.build` as its build hook. That function passes
+  `build_moabb` the absolute `REPO/data/MANIFEST.sha256`, while v1.0 `cli.execute` passes
+  `Path(os.environ.get("NULLCHECK_MANIFEST", "data/MANIFEST.sha256"))`. `build_moabb` records `str(manifest)`.
+  This affects BNCI2014_001 and Lee2019_MI only. ds004504 is built by `build_bids`, which takes no manifest.
+- Fix: `export_fm_container.build(cfg, manifest=None)`. The default (None → env, else absolute) is unchanged, so an
+  export stays as before: the pinned `export.json` files record the absolute path, and their SHA-256s still match the
+  signed manifest (3/3 checked). New `shortcut_census.census_build` passes the manifest as `cli.execute` does, and
+  `Hooks(build=census_build)` uses it. The census must be run from the repo root, as the v1.0 CLI was.
+- Pins: `container_sha256` does not hash provenance, and the census verifies the same manifest file. A fresh
+  `build_plan()` (hashing only, no unit run) is byte-identical to `results/census/plan.json` (SHA-256
+  `b6b5fc593362b17841bd198f2ac88cb394086c75de0c01e94f1c438c64affc5a`). `unit_complete` holds for 8/8 ds004504
+  units, checked by file hashes only; no ds004504 report or score was opened. Not modified: the packet, the manifest,
+  Rule 6, configs, `src/`.
+- Test: `tests/unit/test_census.py::test_census_build_records_the_v1_manifest_path`. The builders are recorders, so
+  no data is loaded. For BNCI2014_001 and Lee2019_MI: census path == both v1.0 reports' `provenance.manifest` ==
+  `data/MANIFEST.sha256`, and it resolves to the export's file. All other build arguments are identical. ds004504
+  calls are identical.
+- Commands: `.venv/bin/pytest -q tests/unit/test_census.py tests/test_oracle_lock.py tests/test_no_synthetic.py` →
+  66 passed. `.venv/bin/ruff check src tests scripts examples` → all checks passed. `.venv/bin/mypy --strict src/` →
+  no issues in 40 source files. `.venv/bin/pytest -q` → 323 passed, 346 warnings in 840 s.
+- BLOCKED.md 2026-12-21 Rule 6 entry marked resolved. Next (owner): from the repo root,
+  `.venv/bin/python scripts/shortcut_census.py --data ~/data/nullcheck-fm --out results/census` resumes at
+  bnci2014_001/ts-lr.
+
+## 2026-12-21 — NC-V2-001: live Module C census complete (plan §9 step 5, part C); artifacts committed
+
+- Run by the owner from the repo root (started 2026-12-20; resumed after the 2026-12-21 Rule 6 fix):
+  `.venv/bin/python scripts/shortcut_census.py --data ~/data/nullcheck-fm --out results/census`.
+  `census.lock` was removed at exit. No unit or aggregate was recomputed in this session.
+- Artifact SHA-256s (all under `results/census/`):
+  - `plan.json` `b6b5fc593362b17841bd198f2ac88cb394086c75de0c01e94f1c438c64affc5a` (unchanged since the plan was
+    written on 2026-12-20).
+  - `census.json` `35e3b6f54bd2de986102729b862f49a1e7f05c6111f08bdb6f3561a5b5a4ccc5`
+  - `census.md` `cd6976c18ac0aa15faa44415b9f46c1713599be5c367a455014a096a8bfe7f16`
+  - `census.svg` `d7bd8f34c30c66c0dba4f6e58c6cbea5c9b3bb45bdf6ea521af5b84a44725e01`
+- Consistency checks (read-only, scratch script, nothing in `results/` written):
+  - `plan.json` pins the signed packet `1388c0cf74958a72775aa01592c29a8b556e64bc6fbd57fc8d5463c3afa50ac6` and the
+    manifest `241bc44f…`. `census.json` `plan_sha256`, `packet_sha256`, `manifest_sha256` and `oracle` equal
+    `plan.json`. A fresh `build_plan()` (hashing only) is byte-identical to `plan.json`, so no pinned input drifted
+    during the run.
+  - 36/36 plan units pass `unit_complete`. Each `done.json` file hash equals the file on disk and the `units` entry in
+    `census.json`. No file under `units/` is unlisted.
+  - `census.json` rows: 24 in plan order, 8 per dataset, 21 `AUDITED` and 3 `SKIPPED (channel map)` (MIRepNet).
+    `pooled_identity_runs`: 12.
+  - Rule 6 (`census.json` `consistency`): 6/6 classical units passed, 0 differences in
+    5830 + 5830 + 3049 + 3049 + 3081 + 2874 = 23,713 compared values (ds004504, bnci2014_001, lee2019_mi; ts-lr,
+    psd-lr). Each `v1_sha256` equals `results/demo/SHA256SUMS`, `plan.json` `v1_reports` and the file on disk.
+  - P7 (`census.json` `p7_cards`): 6/6 live cards (fetched 2026-12-20 15:57Z) match the manifest revision and
+    README SHA-256.
+  - Rule 7 (`census.json` `surprising_cells`): empty. BLOCKED.md was not changed by the run. This is as predicted in
+    the 2026-12-20 entry: P1 is RED in every audited row, so `summary_state` is RED in 21/21 rows.
+  - Pure aggregation: `aggregate()` run on a scratch copy of `results/census/` reproduces `census.json`, `census.md`
+    and `census.svg` byte for byte. `census.md` states the plan and packet SHA-256s.
+- Every census number is in `results/census/census.json`, copied from `results/census/units/*/*/nullcheck-report.json`
+  (or `esfr()` over them). None is retyped here.
+- Committed: all of `results/census/` (plan, aggregates, 36 unit folders and `units/_p7/`, 115 files, 4.6 MB).
+  Neither `.gitignore` nor plan §5.4/§9 excludes `units/`. The unit reports are the JSON sources that CLAUDE.md §6
+  requires, and the hashes in `census.json` refer to them. As in `results/demo/`, the reports' provenance holds
+  absolute local paths. They are not rewritten, because that would break the pinned hashes. The P6 null cache stays
+  in the ignored `results/cache/`.
+- Git state before the commit: no tracked file modified, and the only untracked files were under `results/census/`.
+- Commands: `.venv/bin/pytest -q` → 323 passed, 346 warnings in 797 s. `.venv/bin/ruff check src tests scripts examples` →
+  all checks passed. `.venv/bin/mypy --strict src/` → no issues in 40 source files.
+
+## 2026-12-21 — NC-V2-001: Module D (plan §9 step 5, part D): `action.yml`, `tests/unit/test_action.py`, RFC outlines
+
+- **`action.yml`** (composite, repo root). It gates an existing report and runs no audit. Inputs: `report` and `fail-on`
+  (RED|AMBER, default RED). They reach the inline stdlib-only `python3` script only through `env`
+  (`NULLCHECK_REPORT`, `NULLCHECK_FAIL_ON`, `NULLCHECK_LOCK`). No `${{ }}` appears in the `run` text. Exit codes: 0 pass,
+  1 `summary_state` ≥ `fail-on`, 2 report rejected.
+- **Differences from the plan §6.1 sketch** (recorded here and in the `action.yml` header; `docs/V2_FM_PLAN.md` is not
+  edited, see below):
+  - The expected oracle hash is the `src/eeg_nullcheck/core/locked.yaml` entry of `eval/LOCK.sha256` in the action's
+    checkout (`github.action_path`), per the owner's instruction of 2026-12-21. Nothing is installed, so
+    `setup-python`, the pip install and the `version` input are dropped. The caller's `uses:` ref fixes the oracle.
+  - This also avoids pinning `actions/setup-python` to a commit SHA, which could not be looked up offline (CLAUDE.md §9).
+  - Fail-closed: a `summary_state` other than GREEN/AMBER/RED exits 2. The sketch's `order.get(s, 0)` would pass
+    `SKIPPED` as GREEN, which SPEC §4.3 forbids. The committed census `pooled-p3_*` reports are `SKIPPED`.
+  - A missing or malformed report, a missing `oracle` or `summary_state`, an unreadable LOCK file or a bad `fail-on`
+    exits 2 with a message, not a traceback. No strict mode, because §6.1 specifies none.
+- **`tests/unit/test_action.py`** (35 tests). The script is extracted from `action.yml` and run in a subprocess:
+  - on the six committed `results/demo/*/*/nullcheck-report.json` and
+    `results/census/units/bnci2014_001/fm_STEEGFormer-base@150c4156e07b/nullcheck-report.json`, read-only, × both
+    `fail-on` values. Expected codes follow from each report's own `summary_state`. All seven are RED, so every case
+    exits 1;
+  - on `results/census/units/bnci2014_001/pooled-p3_psd-lr/nullcheck-report.json` (`SKIPPED`), which must exit 2;
+  - on `tmp_path` copies of a real demo report with one field changed or removed, for the GREEN/AMBER/RED × fail-on
+    threshold matrix (no committed report is GREEN or AMBER), oracle hash altered, `oracle`/`summary_state` removed,
+    and bytes truncated; also a non-object report, a missing report, a missing LOCK file, a LOCK entry differing from
+    the report, and invalid `fail-on` values;
+  - on the env wiring: inputs only via `env`, and no `${{` in `run`.
+  - Nothing under `results/` is written.
+- **RFC outlines (drafts; nothing sent upstream):**
+  - `docs/rfc/braindecode_training_data.md`: gaps observed in the committed `tests/fixtures/hf_cards/` snapshots.
+  - `docs/rfc/moabb_evaluation_hook.md`: moabb 1.7.2 inspected locally in `.venv`. All evaluations take
+    `cv_class`/`cv_kwargs`, but the within-session indices are local to a per-session slice
+    (`metadata[ix].reset_index(drop=True)`) and are not returned. `nemar_id` is set on 156 of 161 concrete dataset
+    classes, with no OpenNeuro attribute. This corrects plan §6.3's premise that accessions are "not exposed
+    uniformly": the open gap is what `nemar_id` means (NC-34: Lee2019_MI's bytes come from GigaDB).
+- **Not edited: `docs/V2_FM_PLAN.md`.** The signed `docs/V2_PREREG_MANIFEST.json` pins it in `repo_files` (SHA-256
+  `13790e28d7d6fee58b86f1792b29f1a46b5f4ef767946e0422df915946296f58`), and `fm/census.py` `build_plan` checks it with
+  `expect_sha256`. An edit would break the pre-registration pin. The requested §7 note goes to the owner instead:
+  `configs/census/plan_v2.yaml` was never created. It is superseded by `docs/V2_PREREG_MANIFEST.json` (pinned by the
+  signed packet) and `results/census/plan.json` (built from it by `fm/census.py`).
+- **SPEC §2.4 (owner-only, not edited).** The NC-E013–E017 rows from owner commit `2985e9f` sit after the "Every error
+  is a subclass…" paragraph, so they render outside the table. A proposed diff moves them under NC-E011 and aligns each
+  row with the raise sites in `src/eeg_nullcheck/fm/` (`contamination.py`, `census.py`, `embeddings.py`,
+  `harness.py`). It was handed to the owner in session. NC-E012 (`ContainerInvalid`) has no SPEC row either; not proposed.
+- No number was produced. No file under `results/`, `docs/V2_PREREG_PACKET.md`, `eval/LOCK.sha256` or SPEC.md changed.
+- Commands: `.venv/bin/pytest -q tests/unit/test_action.py` → 35 passed. `.venv/bin/ruff check src tests scripts
+  examples` → all checks passed. `.venv/bin/mypy --strict src/` → no issues in 40 source files. `.venv/bin/pytest -q` →
+  358 passed, 346 warnings in 793 s.
+
+## 2026-12-21 — NC-V2-001: V2 release prep (README census/Action/RFC sections, version 2.0.0)
+
+- **Pin check (read-only).**
+  - `README.md`, `pyproject.toml`, `src/eeg_nullcheck/__init__.py` and `.github/workflows/ci.yml` are not pinned in
+    `eval/LOCK.sha256`, `docs/V2_PREREG_MANIFEST.json` `repo_files` or `results/census/plan.json`. The only `README.md`
+    keys in `plan.json` are the model-card fixtures under `pins.fixtures`.
+  - `plan.json` and the manifest contain no `1.0.0`.
+- **Version 1.0.0 → 2.0.0** (`pyproject.toml`, `eeg_nullcheck.__version__`). `__version__` feeds:
+  - `oracle.version` in new reports. Census Rule 6 already ignores this field (`fm/census.py` ignore list), and the
+    v1.0 demo reports record `0.1.0.dev0`;
+  - the in-memory engine L1 key (`probes/engine.py`, cache only);
+  - the P6 null-cache key (`fm/harness.py` `numeric_versions`), so existing `results/cache/` entries will miss and
+    recompute. The cache is ignored by git; all 36 census units are complete;
+  - the `nullcheck_version` field of new `export.json` files. `verify()` does not compare it.
+  - `aggregate()` reads only the stored unit reports. The oracle (`eval/LOCK.sha256`) is unchanged.
+  - The `.venv` editable-install metadata still reads 1.0.0 until `pip install -e .`; no code reads it.
+- **README:**
+  - `## Foundation-model shortcut census (NC-V2-001)` after the demo results. It links the signed packet (SHA-256
+    re-checked: `1388c0cf…`), `census.md` and `census.json`, and embeds `census.svg`;
+  - the four P7/ESFR non-claims, copied verbatim from `census.md`;
+  - `## GitHub Action (CI report gate)` and `## Upstream RFC drafts (not submitted)`.
+- **Sources of the README numbers:** every one was recomputed from `results/census/census.json` `rows`/`consistency`
+  in a read-only scratch script, not retyped from `census.md`:
+  - 21 AUDITED rows, all RED. Rule 6: 23,713 values, 0 differences, 6/6 passed.
+  - D-A FM headline 0.697–0.798, honest 0.599–0.688, tax 9.4–11.0, P3 subject-ID 0.501–0.744 (chance 0.015).
+  - D-B/D-C FM headline 0.497–0.541 (chance 0.5), tax −3.8 to 2.6, P5/P6 N/A ("headline near chance").
+  - Pooled ESFR 0.552–0.937 (four FMs); `signal-jepa` ESFR 0.127–0.132.
+  - MIRepNet 30/24/9 of 45 channels missing.
+- **Correction of a requested phrase:** "signal-jepa near chance on subject identity" was not written. Its P3
+  subject-ID accuracy is above chance on every dataset:
+  - D-A 0.123 vs 0.015 (`results/census/units/ds004504/fm_signal-jepa@d7ce10fd888f/nullcheck-report.json`
+    `probes.P3.metrics`);
+  - D-B 0.216 vs 0.111 and D-C 0.212 vs 0.100 (`results/census/units/{bnci2014_001,lee2019_mi}/pooled-p3_fm_signal-jepa@d7ce10fd888f/nullcheck-report.json`).
+  - The README says its identity signal is far below the log-PSD reference.
+- **CI (`.github/workflows/ci.yml`, not edited).** The data-free steps were run on a fresh `git clone` of `01609ce`,
+  with `HOME` set to an empty folder and `PYTHONPATH` set to the clone's `src`. Results: no-synthetic + oracle lock
+  2 passed; `tests/unit` 271 passed (including `test_census.py` and `test_action.py`); ruff clean; mypy clean.
+  - A `uses: ./` self-test step was not added. Every committed report fails the gate (RED, or SKIPPED → 2). A
+    composite step's outcome cannot distinguish exit 1 from 2, so `outcome == failure` would also pass on broken
+    wiring. A meaningful pass control would need an altered report copy in CI. `tests/unit/test_action.py` already
+    covers the exit codes.
+- No number was computed. No file under `results/`, `docs/V2_PREREG_PACKET.md`, `docs/V2_PREREG_MANIFEST.json` or
+  `eval/LOCK.sha256` changed.
+- Commands: `.venv/bin/ruff check src tests scripts examples` → all checks passed. `.venv/bin/mypy --strict src/` → no
+  issues in 40 source files. `.venv/bin/pytest -q` → 358 passed, 346 warnings in 830 s (version 2.0.0).

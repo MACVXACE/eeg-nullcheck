@@ -66,3 +66,33 @@ class ContainerInvalid(NullCheckError):
     """An AuditDataset failed its internal consistency checks (programming or input error)."""
 
     code = "NC-E012"
+
+
+class CardNotAllowlisted(NullCheckError):
+    """P7: a URL outside the NC-V2-001 read-only Hugging Face allowlist (CLAUDE.md §9)."""
+
+    code = "NC-E013"
+
+
+class CardRevisionMismatch(NullCheckError):
+    """P7: the card changed during the fetch, or its frontmatter disagrees with the Hub metadata."""
+
+    code = "NC-E014"
+
+
+class CardFormatChanged(NullCheckError):
+    """P7: the braindecode training-data section no longer has the expected structure."""
+
+    code = "NC-E015"
+
+
+class EmbeddingProvenanceError(NullCheckError):
+    """Frozen-embedding file does not match the audited container or the model card (Module B)."""
+
+    code = "NC-E016"
+
+
+class NullCacheCorrupt(NullCheckError):
+    """A cached P6 permutation null failed its integrity or recomputation check."""
+
+    code = "NC-E017"

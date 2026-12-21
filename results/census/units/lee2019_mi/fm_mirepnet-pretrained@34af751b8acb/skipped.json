@@ -1,0 +1,8 @@
+{
+  "container_sha256": "4a67fe6378e5ab7ba975a19c38b41d63ed1f65a0ea5981179e66b93b453271d0",
+  "dataset_id": "Lee2019_MI",
+  "model": "mirepnet-pretrained",
+  "reason": "9 of 45 template channels are not in the recording: F5 F1 F2 F6 FT7 FCz FT8 P5 P6",
+  "revision": "34af751b8acb937f30771c38d44c853bb011db79",
+  "status": "SKIPPED (channel map)"
+}

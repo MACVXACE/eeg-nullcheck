@@ -1,0 +1,864 @@
+{
+ "datasets": {
+  "BNCI2014_001": {
+   "container_sha256": "1e4d4c37fba969e81d3be2dbfc83c98c24d061a2f021a26c265f1e5cdd4af87d",
+   "export_dir": "bnci2014_001",
+   "export_json_sha256": "d810e32c5dc21edd9650e941127e03ea7344186a129751499441d57e84bb80b4",
+   "n_channels": 22,
+   "n_epochs": 2592,
+   "n_pre_samples": 325,
+   "n_pre_valid": 2592,
+   "n_task_samples": 500,
+   "sfreq": 250.0
+  },
+  "Lee2019_MI": {
+   "container_sha256": "4a67fe6378e5ab7ba975a19c38b41d63ed1f65a0ea5981179e66b93b453271d0",
+   "export_dir": "lee2019_mi",
+   "export_json_sha256": "bcf41a3bfa16e040abe7a12400ca51de2d446aef98b8c60ac35d7586ba94fd7f",
+   "n_channels": 62,
+   "n_epochs": 4000,
+   "n_pre_samples": 325,
+   "n_pre_valid": 4000,
+   "n_task_samples": 500,
+   "sfreq": 250.0
+  },
+  "ds004504": {
+   "container_sha256": "d2e5a6bcfaa165158b362d11133165c2a056408c01c81933b6c1b38b45028fdc",
+   "export_dir": "ds004504",
+   "export_json_sha256": "6fbdde760af9f2a65f7c057e4f87b2617340e20bae23ec64f5f9d4d01665b169",
+   "n_channels": 19,
+   "n_epochs": 26888,
+   "n_pre_samples": null,
+   "n_pre_valid": 0,
+   "n_task_samples": 500,
+   "sfreq": 250.0
+  }
+ },
+ "files": [
+  {
+   "bytes": 16104434,
+   "channels_used": 22,
+   "config_sfreq": null,
+   "container_sha256": "1e4d4c37fba969e81d3be2dbfc83c98c24d061a2f021a26c265f1e5cdd4af87d",
+   "created_utc": "2026-12-20T06:03:07+00:00",
+   "dataset_id": "BNCI2014_001",
+   "device": "cuda",
+   "embeddings_shape": [
+    2592,
+    768
+   ],
+   "file": "BNCI2014_001__STEEGFormer-base@150c4156e07b.npz",
+   "gpu": "Tesla T4",
+   "hf_commit_sha": "150c4156e07b31b095ac8c921cc7a744c94aead3",
+   "init_kwargs": {},
+   "kind": "npz",
+   "model": "braindecode/STEEGFormer-base",
+   "models_yaml_sha256": "4191870aea6df48730a07b813c1739b4b663b091d8a6598fd00ae0d3e3cf4ad9",
+   "pre_embeddings_shape": [
+    2592,
+    768
+   ],
+   "pre_window": {
+    "reason": null,
+    "supported": true
+   },
+   "renamed": {},
+   "script_sha256": "a7f85e85fd96ed3ca2d13ac1cd4c924d4f2a133ae49111e845ffb54654fbcd81",
+   "sfreq_source": "models_yaml_fallback",
+   "sha256": "4de800c5ee021d000675f429f088d13aa1e1784dc28397f4adb55d0c41ebe725",
+   "sidecar_matches": true,
+   "to_hz": 128.0
+  },
+  {
+   "bytes": 4325682,
+   "channels_used": 22,
+   "config_sfreq": null,
+   "container_sha256": "1e4d4c37fba969e81d3be2dbfc83c98c24d061a2f021a26c265f1e5cdd4af87d",
+   "created_utc": "2026-12-20T06:01:02+00:00",
+   "dataset_id": "BNCI2014_001",
+   "device": "cuda",
+   "embeddings_shape": [
+    2592,
+    200
+   ],
+   "file": "BNCI2014_001__cbramod-pretrained@f97752d78686.npz",
+   "gpu": "Tesla T4",
+   "hf_commit_sha": "f97752d786867c45e8da6a18c22d2ed542592b6e",
+   "init_kwargs": {},
+   "kind": "npz",
+   "model": "braindecode/cbramod-pretrained",
+   "models_yaml_sha256": "4191870aea6df48730a07b813c1739b4b663b091d8a6598fd00ae0d3e3cf4ad9",
+   "pre_embeddings_shape": [
+    2592,
+    200
+   ],
+   "pre_window": {
+    "reason": null,
+    "supported": true
+   },
+   "renamed": {},
+   "script_sha256": "a7f85e85fd96ed3ca2d13ac1cd4c924d4f2a133ae49111e845ffb54654fbcd81",
+   "sfreq_source": "models_yaml_fallback",
+   "sha256": "00f236658ce8858f18845d86d04bce4fd40f960cef91334780fcadacf6897403",
+   "sidecar_matches": true,
+   "to_hz": 200.0
+  },
+  {
+   "bytes": 42646110,
+   "channels_used": 22,
+   "config_sfreq": 256,
+   "container_sha256": "1e4d4c37fba969e81d3be2dbfc83c98c24d061a2f021a26c265f1e5cdd4af87d",
+   "created_utc": "2026-12-19T17:14:31+00:00",
+   "dataset_id": "BNCI2014_001",
+   "device": "cuda",
+   "embeddings_shape": [
+    2592,
+    2048
+   ],
+   "file": "BNCI2014_001__eegpt-pretrained@219dd7b2d1e2.npz",
+   "gpu": "Tesla T4",
+   "hf_commit_sha": "219dd7b2d1e294007ea88b0a4dfec73b90bd2b6e",
+   "init_kwargs": {
+    "chan_proj_type": "none"
+   },
+   "kind": "npz",
+   "model": "braindecode/eegpt-pretrained",
+   "models_yaml_sha256": "43fae696da19d24cfc4d86a7eec73be4567b067b43303079144feb4c1ead65bb",
+   "pre_embeddings_shape": [
+    2592,
+    2048
+   ],
+   "pre_window": {
+    "reason": null,
+    "supported": true
+   },
+   "renamed": {},
+   "script_sha256": "4e67f37228fee36d44305c532aa9f46bbd57cc14ac0c50e7faa8533c24711527",
+   "sfreq_source": "(not recorded; extractor 781de88)",
+   "sha256": "10bad4371d6ef9693ae300caed5e609eae0affc48b152d831e336d7e19f3dd61",
+   "sidecar_matches": true,
+   "to_hz": 256
+  },
+  {
+   "bytes": 4326898,
+   "channels_used": 22,
+   "config_sfreq": null,
+   "container_sha256": "1e4d4c37fba969e81d3be2dbfc83c98c24d061a2f021a26c265f1e5cdd4af87d",
+   "created_utc": "2026-12-20T11:55:16+00:00",
+   "dataset_id": "BNCI2014_001",
+   "device": "cuda",
+   "embeddings_shape": [
+    2592,
+    200
+   ],
+   "file": "BNCI2014_001__labram-pretrained@c644177b77f7.npz",
+   "gpu": "Tesla T4",
+   "hf_commit_sha": "c644177b77f70f46705897482d5e47f91bdcdc3a",
+   "init_kwargs": {
+    "use_mean_pooling": false
+   },
+   "kind": "npz",
+   "model": "braindecode/labram-pretrained",
+   "models_yaml_sha256": "567c38c2e3477a658d5422783d87b999f4a8c0de734b09e2371faa5674670d6c",
+   "pre_embeddings_shape": [
+    2592,
+    200
+   ],
+   "pre_window": {
+    "reason": null,
+    "supported": true
+   },
+   "renamed": {},
+   "script_sha256": "a7f85e85fd96ed3ca2d13ac1cd4c924d4f2a133ae49111e845ffb54654fbcd81",
+   "sfreq_source": "models_yaml_fallback",
+   "sha256": "2990d8ac7aa6e6d3107594553f277d322124c20ea7700cbc07b727d49ddbcf88",
+   "sidecar_matches": true,
+   "to_hz": 200.0
+  },
+  {
+   "bytes": 402,
+   "container_sha256": "1e4d4c37fba969e81d3be2dbfc83c98c24d061a2f021a26c265f1e5cdd4af87d",
+   "dataset_id": "BNCI2014_001",
+   "file": "BNCI2014_001__mirepnet-pretrained@34af751b8acb.skipped.json",
+   "kind": "skipped",
+   "model": "mirepnet-pretrained",
+   "reason": "24 of 45 template channels are not in the recording: F7 F5 F3 F1 F2 F4 F6 F8 FT7 FC5 FC6 FT8 T7 T8 TP7 CP5 CP6 TP8 P7 P5 P3 P4 P6 P8",
+   "sha256": "3f21c384a36a220393eb0a86c7d82cc5c59a097317576ff3a26afbb49747252d",
+   "status": "SKIPPED (channel map)"
+  },
+  {
+   "bytes": 1505846,
+   "channels_used": 21,
+   "config_sfreq": 128.0,
+   "container_sha256": "1e4d4c37fba969e81d3be2dbfc83c98c24d061a2f021a26c265f1e5cdd4af87d",
+   "created_utc": "2026-12-19T17:14:59+00:00",
+   "dataset_id": "BNCI2014_001",
+   "device": "cuda",
+   "embeddings_shape": [
+    2592,
+    64
+   ],
+   "file": "BNCI2014_001__signal-jepa@d7ce10fd888f.npz",
+   "gpu": "Tesla T4",
+   "hf_commit_sha": "d7ce10fd888f1ea167bc587d8a9cc702c7ad9adb",
+   "init_kwargs": {
+    "channel_embedding": "pretrain_aligned"
+   },
+   "kind": "npz",
+   "model": "braindecode/signal-jepa",
+   "models_yaml_sha256": "43fae696da19d24cfc4d86a7eec73be4567b067b43303079144feb4c1ead65bb",
+   "pre_embeddings_shape": [
+    2592,
+    64
+   ],
+   "pre_window": {
+    "reason": null,
+    "supported": true
+   },
+   "renamed": {},
+   "script_sha256": "4e67f37228fee36d44305c532aa9f46bbd57cc14ac0c50e7faa8533c24711527",
+   "sfreq_source": "(not recorded; extractor 781de88)",
+   "sha256": "2e1ab0bd0746a04a702a74aca02da4313a2e5129fcca516eb7e70fa231cb3e18",
+   "sidecar_matches": true,
+   "to_hz": 128.0
+  },
+  {
+   "bytes": 24848626,
+   "channels_used": 60,
+   "config_sfreq": null,
+   "container_sha256": "4a67fe6378e5ab7ba975a19c38b41d63ed1f65a0ea5981179e66b93b453271d0",
+   "created_utc": "2026-12-20T06:11:55+00:00",
+   "dataset_id": "Lee2019_MI",
+   "device": "cuda",
+   "embeddings_shape": [
+    4000,
+    768
+   ],
+   "file": "Lee2019_MI__STEEGFormer-base@150c4156e07b.npz",
+   "gpu": "Tesla T4",
+   "hf_commit_sha": "150c4156e07b31b095ac8c921cc7a744c94aead3",
+   "init_kwargs": {},
+   "kind": "npz",
+   "model": "braindecode/STEEGFormer-base",
+   "models_yaml_sha256": "4191870aea6df48730a07b813c1739b4b663b091d8a6598fd00ae0d3e3cf4ad9",
+   "pre_embeddings_shape": [
+    4000,
+    768
+   ],
+   "pre_window": {
+    "reason": null,
+    "supported": true
+   },
+   "renamed": {},
+   "script_sha256": "a7f85e85fd96ed3ca2d13ac1cd4c924d4f2a133ae49111e845ffb54654fbcd81",
+   "sfreq_source": "models_yaml_fallback",
+   "sha256": "bcfcd3d68e98e12e49f235cf986e3d825f09c4cbb0329cfb7f958483b2e06a6b",
+   "sidecar_matches": true,
+   "to_hz": 128.0
+  },
+  {
+   "bytes": 6671982,
+   "channels_used": 62,
+   "config_sfreq": null,
+   "container_sha256": "4a67fe6378e5ab7ba975a19c38b41d63ed1f65a0ea5981179e66b93b453271d0",
+   "created_utc": "2026-12-20T06:03:42+00:00",
+   "dataset_id": "Lee2019_MI",
+   "device": "cuda",
+   "embeddings_shape": [
+    4000,
+    200
+   ],
+   "file": "Lee2019_MI__cbramod-pretrained@f97752d78686.npz",
+   "gpu": "Tesla T4",
+   "hf_commit_sha": "f97752d786867c45e8da6a18c22d2ed542592b6e",
+   "init_kwargs": {},
+   "kind": "npz",
+   "model": "braindecode/cbramod-pretrained",
+   "models_yaml_sha256": "4191870aea6df48730a07b813c1739b4b663b091d8a6598fd00ae0d3e3cf4ad9",
+   "pre_embeddings_shape": [
+    4000,
+    200
+   ],
+   "pre_window": {
+    "reason": null,
+    "supported": true
+   },
+   "renamed": {},
+   "script_sha256": "a7f85e85fd96ed3ca2d13ac1cd4c924d4f2a133ae49111e845ffb54654fbcd81",
+   "sfreq_source": "models_yaml_fallback",
+   "sha256": "980edc6e48fd31d0beb397ada0e49ba38c4a10f537d5e51e68847ed85a35b156",
+   "sidecar_matches": true,
+   "to_hz": 200.0
+  },
+  {
+   "bytes": 65807818,
+   "channels_used": 48,
+   "config_sfreq": 256,
+   "container_sha256": "4a67fe6378e5ab7ba975a19c38b41d63ed1f65a0ea5981179e66b93b453271d0",
+   "created_utc": "2026-12-19T17:16:58+00:00",
+   "dataset_id": "Lee2019_MI",
+   "device": "cuda",
+   "embeddings_shape": [
+    4000,
+    2048
+   ],
+   "file": "Lee2019_MI__eegpt-pretrained@219dd7b2d1e2.npz",
+   "gpu": "Tesla T4",
+   "hf_commit_sha": "219dd7b2d1e294007ea88b0a4dfec73b90bd2b6e",
+   "init_kwargs": {
+    "chan_proj_type": "none"
+   },
+   "kind": "npz",
+   "model": "braindecode/eegpt-pretrained",
+   "models_yaml_sha256": "43fae696da19d24cfc4d86a7eec73be4567b067b43303079144feb4c1ead65bb",
+   "pre_embeddings_shape": [
+    4000,
+    2048
+   ],
+   "pre_window": {
+    "reason": null,
+    "supported": true
+   },
+   "renamed": {},
+   "script_sha256": "4e67f37228fee36d44305c532aa9f46bbd57cc14ac0c50e7faa8533c24711527",
+   "sfreq_source": "(not recorded; extractor 781de88)",
+   "sha256": "885bb2b2fab76216e56fb6d5d1942828d0eb024a97b28e2a00fe96321b6b68d2",
+   "sidecar_matches": true,
+   "to_hz": 256
+  },
+  {
+   "bytes": 6673198,
+   "channels_used": 62,
+   "config_sfreq": null,
+   "container_sha256": "4a67fe6378e5ab7ba975a19c38b41d63ed1f65a0ea5981179e66b93b453271d0",
+   "created_utc": "2026-12-20T11:55:48+00:00",
+   "dataset_id": "Lee2019_MI",
+   "device": "cuda",
+   "embeddings_shape": [
+    4000,
+    200
+   ],
+   "file": "Lee2019_MI__labram-pretrained@c644177b77f7.npz",
+   "gpu": "Tesla T4",
+   "hf_commit_sha": "c644177b77f70f46705897482d5e47f91bdcdc3a",
+   "init_kwargs": {
+    "use_mean_pooling": false
+   },
+   "kind": "npz",
+   "model": "braindecode/labram-pretrained",
+   "models_yaml_sha256": "567c38c2e3477a658d5422783d87b999f4a8c0de734b09e2371faa5674670d6c",
+   "pre_embeddings_shape": [
+    4000,
+    200
+   ],
+   "pre_window": {
+    "reason": null,
+    "supported": true
+   },
+   "renamed": {},
+   "script_sha256": "a7f85e85fd96ed3ca2d13ac1cd4c924d4f2a133ae49111e845ffb54654fbcd81",
+   "sfreq_source": "models_yaml_fallback",
+   "sha256": "038470047f8a65d76c4ca258bb5d677003b09ca2a129f9c1f61cec46432fed3c",
+   "sidecar_matches": true,
+   "to_hz": 200.0
+  },
+  {
+   "bytes": 349,
+   "container_sha256": "4a67fe6378e5ab7ba975a19c38b41d63ed1f65a0ea5981179e66b93b453271d0",
+   "dataset_id": "Lee2019_MI",
+   "file": "Lee2019_MI__mirepnet-pretrained@34af751b8acb.skipped.json",
+   "kind": "skipped",
+   "model": "mirepnet-pretrained",
+   "reason": "9 of 45 template channels are not in the recording: F5 F1 F2 F6 FT7 FCz FT8 P5 P6",
+   "sha256": "f83fd15127edd1f11aec8607d32333f6536b1094d403648cf70c7ca6922ab3f7",
+   "status": "SKIPPED (channel map)"
+  },
+  {
+   "bytes": 2320278,
+   "channels_used": 62,
+   "config_sfreq": 128.0,
+   "container_sha256": "4a67fe6378e5ab7ba975a19c38b41d63ed1f65a0ea5981179e66b93b453271d0",
+   "created_utc": "2026-12-19T17:17:56+00:00",
+   "dataset_id": "Lee2019_MI",
+   "device": "cuda",
+   "embeddings_shape": [
+    4000,
+    64
+   ],
+   "file": "Lee2019_MI__signal-jepa@d7ce10fd888f.npz",
+   "gpu": "Tesla T4",
+   "hf_commit_sha": "d7ce10fd888f1ea167bc587d8a9cc702c7ad9adb",
+   "init_kwargs": {
+    "channel_embedding": "pretrain_aligned"
+   },
+   "kind": "npz",
+   "model": "braindecode/signal-jepa",
+   "models_yaml_sha256": "43fae696da19d24cfc4d86a7eec73be4567b067b43303079144feb4c1ead65bb",
+   "pre_embeddings_shape": [
+    4000,
+    64
+   ],
+   "pre_window": {
+    "reason": null,
+    "supported": true
+   },
+   "renamed": {},
+   "script_sha256": "4e67f37228fee36d44305c532aa9f46bbd57cc14ac0c50e7faa8533c24711527",
+   "sfreq_source": "(not recorded; extractor 781de88)",
+   "sha256": "b91d21dcc1f60324599a3810c8f996e758ef68453d9145dceae2fbdce874cc06",
+   "sidecar_matches": true,
+   "to_hz": 128.0
+  },
+  {
+   "bytes": 83473450,
+   "channels_used": 19,
+   "config_sfreq": null,
+   "container_sha256": "d2e5a6bcfaa165158b362d11133165c2a056408c01c81933b6c1b38b45028fdc",
+   "created_utc": "2026-12-20T06:00:48+00:00",
+   "dataset_id": "ds004504",
+   "device": "cuda",
+   "embeddings_shape": [
+    26888,
+    768
+   ],
+   "file": "ds004504__STEEGFormer-base@150c4156e07b.npz",
+   "gpu": "Tesla T4",
+   "hf_commit_sha": "150c4156e07b31b095ac8c921cc7a744c94aead3",
+   "init_kwargs": {},
+   "kind": "npz",
+   "model": "braindecode/STEEGFormer-base",
+   "models_yaml_sha256": "4191870aea6df48730a07b813c1739b4b663b091d8a6598fd00ae0d3e3cf4ad9",
+   "pre_embeddings_shape": [
+    0,
+    768
+   ],
+   "pre_window": {
+    "reason": "the container has no pre-cue windows",
+    "supported": false
+   },
+   "renamed": {},
+   "script_sha256": "a7f85e85fd96ed3ca2d13ac1cd4c924d4f2a133ae49111e845ffb54654fbcd81",
+   "sfreq_source": "models_yaml_fallback",
+   "sha256": "c5d4f79ddb3aa42322b07c65ea7fb5f3f4eeb8e4fbf22d5587daa18539a55835",
+   "sidecar_matches": true,
+   "to_hz": 128.0
+  },
+  {
+   "bytes": 22383210,
+   "channels_used": 19,
+   "config_sfreq": null,
+   "container_sha256": "d2e5a6bcfaa165158b362d11133165c2a056408c01c81933b6c1b38b45028fdc",
+   "created_utc": "2026-12-20T05:50:49+00:00",
+   "dataset_id": "ds004504",
+   "device": "cuda",
+   "embeddings_shape": [
+    26888,
+    200
+   ],
+   "file": "ds004504__cbramod-pretrained@f97752d78686.npz",
+   "gpu": "Tesla T4",
+   "hf_commit_sha": "f97752d786867c45e8da6a18c22d2ed542592b6e",
+   "init_kwargs": {},
+   "kind": "npz",
+   "model": "braindecode/cbramod-pretrained",
+   "models_yaml_sha256": "4191870aea6df48730a07b813c1739b4b663b091d8a6598fd00ae0d3e3cf4ad9",
+   "pre_embeddings_shape": [
+    0,
+    200
+   ],
+   "pre_window": {
+    "reason": "the container has no pre-cue windows",
+    "supported": false
+   },
+   "renamed": {},
+   "script_sha256": "a7f85e85fd96ed3ca2d13ac1cd4c924d4f2a133ae49111e845ffb54654fbcd81",
+   "sfreq_source": "models_yaml_fallback",
+   "sha256": "c8e9966f67a524f689c2009e23d9d322f069aca87e0361f692c1368d8b03313a",
+   "sidecar_matches": true,
+   "to_hz": 200.0
+  },
+  {
+   "bytes": 221139974,
+   "channels_used": 19,
+   "config_sfreq": 256,
+   "container_sha256": "d2e5a6bcfaa165158b362d11133165c2a056408c01c81933b6c1b38b45028fdc",
+   "created_utc": "2026-12-19T17:12:09+00:00",
+   "dataset_id": "ds004504",
+   "device": "cuda",
+   "embeddings_shape": [
+    26888,
+    2048
+   ],
+   "file": "ds004504__eegpt-pretrained@219dd7b2d1e2.npz",
+   "gpu": "Tesla T4",
+   "hf_commit_sha": "219dd7b2d1e294007ea88b0a4dfec73b90bd2b6e",
+   "init_kwargs": {
+    "chan_proj_type": "none"
+   },
+   "kind": "npz",
+   "model": "braindecode/eegpt-pretrained",
+   "models_yaml_sha256": "43fae696da19d24cfc4d86a7eec73be4567b067b43303079144feb4c1ead65bb",
+   "pre_embeddings_shape": [
+    0,
+    2048
+   ],
+   "pre_window": {
+    "reason": "the container has no pre-cue windows",
+    "supported": false
+   },
+   "renamed": {
+    "T3": "T7",
+    "T4": "T8",
+    "T5": "P7",
+    "T6": "P8"
+   },
+   "script_sha256": "4e67f37228fee36d44305c532aa9f46bbd57cc14ac0c50e7faa8533c24711527",
+   "sfreq_source": "(not recorded; extractor 781de88)",
+   "sha256": "f247379dafa6ae988f5ca34e0f043297527a80567f7442ffc1f1385f93d7786a",
+   "sidecar_matches": true,
+   "to_hz": 256
+  },
+  {
+   "bytes": 22384426,
+   "channels_used": 19,
+   "config_sfreq": null,
+   "container_sha256": "d2e5a6bcfaa165158b362d11133165c2a056408c01c81933b6c1b38b45028fdc",
+   "created_utc": "2026-12-20T11:55:03+00:00",
+   "dataset_id": "ds004504",
+   "device": "cuda",
+   "embeddings_shape": [
+    26888,
+    200
+   ],
+   "file": "ds004504__labram-pretrained@c644177b77f7.npz",
+   "gpu": "Tesla T4",
+   "hf_commit_sha": "c644177b77f70f46705897482d5e47f91bdcdc3a",
+   "init_kwargs": {
+    "use_mean_pooling": false
+   },
+   "kind": "npz",
+   "model": "braindecode/labram-pretrained",
+   "models_yaml_sha256": "567c38c2e3477a658d5422783d87b999f4a8c0de734b09e2371faa5674670d6c",
+   "pre_embeddings_shape": [
+    0,
+    200
+   ],
+   "pre_window": {
+    "reason": "the container has no pre-cue windows",
+    "supported": false
+   },
+   "renamed": {},
+   "script_sha256": "a7f85e85fd96ed3ca2d13ac1cd4c924d4f2a133ae49111e845ffb54654fbcd81",
+   "sfreq_source": "models_yaml_fallback",
+   "sha256": "0813205b4f7283e7a9e189f6146be07e0c9b4ace298431d9df8786656a1ebf13",
+   "sidecar_matches": true,
+   "to_hz": 200.0
+  },
+  {
+   "bytes": 426,
+   "container_sha256": "d2e5a6bcfaa165158b362d11133165c2a056408c01c81933b6c1b38b45028fdc",
+   "dataset_id": "ds004504",
+   "file": "ds004504__mirepnet-pretrained@34af751b8acb.skipped.json",
+   "kind": "skipped",
+   "model": "mirepnet-pretrained",
+   "reason": "30 of 45 template channels are not in the recording: F5 F1 F2 F6 FT7 FC5 FC3 FC1 FCz FC2 FC4 FC6 FT8 C5 C1 C2 C6 TP7 CP5 CP3 CP1 CPz CP2 CP4 CP6 TP8 P5 P1 P2 P6",
+   "sha256": "79a9f7f877f975b52debaecfea8b28f357cefcabd992f7dc02addca3d4d1a4d6",
+   "status": "SKIPPED (channel map)"
+  },
+  {
+   "bytes": 7756802,
+   "channels_used": 19,
+   "config_sfreq": 128.0,
+   "container_sha256": "d2e5a6bcfaa165158b362d11133165c2a056408c01c81933b6c1b38b45028fdc",
+   "created_utc": "2026-12-19T17:13:20+00:00",
+   "dataset_id": "ds004504",
+   "device": "cuda",
+   "embeddings_shape": [
+    26888,
+    64
+   ],
+   "file": "ds004504__signal-jepa@d7ce10fd888f.npz",
+   "gpu": "Tesla T4",
+   "hf_commit_sha": "d7ce10fd888f1ea167bc587d8a9cc702c7ad9adb",
+   "init_kwargs": {
+    "channel_embedding": "pretrain_aligned"
+   },
+   "kind": "npz",
+   "model": "braindecode/signal-jepa",
+   "models_yaml_sha256": "43fae696da19d24cfc4d86a7eec73be4567b067b43303079144feb4c1ead65bb",
+   "pre_embeddings_shape": [
+    0,
+    64
+   ],
+   "pre_window": {
+    "reason": "the container has no pre-cue windows",
+    "supported": false
+   },
+   "renamed": {
+    "T3": "T7",
+    "T4": "T8",
+    "T5": "P7",
+    "T6": "P8"
+   },
+   "script_sha256": "4e67f37228fee36d44305c532aa9f46bbd57cc14ac0c50e7faa8533c24711527",
+   "sfreq_source": "(not recorded; extractor 781de88)",
+   "sha256": "61895a7153f0bdd1202490b2c9ee318a919d7714285742f9aafccafaccfad60b",
+   "sidecar_matches": true,
+   "to_hz": 128.0
+  }
+ ],
+ "lock_gate": "# gate: 2",
+ "locked": {
+  "bootstrap_b": 10000,
+  "ci": [
+   2.5,
+   97.5
+  ],
+  "n_perm_cheap": 1000,
+  "n_perm_estimator": 200,
+  "near_chance_delta": 0.05,
+  "seed": 20261216
+ },
+ "models": {
+  "STEEGFormer-base": {
+   "channels": {
+    "mode": "vocabulary",
+    "vocabulary": "braindecode.models.steegformer:STEEGFORMER_CHANNEL_ORDER"
+   },
+   "class": "STEEGFormer",
+   "expected_sfreq": 128,
+   "fixture": "STEEGFormer-base@150c4156e07b",
+   "fixture_api_sha256": "81883887fc4a2be0c9112b5ae266b1029ef009e0a28a19f23b4567fd500ef181",
+   "fixture_readme_sha256": "55dcbd852bdd8d1076cf78df1af8a274f23e23a9d8facdc8383c0280cefe8c26",
+   "forward_kwargs": {},
+   "init_kwargs": {},
+   "input_unit": "uV",
+   "readme_sha256": "55dcbd852bdd8d1076cf78df1af8a274f23e23a9d8facdc8383c0280cefe8c26",
+   "repo": "braindecode/STEEGFormer-base",
+   "revision": "150c4156e07b31b095ac8c921cc7a744c94aead3",
+   "unit_source": "assumed_uV_unverified"
+  },
+  "cbramod-pretrained": {
+   "channels": {
+    "mode": "any"
+   },
+   "class": "CBraMod",
+   "expected_sfreq": 200,
+   "fixture": "cbramod-pretrained@f97752d78686",
+   "fixture_api_sha256": "b29f3383c6e153dcdd2313513bf2c848e9b03fa46408879834bbb28050fc85f1",
+   "fixture_readme_sha256": "03451ee0f5d699db0eec6ea5b562de545c4d0245713533edbbcdd35b8d6f90f3",
+   "forward_kwargs": {},
+   "init_kwargs": {},
+   "input_unit": "uV",
+   "readme_sha256": "03451ee0f5d699db0eec6ea5b562de545c4d0245713533edbbcdd35b8d6f90f3",
+   "repo": "braindecode/cbramod-pretrained",
+   "revision": "f97752d786867c45e8da6a18c22d2ed542592b6e",
+   "unit_source": "assumed_uV_unverified"
+  },
+  "eegpt-pretrained": {
+   "channels": {
+    "mode": "vocabulary",
+    "vocabulary": "braindecode.models.eegpt:EEGPT_CHANNELS"
+   },
+   "class": "EEGPT",
+   "expected_sfreq": 256,
+   "fixture": "eegpt-pretrained@219dd7b2d1e2",
+   "fixture_api_sha256": "da9a7babe068ed5e5b25eaef3c2fa19d29ff43573ccc467289251369e9671738",
+   "fixture_readme_sha256": "61787086c4ed84ff58c9404a098b170367e79e8bc5d0a1ae86982c20a3b0b348",
+   "forward_kwargs": {},
+   "init_kwargs": {
+    "chan_proj_type": "none"
+   },
+   "input_unit": "uV",
+   "readme_sha256": "61787086c4ed84ff58c9404a098b170367e79e8bc5d0a1ae86982c20a3b0b348",
+   "repo": "braindecode/eegpt-pretrained",
+   "revision": "219dd7b2d1e294007ea88b0a4dfec73b90bd2b6e",
+   "unit_source": "assumed_uV_unverified"
+  },
+  "labram-pretrained": {
+   "channels": {
+    "mode": "vocabulary",
+    "vocabulary": "braindecode.models.labram:LABRAM_CHANNEL_ORDER"
+   },
+   "class": "Labram",
+   "expected_sfreq": 200,
+   "fixture": "labram-pretrained@c644177b77f7",
+   "fixture_api_sha256": "56975faa17dae8b3d2313102d628493dfacd27ad6c31f149a55d079b55ac4fd6",
+   "fixture_readme_sha256": "cd252e78f3a259d7e5fa7776fe552af893e4e1fb93d1b603a8c743bf9ff9ca64",
+   "forward_kwargs": {
+    "ch_names": "$selected"
+   },
+   "init_kwargs": {
+    "use_mean_pooling": false
+   },
+   "input_unit": "uV",
+   "readme_sha256": "cd252e78f3a259d7e5fa7776fe552af893e4e1fb93d1b603a8c743bf9ff9ca64",
+   "repo": "braindecode/labram-pretrained",
+   "revision": "c644177b77f70f46705897482d5e47f91bdcdc3a",
+   "unit_source": "assumed_uV_unverified"
+  },
+  "mirepnet-pretrained": {
+   "channels": {
+    "mode": "template",
+    "vocabulary": "braindecode.models.mirepnet:MIREPNET_CHANNEL_ORDER"
+   },
+   "class": "MIRepNet",
+   "expected_sfreq": 250,
+   "fixture": "mirepnet-pretrained@34af751b8acb",
+   "fixture_api_sha256": "fd0aa25cf5867b22f0311da5791a773d0ea3dd138713d73d3efdd1d5c48165eb",
+   "fixture_readme_sha256": "475fed72276ae40560a6684fe97a7a3a162e91e6c7032d3ffe841da337bc94da",
+   "forward_kwargs": {},
+   "init_kwargs": {},
+   "input_unit": "uV",
+   "readme_sha256": "475fed72276ae40560a6684fe97a7a3a162e91e6c7032d3ffe841da337bc94da",
+   "repo": "braindecode/mirepnet-pretrained",
+   "revision": "34af751b8acb937f30771c38d44c853bb011db79",
+   "unit_source": "assumed_uV_unverified"
+  },
+  "signal-jepa": {
+   "channels": {
+    "mode": "vocabulary",
+    "vocabulary": "braindecode.models.signal_jepa:_PRETRAIN_CHS_INFO"
+   },
+   "class": "SignalJEPA",
+   "expected_sfreq": 128,
+   "fixture": "signal-jepa@d7ce10fd888f",
+   "fixture_api_sha256": "84d5b712a9f929d8308b9973814e235e436affcc26dfc20199a950d45f66b4f7",
+   "fixture_readme_sha256": "3953406b63ec5eb2a9fe5ef8ff13860d59410a40181fd1a0adeb4cecf015e0b9",
+   "forward_kwargs": {},
+   "init_kwargs": {
+    "channel_embedding": "pretrain_aligned"
+   },
+   "input_unit": "uV",
+   "readme_sha256": "3953406b63ec5eb2a9fe5ef8ff13860d59410a40181fd1a0adeb4cecf015e0b9",
+   "repo": "braindecode/signal-jepa",
+   "revision": "d7ce10fd888f1ea167bc587d8a9cc702c7ad9adb",
+   "unit_source": "card_documented"
+  }
+ },
+ "p7_offline": {
+  "STEEGFormer-base": {
+   "BNCI2014_001": {
+    "rules": [
+     "A2",
+     "A3",
+     "R1"
+    ],
+    "state": "RED"
+   },
+   "Lee2019_MI": {
+    "rules": [
+     "A2",
+     "A3"
+    ],
+    "state": "AMBER"
+   },
+   "ds004504": {
+    "rules": [
+     "A2",
+     "A3"
+    ],
+    "state": "AMBER"
+   }
+  },
+  "cbramod-pretrained": {
+   "BNCI2014_001": {
+    "rules": [],
+    "state": "GREEN"
+   },
+   "Lee2019_MI": {
+    "rules": [],
+    "state": "GREEN"
+   },
+   "ds004504": {
+    "rules": [],
+    "state": "GREEN"
+   }
+  },
+  "eegpt-pretrained": {
+   "BNCI2014_001": {
+    "rules": [],
+    "state": "GREEN"
+   },
+   "Lee2019_MI": {
+    "rules": [],
+    "state": "GREEN"
+   },
+   "ds004504": {
+    "rules": [],
+    "state": "GREEN"
+   }
+  },
+  "labram-pretrained": {
+   "BNCI2014_001": {
+    "rules": [
+     "A2",
+     "A3",
+     "A4"
+    ],
+    "state": "AMBER"
+   },
+   "Lee2019_MI": {
+    "rules": [
+     "A2",
+     "A3",
+     "A4"
+    ],
+    "state": "AMBER"
+   },
+   "ds004504": {
+    "rules": [
+     "A2",
+     "A3",
+     "A4"
+    ],
+    "state": "AMBER"
+   }
+  },
+  "mirepnet-pretrained": {
+   "BNCI2014_001": {
+    "rules": [],
+    "state": "GREEN"
+   },
+   "Lee2019_MI": {
+    "rules": [
+     "R1"
+    ],
+    "state": "RED"
+   },
+   "ds004504": {
+    "rules": [],
+    "state": "GREEN"
+   }
+  },
+  "signal-jepa": {
+   "BNCI2014_001": {
+    "rules": [],
+    "state": "GREEN"
+   },
+   "Lee2019_MI": {
+    "rules": [
+     "A1",
+     "R1"
+    ],
+    "state": "RED"
+   },
+   "ds004504": {
+    "rules": [],
+    "state": "GREEN"
+   }
+  }
+ },
+ "repo_files": {
+  "docs/V2_FM_PLAN.md": "13790e28d7d6fee58b86f1792b29f1a46b5f4ef767946e0422df915946296f58",
+  "eval/LOCK.sha256": "9eb026041d74c72d0ab1828537e6e151ad4eac50d63894094f98aa861a3361c4",
+  "scripts/extract_fm_embeddings.py": "a7f85e85fd96ed3ca2d13ac1cd4c924d4f2a133ae49111e845ffb54654fbcd81",
+  "scripts/fm_extract_requirements.txt": "1184490058047307231623af0a66668303d082201636e76117ea536e8e8ea6ab",
+  "src/eeg_nullcheck/core/locked.yaml": "d4b8fd9615dc2dcb94c6c790b32026df23085dc6a58b31dbc84ea62439f9c5f8",
+  "src/eeg_nullcheck/fm/aliases.yaml": "6fe9d75dfa3001980a7e9d1196966cfe7bc33f10f90342c0d9cf004b9e132169",
+  "src/eeg_nullcheck/fm/models.yaml": "567c38c2e3477a658d5422783d87b999f4a8c0de734b09e2371faa5674670d6c",
+  "tests/fixtures/hf_cards/SHA256SUMS": "38af8f97d31a37c7c30bf5848c3c8d6a1a5a8bc0f49630100deb6b407c61bf3e"
+ },
+ "repo_head": "479661c7d45487ef2c180223468804566023480e",
+ "schema": "nullcheck-v2-prereg-manifest/1"
+}

@@ -1,0 +1,119 @@
+# Module B extraction settings, pre-registered before any foundation-model score exists
+# (NC-V2-001, docs/V2_FM_PLAN.md §3.3 and §5.2). Read by scripts/extract_fm_embeddings.py on the GPU host.
+# One setting per model, never tuned on a census result. revision/readme_sha256 are copied by script from the
+# committed P7 fixtures (tests/fixtures/hf_cards); tests/unit/test_fm_embeddings.py re-checks them.
+# Owner decisions Q13-Q16 (2026-12-19) are applied below (docs/FM_EXTRACTION.md §7).
+schema: nullcheck-fm-models/1
+owner_status: approved
+owner_decisions: "Q13 uV everywhere, unit_source recorded; Q14 no extra pretraining preprocessing; Q15 MIRepNet stays
+  SKIPPED, no interpolation; Q16 IFCN 1991 10-20 synonyms T3/T4/T5/T6 only (owner, 2026-12-19)"
+braindecode: "2.1.0"
+embedding:
+  call: "model(x, return_features=True)['embedding']"
+  pooling: "braindecode EEGModuleMixin._pool_embedding: mean over every axis except batch and the feature axis"
+  evidence: "braindecode 2.1.0 models/base.py: 'Extract encoder features and a mean-pooled 2-D embedding'"
+# Owner Q16: IFCN 1991 10-20 synonyms, the only renaming ever applied. A recording channel takes its synonym only
+# when its own name is not in the model vocabulary, the synonym is, and the recording has no channel of that name.
+# Every rename is logged in the npz provenance (channels.renamed) and re-checked by verify(). Never interpolation.
+channel_synonyms: {T3: T7, T4: T8, T5: P7, T6: P8}
+# Applied per epoch, in this order. Owner Q14: no band-pass, no per-window normalisation, no Euclidean alignment
+# (session-level alignment would use test trials).
+preprocessing:
+  - "channel_select: container EEG channels by name (case-insensitive); never interpolated or zero-filled.
+    any: every channel, names unused. vocabulary: channels in the model's vocabulary (after channel_synonyms),
+    container order. template: every vocabulary channel must exist, in vocabulary order, else the cell is SKIPPED
+    (Q15)"
+  - "scale: volts to input_unit (uV = x 1e6; owner Q13)"
+  - "resample_poly: 250 Hz to the sfreq in the pinned config.json, padtype='line' (the container's own method).
+    When config.json omits sfreq or sets it to null, expected_sfreq below is used; provenance records
+    sfreq_source (config_json or models_yaml_fallback). A declared sfreq must equal expected_sfreq"
+  - "cast: float32"
+models:
+  cbramod-pretrained:
+    repo: braindecode/cbramod-pretrained
+    revision: f97752d786867c45e8da6a18c22d2ed542592b6e
+    readme_sha256: 03451ee0f5d699db0eec6ea5b562de545c4d0245713533edbbcdd35b8d6f90f3
+    class: CBraMod
+    weights: [model.safetensors]
+    init_kwargs: {}
+    forward_kwargs: {}
+    channels: {mode: any}
+    expected_sfreq: 200
+    sfreq_evidence: "card: '19 channels, 200 Hz, 30-s samples'; braindecode cbramod.py: '200 samples = 1 second at 200 Hz'"
+    input_unit: uV
+    unit_source: assumed_uV_unverified
+    unit_evidence: "none in braindecode 2.1.0 or the pinned card (owner Q13)"
+  eegpt-pretrained:
+    repo: braindecode/eegpt-pretrained
+    revision: 219dd7b2d1e294007ea88b0a4dfec73b90bd2b6e
+    readme_sha256: 61787086c4ed84ff58c9404a098b170367e79e8bc5d0a1ae86982c20a3b0b348
+    class: EEGPT
+    weights: [model.safetensors]
+    init_kwargs: {"chan_proj_type": "none"}
+    forward_kwargs: {}
+    channels: {mode: vocabulary, vocabulary: "braindecode.models.eegpt:EEGPT_CHANNELS"}
+    expected_sfreq: 256
+    sfreq_evidence: "card 'Input geometry': config.json declares sfreq=256; 'The model does not resample'"
+    input_unit: uV
+    unit_source: assumed_uV_unverified
+    unit_evidence: "none in braindecode 2.1.0 or the pinned card (owner Q13)"
+  labram-pretrained:
+    repo: braindecode/labram-pretrained
+    revision: c644177b77f70f46705897482d5e47f91bdcdc3a
+    readme_sha256: cd252e78f3a259d7e5fa7776fe552af893e4e1fb93d1b603a8c743bf9ff9ca64
+    class: Labram
+    weights: [model.safetensors]
+    # braindecode 2.1.0 defaults use_mean_pooling=True, which drops the checkpoint's trained final `norm` and adds an
+    # untrained fc_norm (refused: untrained outside the head). False keeps the trained per-token `norm`; the
+    # return_features embedding is still the mean over patch tokens (CLS excluded), as in `embedding` above.
+    init_kwargs: {"use_mean_pooling": false}
+    forward_kwargs: {"ch_names": "$selected"}
+    channels: {mode: vocabulary, vocabulary: "braindecode.models.labram:LABRAM_CHANNEL_ORDER"}
+    expected_sfreq: 200
+    sfreq_evidence: "braindecode labram.py: patch 'default is 1-seconds with 200Hz' (the card states no rate)"
+    input_unit: uV
+    unit_source: assumed_uV_unverified
+    unit_evidence: "none in braindecode 2.1.0 or the pinned card (owner Q13)"
+  STEEGFormer-base:
+    repo: braindecode/STEEGFormer-base
+    revision: 150c4156e07b31b095ac8c921cc7a744c94aead3
+    readme_sha256: 55dcbd852bdd8d1076cf78df1af8a274f23e23a9d8facdc8383c0280cefe8c26
+    class: STEEGFormer
+    weights: [model.safetensors]
+    init_kwargs: {}
+    forward_kwargs: {}
+    channels: {mode: vocabulary, vocabulary: "braindecode.models.steegformer:STEEGFORMER_CHANNEL_ORDER"}
+    expected_sfreq: 128
+    sfreq_evidence: "card (pinned README, paper App. E.3): 'Preprocessing: notch, 0.1-64 Hz band-pass, 128 Hz,
+      per-channel z-score (E.3)'; braindecode 2.1.0 steegformer.py states no rate"
+    input_unit: uV
+    unit_source: assumed_uV_unverified
+    unit_evidence: "none in braindecode 2.1.0 or the pinned card (owner Q13)"
+  signal-jepa:
+    repo: braindecode/signal-jepa
+    revision: d7ce10fd888f1ea167bc587d8a9cc702c7ad9adb
+    readme_sha256: 3953406b63ec5eb2a9fe5ef8ff13860d59410a40181fd1a0adeb4cecf015e0b9
+    class: SignalJEPA
+    weights: [model.safetensors]
+    init_kwargs: {"channel_embedding": "pretrain_aligned"}
+    forward_kwargs: {}
+    channels: {mode: vocabulary, vocabulary: "braindecode.models.signal_jepa:_PRETRAIN_CHS_INFO"}
+    expected_sfreq: 128
+    sfreq_evidence: "card: '62 EEG channels in the 10-10 layout, sampled at 128 Hz'; braindecode signal_jepa.py: 'Pre-trained at 128 Hz'"
+    input_unit: uV
+    unit_source: card_documented
+    unit_evidence: "braindecode signal_jepa.py: 'rescaled by a factor of 10^6 (volts to microvolts)'"
+  mirepnet-pretrained:
+    repo: braindecode/mirepnet-pretrained
+    revision: 34af751b8acb937f30771c38d44c853bb011db79
+    readme_sha256: 475fed72276ae40560a6684fe97a7a3a162e91e6c7032d3ffe841da337bc94da
+    class: MIRepNet
+    weights: [model.safetensors]
+    init_kwargs: {}
+    forward_kwargs: {}
+    channels: {mode: template, vocabulary: "braindecode.models.mirepnet:MIREPNET_CHANNEL_ORDER"}
+    expected_sfreq: 250
+    sfreq_evidence: "card and braindecode mirepnet.py: '45 channels, 1,000 samples at 250 Hz'"
+    input_unit: uV
+    unit_source: assumed_uV_unverified
+    unit_evidence: "none in braindecode 2.1.0 or the pinned card (owner Q13)"

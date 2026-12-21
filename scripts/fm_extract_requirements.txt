@@ -1,0 +1,10 @@
+# Pinned GPU-host environment for scripts/extract_fm_embeddings.py (NC-V2-001, docs/FM_EXTRACTION.md).
+# The extractor reads this file and refuses to run unless every installed version matches exactly.
+# Python >= 3.12 (numpy 2.5.5 and scipy 1.18.1 publish no 3.11 wheels). Never installed into the audit .venv.
+braindecode==2.1.0
+torch==2.16.0
+huggingface_hub==2.8.0
+safetensors==0.8.0
+numpy==2.5.5
+scipy==1.18.1
+PyYAML==6.0.5

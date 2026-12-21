@@ -1,0 +1,25 @@
+# P7 canonical dataset alias map (docs/V2_FM_PLAN.md §2.3; owner Q3: evidence-backed ids only).
+# Canonical key: MOABB class name for MOABB datasets, OpenNeuro accession for OpenNeuro datasets.
+# Matching is exact after casefold(); never substring.
+#   same:        ids that name this dataset                       -> RED if declared in training data
+#   same_cohort: ids of other recordings of the same subjects     -> AMBER if declared in training data
+datasets:
+  ds004504:
+    same: [ds004504]
+    evidence:
+      - "SPEC §6: OpenNeuro ds004504, snapshot 1.0.9 (no fetched card lists ds004504 or a NEMAR id for it; owner Q3)"
+  BNCI2014_001:
+    same: [BNCI2014_001, nm000139]
+    evidence:
+      - "braindecode/STEEGFormer-base@150c4156e07b: row nm000139 'BCI Competition IV dataset 2a ... MOABB BNCI2014_001'"
+  Lee2019_MI:
+    same: [Lee2019_MI, nm000338]
+    same_cohort: [Lee2019_ERP, nm000323, Lee2019_SSVEP, nm000273]
+    evidence:
+      - "SPEC §6 / NC-34: nemar_id nm000338 is Lee2019 metadata"
+      - "braindecode/signal-jepa@d7ce10fd888f: rows nm000338 (MOABB Lee2019_MI), nm000323 (MOABB Lee2019_ERP), nm000273 (MOABB Lee2019_SSVEP); note 'Lee2019 subjects 1-40, all three paradigms pooled'"
+# Umbrella corpora: a listed umbrella id contains these ids (RED for a contained target).
+contains:
+  TUEG: [TUAB, TUEV, TUSZ, TUAR, TUSL, TUEP]
+contains_evidence:
+  TUEG: "braindecode/cbramod-pretrained@f97752d78686 and braindecode/braindecode-bendr@c8065b74b372 note: 'TUEG (the TUH EEG Corpus) contains the recordings of its sub-corpora TUAB, TUEV, TUSZ, TUAR, TUSL and TUEP'"

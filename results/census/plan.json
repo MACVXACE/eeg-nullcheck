@@ -1,0 +1,1163 @@
+{
+  "configs": {
+    "configs/demo/bnci2014_001.yaml": "ccf91858ace2fd7f5c40f170b9ded242e10594798bc9265ece9ab94ba6f6d36e",
+    "configs/demo/ds004504.yaml": "22973dc0c84c53a4aa721e0b78697d8039859f6e856a584757cfccf3c9ac0f34",
+    "configs/demo/lee2019_mi.yaml": "9ad81d63de680faf57b4c1c82781e2adeadda7e0ede695897a1b15f6442802f3"
+  },
+  "counts": {
+    "audited": 21,
+    "p7_only": 3,
+    "pooled": 12,
+    "rows": 24,
+    "units": 36
+  },
+  "datasets": [
+    {
+      "container_sha256": "d2e5a6bcfaa165158b362d11133165c2a056408c01c81933b6c1b38b45028fdc",
+      "dataset_id": "ds004504",
+      "export_dir": "ds004504",
+      "export_json_sha256": "6fbdde760af9f2a65f7c057e4f87b2617340e20bae23ec64f5f9d4d01665b169",
+      "n_epochs": 26888,
+      "n_pre_valid": 0,
+      "tag": "D-A"
+    },
+    {
+      "container_sha256": "1e4d4c37fba969e81d3be2dbfc83c98c24d061a2f021a26c265f1e5cdd4af87d",
+      "dataset_id": "BNCI2014_001",
+      "export_dir": "bnci2014_001",
+      "export_json_sha256": "d810e32c5dc21edd9650e941127e03ea7344186a129751499441d57e84bb80b4",
+      "n_epochs": 2592,
+      "n_pre_valid": 2592,
+      "tag": "D-B"
+    },
+    {
+      "container_sha256": "4a67fe6378e5ab7ba975a19c38b41d63ed1f65a0ea5981179e66b93b453271d0",
+      "dataset_id": "Lee2019_MI",
+      "export_dir": "lee2019_mi",
+      "export_json_sha256": "bcf41a3bfa16e040abe7a12400ca51de2d446aef98b8c60ac35d7586ba94fd7f",
+      "n_epochs": 4000,
+      "n_pre_valid": 4000,
+      "tag": "D-C"
+    }
+  ],
+  "execution": {
+    "lock": "census.lock (O_CREAT|O_EXCL)",
+    "n_jobs": 1,
+    "order": "dataset-major",
+    "record_fits": true,
+    "writes": "tmp -> fsync -> os.replace, done.json last"
+  },
+  "files": [
+    {
+      "dataset_id": "BNCI2014_001",
+      "file": "BNCI2014_001__STEEGFormer-base@150c4156e07b.npz",
+      "kind": "npz",
+      "model": "braindecode/STEEGFormer-base",
+      "sha256": "4de800c5ee021d000675f429f088d13aa1e1784dc28397f4adb55d0c41ebe725"
+    },
+    {
+      "dataset_id": "BNCI2014_001",
+      "file": "BNCI2014_001__cbramod-pretrained@f97752d78686.npz",
+      "kind": "npz",
+      "model": "braindecode/cbramod-pretrained",
+      "sha256": "00f236658ce8858f18845d86d04bce4fd40f960cef91334780fcadacf6897403"
+    },
+    {
+      "dataset_id": "BNCI2014_001",
+      "file": "BNCI2014_001__eegpt-pretrained@219dd7b2d1e2.npz",
+      "kind": "npz",
+      "model": "braindecode/eegpt-pretrained",
+      "sha256": "10bad4371d6ef9693ae300caed5e609eae0affc48b152d831e336d7e19f3dd61"
+    },
+    {
+      "dataset_id": "BNCI2014_001",
+      "file": "BNCI2014_001__labram-pretrained@c644177b77f7.npz",
+      "kind": "npz",
+      "model": "braindecode/labram-pretrained",
+      "sha256": "2990d8ac7aa6e6d3107594553f277d322124c20ea7700cbc07b727d49ddbcf88"
+    },
+    {
+      "dataset_id": "BNCI2014_001",
+      "file": "BNCI2014_001__mirepnet-pretrained@34af751b8acb.skipped.json",
+      "kind": "skipped",
+      "model": "mirepnet-pretrained",
+      "sha256": "3f21c384a36a220393eb0a86c7d82cc5c59a097317576ff3a26afbb49747252d"
+    },
+    {
+      "dataset_id": "BNCI2014_001",
+      "file": "BNCI2014_001__signal-jepa@d7ce10fd888f.npz",
+      "kind": "npz",
+      "model": "braindecode/signal-jepa",
+      "sha256": "2e1ab0bd0746a04a702a74aca02da4313a2e5129fcca516eb7e70fa231cb3e18"
+    },
+    {
+      "dataset_id": "Lee2019_MI",
+      "file": "Lee2019_MI__STEEGFormer-base@150c4156e07b.npz",
+      "kind": "npz",
+      "model": "braindecode/STEEGFormer-base",
+      "sha256": "bcfcd3d68e98e12e49f235cf986e3d825f09c4cbb0329cfb7f958483b2e06a6b"
+    },
+    {
+      "dataset_id": "Lee2019_MI",
+      "file": "Lee2019_MI__cbramod-pretrained@f97752d78686.npz",
+      "kind": "npz",
+      "model": "braindecode/cbramod-pretrained",
+      "sha256": "980edc6e48fd31d0beb397ada0e49ba38c4a10f537d5e51e68847ed85a35b156"
+    },
+    {
+      "dataset_id": "Lee2019_MI",
+      "file": "Lee2019_MI__eegpt-pretrained@219dd7b2d1e2.npz",
+      "kind": "npz",
+      "model": "braindecode/eegpt-pretrained",
+      "sha256": "885bb2b2fab76216e56fb6d5d1942828d0eb024a97b28e2a00fe96321b6b68d2"
+    },
+    {
+      "dataset_id": "Lee2019_MI",
+      "file": "Lee2019_MI__labram-pretrained@c644177b77f7.npz",
+      "kind": "npz",
+      "model": "braindecode/labram-pretrained",
+      "sha256": "038470047f8a65d76c4ca258bb5d677003b09ca2a129f9c1f61cec46432fed3c"
+    },
+    {
+      "dataset_id": "Lee2019_MI",
+      "file": "Lee2019_MI__mirepnet-pretrained@34af751b8acb.skipped.json",
+      "kind": "skipped",
+      "model": "mirepnet-pretrained",
+      "sha256": "f83fd15127edd1f11aec8607d32333f6536b1094d403648cf70c7ca6922ab3f7"
+    },
+    {
+      "dataset_id": "Lee2019_MI",
+      "file": "Lee2019_MI__signal-jepa@d7ce10fd888f.npz",
+      "kind": "npz",
+      "model": "braindecode/signal-jepa",
+      "sha256": "b91d21dcc1f60324599a3810c8f996e758ef68453d9145dceae2fbdce874cc06"
+    },
+    {
+      "dataset_id": "ds004504",
+      "file": "ds004504__STEEGFormer-base@150c4156e07b.npz",
+      "kind": "npz",
+      "model": "braindecode/STEEGFormer-base",
+      "sha256": "c5d4f79ddb3aa42322b07c65ea7fb5f3f4eeb8e4fbf22d5587daa18539a55835"
+    },
+    {
+      "dataset_id": "ds004504",
+      "file": "ds004504__cbramod-pretrained@f97752d78686.npz",
+      "kind": "npz",
+      "model": "braindecode/cbramod-pretrained",
+      "sha256": "c8e9966f67a524f689c2009e23d9d322f069aca87e0361f692c1368d8b03313a"
+    },
+    {
+      "dataset_id": "ds004504",
+      "file": "ds004504__eegpt-pretrained@219dd7b2d1e2.npz",
+      "kind": "npz",
+      "model": "braindecode/eegpt-pretrained",
+      "sha256": "f247379dafa6ae988f5ca34e0f043297527a80567f7442ffc1f1385f93d7786a"
+    },
+    {
+      "dataset_id": "ds004504",
+      "file": "ds004504__labram-pretrained@c644177b77f7.npz",
+      "kind": "npz",
+      "model": "braindecode/labram-pretrained",
+      "sha256": "0813205b4f7283e7a9e189f6146be07e0c9b4ace298431d9df8786656a1ebf13"
+    },
+    {
+      "dataset_id": "ds004504",
+      "file": "ds004504__mirepnet-pretrained@34af751b8acb.skipped.json",
+      "kind": "skipped",
+      "model": "mirepnet-pretrained",
+      "sha256": "79a9f7f877f975b52debaecfea8b28f357cefcabd992f7dc02addca3d4d1a4d6"
+    },
+    {
+      "dataset_id": "ds004504",
+      "file": "ds004504__signal-jepa@d7ce10fd888f.npz",
+      "kind": "npz",
+      "model": "braindecode/signal-jepa",
+      "sha256": "61895a7153f0bdd1202490b2c9ee318a919d7714285742f9aafccafaccfad60b"
+    }
+  ],
+  "hypotheses": {
+    "FH1": {
+      "BNCI2014_001": [
+        "STEEGFormer-base",
+        [
+          "cbramod-pretrained",
+          "eegpt-pretrained",
+          "signal-jepa"
+        ]
+      ],
+      "Lee2019_MI": [
+        "signal-jepa",
+        [
+          "cbramod-pretrained",
+          "eegpt-pretrained"
+        ]
+      ],
+      "ds004504": null
+    },
+    "FH2": {
+      "datasets": [
+        "ds004504",
+        "BNCI2014_001",
+        "Lee2019_MI"
+      ],
+      "fms": [
+        "cbramod-pretrained",
+        "eegpt-pretrained",
+        "labram-pretrained",
+        "STEEGFormer-base",
+        "signal-jepa"
+      ],
+      "versus": [
+        "ts-lr",
+        "psd-lr"
+      ]
+    },
+    "FH3": {
+      "STEEGFormer-base": [
+        "BNCI2014_001",
+        [
+          "ds004504",
+          "Lee2019_MI"
+        ]
+      ],
+      "signal-jepa": [
+        "Lee2019_MI",
+        [
+          "ds004504",
+          "BNCI2014_001"
+        ]
+      ]
+    },
+    "FH4": {
+      "fms": [
+        "cbramod-pretrained",
+        "eegpt-pretrained",
+        "labram-pretrained",
+        "STEEGFormer-base",
+        "signal-jepa"
+      ],
+      "pooled": [
+        "BNCI2014_001",
+        "Lee2019_MI"
+      ],
+      "task": [
+        "ds004504"
+      ]
+    },
+    "reporting": "values only (owner decision S2 = (a))"
+  },
+  "p7": {
+    "cards": [
+      {
+        "fixture": "cbramod-pretrained@f97752d78686",
+        "model": "cbramod-pretrained",
+        "readme_sha256": "03451ee0f5d699db0eec6ea5b562de545c4d0245713533edbbcdd35b8d6f90f3",
+        "repo": "braindecode/cbramod-pretrained",
+        "revision": "f97752d786867c45e8da6a18c22d2ed542592b6e"
+      },
+      {
+        "fixture": "eegpt-pretrained@219dd7b2d1e2",
+        "model": "eegpt-pretrained",
+        "readme_sha256": "61787086c4ed84ff58c9404a098b170367e79e8bc5d0a1ae86982c20a3b0b348",
+        "repo": "braindecode/eegpt-pretrained",
+        "revision": "219dd7b2d1e294007ea88b0a4dfec73b90bd2b6e"
+      },
+      {
+        "fixture": "labram-pretrained@c644177b77f7",
+        "model": "labram-pretrained",
+        "readme_sha256": "cd252e78f3a259d7e5fa7776fe552af893e4e1fb93d1b603a8c743bf9ff9ca64",
+        "repo": "braindecode/labram-pretrained",
+        "revision": "c644177b77f70f46705897482d5e47f91bdcdc3a"
+      },
+      {
+        "fixture": "STEEGFormer-base@150c4156e07b",
+        "model": "STEEGFormer-base",
+        "readme_sha256": "55dcbd852bdd8d1076cf78df1af8a274f23e23a9d8facdc8383c0280cefe8c26",
+        "repo": "braindecode/STEEGFormer-base",
+        "revision": "150c4156e07b31b095ac8c921cc7a744c94aead3"
+      },
+      {
+        "fixture": "signal-jepa@d7ce10fd888f",
+        "model": "signal-jepa",
+        "readme_sha256": "3953406b63ec5eb2a9fe5ef8ff13860d59410a40181fd1a0adeb4cecf015e0b9",
+        "repo": "braindecode/signal-jepa",
+        "revision": "d7ce10fd888f1ea167bc587d8a9cc702c7ad9adb"
+      },
+      {
+        "fixture": "mirepnet-pretrained@34af751b8acb",
+        "model": "mirepnet-pretrained",
+        "readme_sha256": "475fed72276ae40560a6684fe97a7a3a162e91e6c7032d3ffe841da337bc94da",
+        "repo": "braindecode/mirepnet-pretrained",
+        "revision": "34af751b8acb937f30771c38d44c853bb011db79"
+      }
+    ],
+    "expected": {
+      "STEEGFormer-base": {
+        "BNCI2014_001": {
+          "rules": [
+            "A2",
+            "A3",
+            "R1"
+          ],
+          "state": "RED"
+        },
+        "Lee2019_MI": {
+          "rules": [
+            "A2",
+            "A3"
+          ],
+          "state": "AMBER"
+        },
+        "ds004504": {
+          "rules": [
+            "A2",
+            "A3"
+          ],
+          "state": "AMBER"
+        }
+      },
+      "cbramod-pretrained": {
+        "BNCI2014_001": {
+          "rules": [],
+          "state": "GREEN"
+        },
+        "Lee2019_MI": {
+          "rules": [],
+          "state": "GREEN"
+        },
+        "ds004504": {
+          "rules": [],
+          "state": "GREEN"
+        }
+      },
+      "eegpt-pretrained": {
+        "BNCI2014_001": {
+          "rules": [],
+          "state": "GREEN"
+        },
+        "Lee2019_MI": {
+          "rules": [],
+          "state": "GREEN"
+        },
+        "ds004504": {
+          "rules": [],
+          "state": "GREEN"
+        }
+      },
+      "labram-pretrained": {
+        "BNCI2014_001": {
+          "rules": [
+            "A2",
+            "A3",
+            "A4"
+          ],
+          "state": "AMBER"
+        },
+        "Lee2019_MI": {
+          "rules": [
+            "A2",
+            "A3",
+            "A4"
+          ],
+          "state": "AMBER"
+        },
+        "ds004504": {
+          "rules": [
+            "A2",
+            "A3",
+            "A4"
+          ],
+          "state": "AMBER"
+        }
+      },
+      "mirepnet-pretrained": {
+        "BNCI2014_001": {
+          "rules": [],
+          "state": "GREEN"
+        },
+        "Lee2019_MI": {
+          "rules": [
+            "R1"
+          ],
+          "state": "RED"
+        },
+        "ds004504": {
+          "rules": [],
+          "state": "GREEN"
+        }
+      },
+      "signal-jepa": {
+        "BNCI2014_001": {
+          "rules": [],
+          "state": "GREEN"
+        },
+        "Lee2019_MI": {
+          "rules": [
+            "A1",
+            "R1"
+          ],
+          "state": "RED"
+        },
+        "ds004504": {
+          "rules": [],
+          "state": "GREEN"
+        }
+      }
+    },
+    "mode": "live, once per card per census (packet \u00a76 rule 9)"
+  },
+  "pins": {
+    "fixtures": {
+      "EEGX@c5920117ed3b/README.md": "9fb88327aaea2e83116a8227e1f9d169a728694b2ae503783926bcd3c1fb95b1",
+      "EEGX@c5920117ed3b/api.json": "22893ba31746738003cbefe5196895ec947e09492ffe8b7bfff6d08837c63c2f",
+      "Labram@014817361085/README.md": "795e8d3002fe11374db6ecfe1f08ab39441f68234b8e685ae0dbc9c8b27f3426",
+      "Labram@014817361085/api.json": "0ba68355793890941241a5e1306c21f45ae1728f8a725c43276bb94ab51123d6",
+      "REVE@8d9dc98c5a90/README.md": "529578880d5f6b2fff8208b2e33f830dc3c99e32c5d206481ba44eda0a387107",
+      "REVE@8d9dc98c5a90/api.json": "da4fdcec283de8924fb7ea1db13823f0ae526997c63d0f6c7c11763ded8a6f05",
+      "STEEGFormer-base@150c4156e07b/README.md": "55dcbd852bdd8d1076cf78df1af8a274f23e23a9d8facdc8383c0280cefe8c26",
+      "STEEGFormer-base@150c4156e07b/api.json": "81883887fc4a2be0c9112b5ae266b1029ef009e0a28a19f23b4567fd500ef181",
+      "ZUNA@5643b36d7c61/README.md": "23330cf360c4f26c7fa46c766596d551d91f810231ef8d2b528859a70beba73e",
+      "ZUNA@5643b36d7c61/api.json": "2eb20e10700e0430d836eb29035873336ae87026e56ed885230c3534e095fc60",
+      "biot-pretrained-shhs-prest-18chs@499cd87f693b/README.md": "130fbaf8cfea7b0260048a5f5c1ac11ff1f0d177c8887165f9ef5d2842934494",
+      "biot-pretrained-shhs-prest-18chs@499cd87f693b/api.json": "2a761792ee844f9c717096da3e709da7fb1ca65653563045c83579efd4373654",
+      "biot-pretrained-six-datasets-18chs@ea9660f7ff92/README.md": "951f222faeba2b385a6574834a7830401c4a048f9e965ccd3377f590c12df5da",
+      "biot-pretrained-six-datasets-18chs@ea9660f7ff92/api.json": "2b604e81f44876de2d0b91340fe1124e77dd299d8a860904c5df64f5ca4d08ba",
+      "braindecode-bendr@c8065b74b372/README.md": "7c5619bc6c910b9a69d368329db246127ba7d0ccca0eb1bc874227905fd9b78a",
+      "braindecode-bendr@c8065b74b372/api.json": "e6ece58862e7e53f75ca85539a1e64e051b93f24228942e29cd2f61e11026a76",
+      "cbramod-pretrained@f97752d78686/README.md": "03451ee0f5d699db0eec6ea5b562de545c4d0245713533edbbcdd35b8d6f90f3",
+      "cbramod-pretrained@f97752d78686/api.json": "b29f3383c6e153dcdd2313513bf2c848e9b03fa46408879834bbb28050fc85f1",
+      "eegpt-pretrained@219dd7b2d1e2/README.md": "61787086c4ed84ff58c9404a098b170367e79e8bc5d0a1ae86982c20a3b0b348",
+      "eegpt-pretrained@219dd7b2d1e2/api.json": "da9a7babe068ed5e5b25eaef3c2fa19d29ff43573ccc467289251369e9671738",
+      "labram-pretrained@c644177b77f7/README.md": "cd252e78f3a259d7e5fa7776fe552af893e4e1fb93d1b603a8c743bf9ff9ca64",
+      "labram-pretrained@c644177b77f7/api.json": "56975faa17dae8b3d2313102d628493dfacd27ad6c31f149a55d079b55ac4fd6",
+      "mirepnet-pretrained@34af751b8acb/README.md": "475fed72276ae40560a6684fe97a7a3a162e91e6c7032d3ffe841da337bc94da",
+      "mirepnet-pretrained@34af751b8acb/api.json": "fd0aa25cf5867b22f0311da5791a773d0ea3dd138713d73d3efdd1d5c48165eb",
+      "neurorvq-eeg-pretrained@56ce74ce0614/README.md": "8dce1cc503e976732f48632ab6c79c7aa087259d7db4e66ce069f9ad5b8208b8",
+      "neurorvq-eeg-pretrained@56ce74ce0614/api.json": "d68d9560bfd15fb648518b337006f396f54364ad912025d73748201e7b8473c2",
+      "samba-2s-pretrained@8bec15ce19c3/README.md": "35cf907cade48210b34451a0e4c815ed14403864f164f762e0e78cff790ab5f2",
+      "samba-2s-pretrained@8bec15ce19c3/api.json": "5bf33537eab7b2c069968fc67dfde40b1f310f9d43ef9b24236a6ae443b086c8",
+      "signal-jepa@d7ce10fd888f/README.md": "3953406b63ec5eb2a9fe5ef8ff13860d59410a40181fd1a0adeb4cecf015e0b9",
+      "signal-jepa@d7ce10fd888f/api.json": "84d5b712a9f929d8308b9973814e235e436affcc26dfc20199a950d45f66b4f7"
+    },
+    "locked": {
+      "bootstrap_b": 10000,
+      "ci": [
+        2.5,
+        97.5
+      ],
+      "n_perm_cheap": 1000,
+      "n_perm_estimator": 200,
+      "near_chance_delta": 0.05,
+      "seed": 20261216
+    },
+    "manifest": {
+      "path": "docs/V2_PREREG_MANIFEST.json",
+      "sha256": "241bc44fa47824aabbbbfafb9a570d864ac20667bc0ed5cfc68acba32dc44e40"
+    },
+    "oracle": {
+      "gate": "# gate: 2",
+      "lock_file": "eval/LOCK.sha256",
+      "lock_file_sha256": "9eb026041d74c72d0ab1828537e6e151ad4eac50d63894094f98aa861a3361c4",
+      "locked_yaml_sha256": "d4b8fd9615dc2dcb94c6c790b32026df23085dc6a58b31dbc84ea62439f9c5f8",
+      "oracle_sha256": "95c6dac09c3f10e543182a3b2ffa6148b26222d31c94f5744c8cc3f242304f9c"
+    },
+    "packet": {
+      "path": "docs/V2_PREREG_PACKET.md",
+      "sha256": "1388c0cf74958a72775aa01592c29a8b556e64bc6fbd57fc8d5463c3afa50ac6"
+    },
+    "repo_files": {
+      "docs/V2_FM_PLAN.md": "13790e28d7d6fee58b86f1792b29f1a46b5f4ef767946e0422df915946296f58",
+      "eval/LOCK.sha256": "9eb026041d74c72d0ab1828537e6e151ad4eac50d63894094f98aa861a3361c4",
+      "scripts/extract_fm_embeddings.py": "a7f85e85fd96ed3ca2d13ac1cd4c924d4f2a133ae49111e845ffb54654fbcd81",
+      "scripts/fm_extract_requirements.txt": "1184490058047307231623af0a66668303d082201636e76117ea536e8e8ea6ab",
+      "src/eeg_nullcheck/core/locked.yaml": "d4b8fd9615dc2dcb94c6c790b32026df23085dc6a58b31dbc84ea62439f9c5f8",
+      "src/eeg_nullcheck/fm/aliases.yaml": "6fe9d75dfa3001980a7e9d1196966cfe7bc33f10f90342c0d9cf004b9e132169",
+      "src/eeg_nullcheck/fm/models.yaml": "567c38c2e3477a658d5422783d87b999f4a8c0de734b09e2371faa5674670d6c",
+      "tests/fixtures/hf_cards/SHA256SUMS": "38af8f97d31a37c7c30bf5848c3c8d6a1a5a8bc0f49630100deb6b407c61bf3e"
+    }
+  },
+  "schema": "nullcheck-census-plan/1",
+  "ticket": "NC-V2-001",
+  "units": [
+    {
+      "config": "configs/demo/ds004504.yaml",
+      "dataset_id": "ds004504",
+      "estimator_id": "ts-lr",
+      "file": null,
+      "fit_scope": "auto",
+      "key": "ds004504/ts-lr",
+      "key_sha256": "90c4884cd664e663d802dc38f0daf98fbbc5761d48096f11178951fb50d961f1",
+      "kind": "classical",
+      "model": null,
+      "probes": "all",
+      "repo": null,
+      "revision": null,
+      "role": "task",
+      "sha256": null,
+      "stem": "ds004504",
+      "tag": "D-A"
+    },
+    {
+      "config": "configs/demo/ds004504.yaml",
+      "dataset_id": "ds004504",
+      "estimator_id": "psd-lr",
+      "file": null,
+      "fit_scope": "auto",
+      "key": "ds004504/psd-lr",
+      "key_sha256": "263e678c17e9bb334399f612321213f4baf45965daa8f9c32a824154fd6a0431",
+      "kind": "classical",
+      "model": null,
+      "probes": "all",
+      "repo": null,
+      "revision": null,
+      "role": "task",
+      "sha256": null,
+      "stem": "ds004504",
+      "tag": "D-A"
+    },
+    {
+      "config": "configs/demo/ds004504.yaml",
+      "dataset_id": "ds004504",
+      "estimator_id": "fm:cbramod-pretrained@f97752d78686",
+      "file": "ds004504__cbramod-pretrained@f97752d78686.npz",
+      "fit_scope": "auto",
+      "key": "ds004504/fm_cbramod-pretrained@f97752d78686",
+      "key_sha256": "7918a61987dfe6346d9216f5f37b0e23aceb023b1d404c14ecdb0b705725b523",
+      "kind": "fm",
+      "model": "cbramod-pretrained",
+      "probes": "all",
+      "repo": "braindecode/cbramod-pretrained",
+      "revision": "f97752d786867c45e8da6a18c22d2ed542592b6e",
+      "role": "task",
+      "sha256": "c8e9966f67a524f689c2009e23d9d322f069aca87e0361f692c1368d8b03313a",
+      "stem": "ds004504",
+      "tag": "D-A"
+    },
+    {
+      "config": "configs/demo/ds004504.yaml",
+      "dataset_id": "ds004504",
+      "estimator_id": "fm:eegpt-pretrained@219dd7b2d1e2",
+      "file": "ds004504__eegpt-pretrained@219dd7b2d1e2.npz",
+      "fit_scope": "auto",
+      "key": "ds004504/fm_eegpt-pretrained@219dd7b2d1e2",
+      "key_sha256": "a0be118a7ceb4ae8ad063778896cf307140741cc52b40602bbc65f50f3694b72",
+      "kind": "fm",
+      "model": "eegpt-pretrained",
+      "probes": "all",
+      "repo": "braindecode/eegpt-pretrained",
+      "revision": "219dd7b2d1e294007ea88b0a4dfec73b90bd2b6e",
+      "role": "task",
+      "sha256": "f247379dafa6ae988f5ca34e0f043297527a80567f7442ffc1f1385f93d7786a",
+      "stem": "ds004504",
+      "tag": "D-A"
+    },
+    {
+      "config": "configs/demo/ds004504.yaml",
+      "dataset_id": "ds004504",
+      "estimator_id": "fm:labram-pretrained@c644177b77f7",
+      "file": "ds004504__labram-pretrained@c644177b77f7.npz",
+      "fit_scope": "auto",
+      "key": "ds004504/fm_labram-pretrained@c644177b77f7",
+      "key_sha256": "90e15f24cb67dfda99a3f831c0741529602b4d5b1bb485b3345ba6dfc47a24af",
+      "kind": "fm",
+      "model": "labram-pretrained",
+      "probes": "all",
+      "repo": "braindecode/labram-pretrained",
+      "revision": "c644177b77f70f46705897482d5e47f91bdcdc3a",
+      "role": "task",
+      "sha256": "0813205b4f7283e7a9e189f6146be07e0c9b4ace298431d9df8786656a1ebf13",
+      "stem": "ds004504",
+      "tag": "D-A"
+    },
+    {
+      "config": "configs/demo/ds004504.yaml",
+      "dataset_id": "ds004504",
+      "estimator_id": "fm:STEEGFormer-base@150c4156e07b",
+      "file": "ds004504__STEEGFormer-base@150c4156e07b.npz",
+      "fit_scope": "auto",
+      "key": "ds004504/fm_STEEGFormer-base@150c4156e07b",
+      "key_sha256": "fec94352748355f2128199f116128e486e9bda11f12056255e3adaf0073a52f4",
+      "kind": "fm",
+      "model": "STEEGFormer-base",
+      "probes": "all",
+      "repo": "braindecode/STEEGFormer-base",
+      "revision": "150c4156e07b31b095ac8c921cc7a744c94aead3",
+      "role": "task",
+      "sha256": "c5d4f79ddb3aa42322b07c65ea7fb5f3f4eeb8e4fbf22d5587daa18539a55835",
+      "stem": "ds004504",
+      "tag": "D-A"
+    },
+    {
+      "config": "configs/demo/ds004504.yaml",
+      "dataset_id": "ds004504",
+      "estimator_id": "fm:signal-jepa@d7ce10fd888f",
+      "file": "ds004504__signal-jepa@d7ce10fd888f.npz",
+      "fit_scope": "auto",
+      "key": "ds004504/fm_signal-jepa@d7ce10fd888f",
+      "key_sha256": "75595dc2b3fc5c449c2a5c2575af96672c8fe9d30d97797437ab3c60ce9eb479",
+      "kind": "fm",
+      "model": "signal-jepa",
+      "probes": "all",
+      "repo": "braindecode/signal-jepa",
+      "revision": "d7ce10fd888f1ea167bc587d8a9cc702c7ad9adb",
+      "role": "task",
+      "sha256": "61895a7153f0bdd1202490b2c9ee318a919d7714285742f9aafccafaccfad60b",
+      "stem": "ds004504",
+      "tag": "D-A"
+    },
+    {
+      "config": "configs/demo/ds004504.yaml",
+      "dataset_id": "ds004504",
+      "estimator_id": "fm:mirepnet-pretrained@34af751b8acb",
+      "file": "ds004504__mirepnet-pretrained@34af751b8acb.skipped.json",
+      "fit_scope": "auto",
+      "key": "ds004504/fm_mirepnet-pretrained@34af751b8acb",
+      "key_sha256": "78cbd74814e521a0a04e96cc663717cbe73e0c55c7f2ac7b34de20de6c5e432e",
+      "kind": "skipped",
+      "model": "mirepnet-pretrained",
+      "probes": "all",
+      "repo": "braindecode/mirepnet-pretrained",
+      "revision": "34af751b8acb937f30771c38d44c853bb011db79",
+      "role": "P7 only (SKIPPED, channel map)",
+      "sha256": "79a9f7f877f975b52debaecfea8b28f357cefcabd992f7dc02addca3d4d1a4d6",
+      "stem": "ds004504",
+      "tag": "D-A"
+    },
+    {
+      "config": "configs/demo/bnci2014_001.yaml",
+      "dataset_id": "BNCI2014_001",
+      "estimator_id": "ts-lr",
+      "file": null,
+      "fit_scope": "auto",
+      "key": "bnci2014_001/ts-lr",
+      "key_sha256": "c640fe0268dd17255eaaadfd10771bdc80920d72ca8b04820bf7a16c22fb2e9e",
+      "kind": "classical",
+      "model": null,
+      "probes": "all",
+      "repo": null,
+      "revision": null,
+      "role": "task",
+      "sha256": null,
+      "stem": "bnci2014_001",
+      "tag": "D-B"
+    },
+    {
+      "config": "configs/demo/bnci2014_001.yaml",
+      "dataset_id": "BNCI2014_001",
+      "estimator_id": "psd-lr",
+      "file": null,
+      "fit_scope": "auto",
+      "key": "bnci2014_001/psd-lr",
+      "key_sha256": "b55316bd89a1b18414ad5cf1290aec93395ef9ae9ae853d1de9e19f86a84033e",
+      "kind": "classical",
+      "model": null,
+      "probes": "all",
+      "repo": null,
+      "revision": null,
+      "role": "task",
+      "sha256": null,
+      "stem": "bnci2014_001",
+      "tag": "D-B"
+    },
+    {
+      "config": "configs/demo/bnci2014_001.yaml",
+      "dataset_id": "BNCI2014_001",
+      "estimator_id": "fm:cbramod-pretrained@f97752d78686",
+      "file": "BNCI2014_001__cbramod-pretrained@f97752d78686.npz",
+      "fit_scope": "auto",
+      "key": "bnci2014_001/fm_cbramod-pretrained@f97752d78686",
+      "key_sha256": "ac4b82b2dae7cf3ab6e771e421441c73ab328750915195e04a25019036a92c3e",
+      "kind": "fm",
+      "model": "cbramod-pretrained",
+      "probes": "all",
+      "repo": "braindecode/cbramod-pretrained",
+      "revision": "f97752d786867c45e8da6a18c22d2ed542592b6e",
+      "role": "task",
+      "sha256": "00f236658ce8858f18845d86d04bce4fd40f960cef91334780fcadacf6897403",
+      "stem": "bnci2014_001",
+      "tag": "D-B"
+    },
+    {
+      "config": "configs/demo/bnci2014_001.yaml",
+      "dataset_id": "BNCI2014_001",
+      "estimator_id": "fm:eegpt-pretrained@219dd7b2d1e2",
+      "file": "BNCI2014_001__eegpt-pretrained@219dd7b2d1e2.npz",
+      "fit_scope": "auto",
+      "key": "bnci2014_001/fm_eegpt-pretrained@219dd7b2d1e2",
+      "key_sha256": "7cdf290f9a5c721ac090de38cd03eaac4e199bf8b39637fbccd71b785669ce60",
+      "kind": "fm",
+      "model": "eegpt-pretrained",
+      "probes": "all",
+      "repo": "braindecode/eegpt-pretrained",
+      "revision": "219dd7b2d1e294007ea88b0a4dfec73b90bd2b6e",
+      "role": "task",
+      "sha256": "10bad4371d6ef9693ae300caed5e609eae0affc48b152d831e336d7e19f3dd61",
+      "stem": "bnci2014_001",
+      "tag": "D-B"
+    },
+    {
+      "config": "configs/demo/bnci2014_001.yaml",
+      "dataset_id": "BNCI2014_001",
+      "estimator_id": "fm:labram-pretrained@c644177b77f7",
+      "file": "BNCI2014_001__labram-pretrained@c644177b77f7.npz",
+      "fit_scope": "auto",
+      "key": "bnci2014_001/fm_labram-pretrained@c644177b77f7",
+      "key_sha256": "45d9e1197621f84d159d133c4ed157bcfa4cb7535e9b785c2e89928b6def5afd",
+      "kind": "fm",
+      "model": "labram-pretrained",
+      "probes": "all",
+      "repo": "braindecode/labram-pretrained",
+      "revision": "c644177b77f70f46705897482d5e47f91bdcdc3a",
+      "role": "task",
+      "sha256": "2990d8ac7aa6e6d3107594553f277d322124c20ea7700cbc07b727d49ddbcf88",
+      "stem": "bnci2014_001",
+      "tag": "D-B"
+    },
+    {
+      "config": "configs/demo/bnci2014_001.yaml",
+      "dataset_id": "BNCI2014_001",
+      "estimator_id": "fm:STEEGFormer-base@150c4156e07b",
+      "file": "BNCI2014_001__STEEGFormer-base@150c4156e07b.npz",
+      "fit_scope": "auto",
+      "key": "bnci2014_001/fm_STEEGFormer-base@150c4156e07b",
+      "key_sha256": "8dc5767e15209e6a7acafeaa0c5d0a5a1823623845c215375ed0b2942a04080d",
+      "kind": "fm",
+      "model": "STEEGFormer-base",
+      "probes": "all",
+      "repo": "braindecode/STEEGFormer-base",
+      "revision": "150c4156e07b31b095ac8c921cc7a744c94aead3",
+      "role": "task",
+      "sha256": "4de800c5ee021d000675f429f088d13aa1e1784dc28397f4adb55d0c41ebe725",
+      "stem": "bnci2014_001",
+      "tag": "D-B"
+    },
+    {
+      "config": "configs/demo/bnci2014_001.yaml",
+      "dataset_id": "BNCI2014_001",
+      "estimator_id": "fm:signal-jepa@d7ce10fd888f",
+      "file": "BNCI2014_001__signal-jepa@d7ce10fd888f.npz",
+      "fit_scope": "auto",
+      "key": "bnci2014_001/fm_signal-jepa@d7ce10fd888f",
+      "key_sha256": "7991bce0a36dc4365de6c98e28e5a5b49a05e27e89c2600e4f24f52cb0fd6a5d",
+      "kind": "fm",
+      "model": "signal-jepa",
+      "probes": "all",
+      "repo": "braindecode/signal-jepa",
+      "revision": "d7ce10fd888f1ea167bc587d8a9cc702c7ad9adb",
+      "role": "task",
+      "sha256": "2e1ab0bd0746a04a702a74aca02da4313a2e5129fcca516eb7e70fa231cb3e18",
+      "stem": "bnci2014_001",
+      "tag": "D-B"
+    },
+    {
+      "config": "configs/demo/bnci2014_001.yaml",
+      "dataset_id": "BNCI2014_001",
+      "estimator_id": "fm:mirepnet-pretrained@34af751b8acb",
+      "file": "BNCI2014_001__mirepnet-pretrained@34af751b8acb.skipped.json",
+      "fit_scope": "auto",
+      "key": "bnci2014_001/fm_mirepnet-pretrained@34af751b8acb",
+      "key_sha256": "03bda011c5baafdfda4327ca05033bae4fec0ad4afb1ded2206b25a27bcca2b9",
+      "kind": "skipped",
+      "model": "mirepnet-pretrained",
+      "probes": "all",
+      "repo": "braindecode/mirepnet-pretrained",
+      "revision": "34af751b8acb937f30771c38d44c853bb011db79",
+      "role": "P7 only (SKIPPED, channel map)",
+      "sha256": "3f21c384a36a220393eb0a86c7d82cc5c59a097317576ff3a26afbb49747252d",
+      "stem": "bnci2014_001",
+      "tag": "D-B"
+    },
+    {
+      "config": "configs/demo/bnci2014_001.yaml",
+      "dataset_id": "BNCI2014_001",
+      "estimator_id": "psd-lr",
+      "file": null,
+      "fit_scope": "pooled",
+      "key": "bnci2014_001/pooled-p3_psd-lr",
+      "key_sha256": "dd3d3238d71eb881a05e4686ab48c13b2d142b8b50e53dc42b673868c76146f1",
+      "kind": "pooled_classical",
+      "model": null,
+      "probes": [
+        "P3"
+      ],
+      "repo": null,
+      "revision": null,
+      "role": "pooled representation diagnostic (owner Q6)",
+      "sha256": null,
+      "stem": "bnci2014_001",
+      "tag": "D-B"
+    },
+    {
+      "config": "configs/demo/bnci2014_001.yaml",
+      "dataset_id": "BNCI2014_001",
+      "estimator_id": "fm:cbramod-pretrained@f97752d78686",
+      "file": "BNCI2014_001__cbramod-pretrained@f97752d78686.npz",
+      "fit_scope": "pooled",
+      "key": "bnci2014_001/pooled-p3_fm_cbramod-pretrained@f97752d78686",
+      "key_sha256": "f55067a96f73419ffc0d59c4dbb110549c2ee5ec9166bad00d3ddee30871fc88",
+      "kind": "pooled_fm",
+      "model": "cbramod-pretrained",
+      "probes": [
+        "P3"
+      ],
+      "repo": "braindecode/cbramod-pretrained",
+      "revision": "f97752d786867c45e8da6a18c22d2ed542592b6e",
+      "role": "pooled representation diagnostic (owner Q6)",
+      "sha256": "00f236658ce8858f18845d86d04bce4fd40f960cef91334780fcadacf6897403",
+      "stem": "bnci2014_001",
+      "tag": "D-B"
+    },
+    {
+      "config": "configs/demo/bnci2014_001.yaml",
+      "dataset_id": "BNCI2014_001",
+      "estimator_id": "fm:eegpt-pretrained@219dd7b2d1e2",
+      "file": "BNCI2014_001__eegpt-pretrained@219dd7b2d1e2.npz",
+      "fit_scope": "pooled",
+      "key": "bnci2014_001/pooled-p3_fm_eegpt-pretrained@219dd7b2d1e2",
+      "key_sha256": "430276a75139e84309164b41acc30e87b7cbb842127a0dc879b798d3178f48e2",
+      "kind": "pooled_fm",
+      "model": "eegpt-pretrained",
+      "probes": [
+        "P3"
+      ],
+      "repo": "braindecode/eegpt-pretrained",
+      "revision": "219dd7b2d1e294007ea88b0a4dfec73b90bd2b6e",
+      "role": "pooled representation diagnostic (owner Q6)",
+      "sha256": "10bad4371d6ef9693ae300caed5e609eae0affc48b152d831e336d7e19f3dd61",
+      "stem": "bnci2014_001",
+      "tag": "D-B"
+    },
+    {
+      "config": "configs/demo/bnci2014_001.yaml",
+      "dataset_id": "BNCI2014_001",
+      "estimator_id": "fm:labram-pretrained@c644177b77f7",
+      "file": "BNCI2014_001__labram-pretrained@c644177b77f7.npz",
+      "fit_scope": "pooled",
+      "key": "bnci2014_001/pooled-p3_fm_labram-pretrained@c644177b77f7",
+      "key_sha256": "cd7e21236442f4f7a57c5f9a70792bec46f26e13c62e82bd19f3f050df320646",
+      "kind": "pooled_fm",
+      "model": "labram-pretrained",
+      "probes": [
+        "P3"
+      ],
+      "repo": "braindecode/labram-pretrained",
+      "revision": "c644177b77f70f46705897482d5e47f91bdcdc3a",
+      "role": "pooled representation diagnostic (owner Q6)",
+      "sha256": "2990d8ac7aa6e6d3107594553f277d322124c20ea7700cbc07b727d49ddbcf88",
+      "stem": "bnci2014_001",
+      "tag": "D-B"
+    },
+    {
+      "config": "configs/demo/bnci2014_001.yaml",
+      "dataset_id": "BNCI2014_001",
+      "estimator_id": "fm:STEEGFormer-base@150c4156e07b",
+      "file": "BNCI2014_001__STEEGFormer-base@150c4156e07b.npz",
+      "fit_scope": "pooled",
+      "key": "bnci2014_001/pooled-p3_fm_STEEGFormer-base@150c4156e07b",
+      "key_sha256": "a3c340995ac03817a5cb67cb63d90bbd2594ade1f99911bca1398a2c9994e162",
+      "kind": "pooled_fm",
+      "model": "STEEGFormer-base",
+      "probes": [
+        "P3"
+      ],
+      "repo": "braindecode/STEEGFormer-base",
+      "revision": "150c4156e07b31b095ac8c921cc7a744c94aead3",
+      "role": "pooled representation diagnostic (owner Q6)",
+      "sha256": "4de800c5ee021d000675f429f088d13aa1e1784dc28397f4adb55d0c41ebe725",
+      "stem": "bnci2014_001",
+      "tag": "D-B"
+    },
+    {
+      "config": "configs/demo/bnci2014_001.yaml",
+      "dataset_id": "BNCI2014_001",
+      "estimator_id": "fm:signal-jepa@d7ce10fd888f",
+      "file": "BNCI2014_001__signal-jepa@d7ce10fd888f.npz",
+      "fit_scope": "pooled",
+      "key": "bnci2014_001/pooled-p3_fm_signal-jepa@d7ce10fd888f",
+      "key_sha256": "4d75ccd3bb5c40de75a6f43cd89a8900a8795489791d50a424faaaaed7390c52",
+      "kind": "pooled_fm",
+      "model": "signal-jepa",
+      "probes": [
+        "P3"
+      ],
+      "repo": "braindecode/signal-jepa",
+      "revision": "d7ce10fd888f1ea167bc587d8a9cc702c7ad9adb",
+      "role": "pooled representation diagnostic (owner Q6)",
+      "sha256": "2e1ab0bd0746a04a702a74aca02da4313a2e5129fcca516eb7e70fa231cb3e18",
+      "stem": "bnci2014_001",
+      "tag": "D-B"
+    },
+    {
+      "config": "configs/demo/lee2019_mi.yaml",
+      "dataset_id": "Lee2019_MI",
+      "estimator_id": "ts-lr",
+      "file": null,
+      "fit_scope": "auto",
+      "key": "lee2019_mi/ts-lr",
+      "key_sha256": "04b58f96dedc40d7bc97b5eb99a9f8844197f30ca89743626403a8a41c4a9ea9",
+      "kind": "classical",
+      "model": null,
+      "probes": "all",
+      "repo": null,
+      "revision": null,
+      "role": "task",
+      "sha256": null,
+      "stem": "lee2019_mi",
+      "tag": "D-C"
+    },
+    {
+      "config": "configs/demo/lee2019_mi.yaml",
+      "dataset_id": "Lee2019_MI",
+      "estimator_id": "psd-lr",
+      "file": null,
+      "fit_scope": "auto",
+      "key": "lee2019_mi/psd-lr",
+      "key_sha256": "2ae488a7569778cfc1c92f2c6fef0c0bdedc6390d740f6b0eeb8debaa98d765a",
+      "kind": "classical",
+      "model": null,
+      "probes": "all",
+      "repo": null,
+      "revision": null,
+      "role": "task",
+      "sha256": null,
+      "stem": "lee2019_mi",
+      "tag": "D-C"
+    },
+    {
+      "config": "configs/demo/lee2019_mi.yaml",
+      "dataset_id": "Lee2019_MI",
+      "estimator_id": "fm:cbramod-pretrained@f97752d78686",
+      "file": "Lee2019_MI__cbramod-pretrained@f97752d78686.npz",
+      "fit_scope": "auto",
+      "key": "lee2019_mi/fm_cbramod-pretrained@f97752d78686",
+      "key_sha256": "22f53ff7f1efe78f6ee1ded44a8df256cc39244c3d4f77796950ca6725232aa2",
+      "kind": "fm",
+      "model": "cbramod-pretrained",
+      "probes": "all",
+      "repo": "braindecode/cbramod-pretrained",
+      "revision": "f97752d786867c45e8da6a18c22d2ed542592b6e",
+      "role": "task",
+      "sha256": "980edc6e48fd31d0beb397ada0e49ba38c4a10f537d5e51e68847ed85a35b156",
+      "stem": "lee2019_mi",
+      "tag": "D-C"
+    },
+    {
+      "config": "configs/demo/lee2019_mi.yaml",
+      "dataset_id": "Lee2019_MI",
+      "estimator_id": "fm:eegpt-pretrained@219dd7b2d1e2",
+      "file": "Lee2019_MI__eegpt-pretrained@219dd7b2d1e2.npz",
+      "fit_scope": "auto",
+      "key": "lee2019_mi/fm_eegpt-pretrained@219dd7b2d1e2",
+      "key_sha256": "1d4e1b2592aa291dfef35fd0c9fa0f410369bc210079097ab8910d3b4658abd0",
+      "kind": "fm",
+      "model": "eegpt-pretrained",
+      "probes": "all",
+      "repo": "braindecode/eegpt-pretrained",
+      "revision": "219dd7b2d1e294007ea88b0a4dfec73b90bd2b6e",
+      "role": "task",
+      "sha256": "885bb2b2fab76216e56fb6d5d1942828d0eb024a97b28e2a00fe96321b6b68d2",
+      "stem": "lee2019_mi",
+      "tag": "D-C"
+    },
+    {
+      "config": "configs/demo/lee2019_mi.yaml",
+      "dataset_id": "Lee2019_MI",
+      "estimator_id": "fm:labram-pretrained@c644177b77f7",
+      "file": "Lee2019_MI__labram-pretrained@c644177b77f7.npz",
+      "fit_scope": "auto",
+      "key": "lee2019_mi/fm_labram-pretrained@c644177b77f7",
+      "key_sha256": "d63bfac4e455af157afabccc54857965c577a0664e17fa197f465671bc8983e8",
+      "kind": "fm",
+      "model": "labram-pretrained",
+      "probes": "all",
+      "repo": "braindecode/labram-pretrained",
+      "revision": "c644177b77f70f46705897482d5e47f91bdcdc3a",
+      "role": "task",
+      "sha256": "038470047f8a65d76c4ca258bb5d677003b09ca2a129f9c1f61cec46432fed3c",
+      "stem": "lee2019_mi",
+      "tag": "D-C"
+    },
+    {
+      "config": "configs/demo/lee2019_mi.yaml",
+      "dataset_id": "Lee2019_MI",
+      "estimator_id": "fm:STEEGFormer-base@150c4156e07b",
+      "file": "Lee2019_MI__STEEGFormer-base@150c4156e07b.npz",
+      "fit_scope": "auto",
+      "key": "lee2019_mi/fm_STEEGFormer-base@150c4156e07b",
+      "key_sha256": "1774b129bf1db52135645886206c85db820c9a66ab2aca8ee5542b8e84f408da",
+      "kind": "fm",
+      "model": "STEEGFormer-base",
+      "probes": "all",
+      "repo": "braindecode/STEEGFormer-base",
+      "revision": "150c4156e07b31b095ac8c921cc7a744c94aead3",
+      "role": "task",
+      "sha256": "bcfcd3d68e98e12e49f235cf986e3d825f09c4cbb0329cfb7f958483b2e06a6b",
+      "stem": "lee2019_mi",
+      "tag": "D-C"
+    },
+    {
+      "config": "configs/demo/lee2019_mi.yaml",
+      "dataset_id": "Lee2019_MI",
+      "estimator_id": "fm:signal-jepa@d7ce10fd888f",
+      "file": "Lee2019_MI__signal-jepa@d7ce10fd888f.npz",
+      "fit_scope": "auto",
+      "key": "lee2019_mi/fm_signal-jepa@d7ce10fd888f",
+      "key_sha256": "9702800386df874c9b6bc679a85fdf38d8c7f350e487e8f3cb5269563fe6a576",
+      "kind": "fm",
+      "model": "signal-jepa",
+      "probes": "all",
+      "repo": "braindecode/signal-jepa",
+      "revision": "d7ce10fd888f1ea167bc587d8a9cc702c7ad9adb",
+      "role": "task",
+      "sha256": "b91d21dcc1f60324599a3810c8f996e758ef68453d9145dceae2fbdce874cc06",
+      "stem": "lee2019_mi",
+      "tag": "D-C"
+    },
+    {
+      "config": "configs/demo/lee2019_mi.yaml",
+      "dataset_id": "Lee2019_MI",
+      "estimator_id": "fm:mirepnet-pretrained@34af751b8acb",
+      "file": "Lee2019_MI__mirepnet-pretrained@34af751b8acb.skipped.json",
+      "fit_scope": "auto",
+      "key": "lee2019_mi/fm_mirepnet-pretrained@34af751b8acb",
+      "key_sha256": "eeef1dddc5fe818656250c0cf25e265875403264a1d026e3ee22b03768a05ace",
+      "kind": "skipped",
+      "model": "mirepnet-pretrained",
+      "probes": "all",
+      "repo": "braindecode/mirepnet-pretrained",
+      "revision": "34af751b8acb937f30771c38d44c853bb011db79",
+      "role": "P7 only (SKIPPED, channel map)",
+      "sha256": "f83fd15127edd1f11aec8607d32333f6536b1094d403648cf70c7ca6922ab3f7",
+      "stem": "lee2019_mi",
+      "tag": "D-C"
+    },
+    {
+      "config": "configs/demo/lee2019_mi.yaml",
+      "dataset_id": "Lee2019_MI",
+      "estimator_id": "psd-lr",
+      "file": null,
+      "fit_scope": "pooled",
+      "key": "lee2019_mi/pooled-p3_psd-lr",
+      "key_sha256": "50c2a6eb31b66897c316311c398ec6a57e6c76f3206a9c1e00452a548ab7683b",
+      "kind": "pooled_classical",
+      "model": null,
+      "probes": [
+        "P3"
+      ],
+      "repo": null,
+      "revision": null,
+      "role": "pooled representation diagnostic (owner Q6)",
+      "sha256": null,
+      "stem": "lee2019_mi",
+      "tag": "D-C"
+    },
+    {
+      "config": "configs/demo/lee2019_mi.yaml",
+      "dataset_id": "Lee2019_MI",
+      "estimator_id": "fm:cbramod-pretrained@f97752d78686",
+      "file": "Lee2019_MI__cbramod-pretrained@f97752d78686.npz",
+      "fit_scope": "pooled",
+      "key": "lee2019_mi/pooled-p3_fm_cbramod-pretrained@f97752d78686",
+      "key_sha256": "540d3596c8d0fd5a68d1ef5d29317a873b01d2651ea0c808bd9052a1f1feeabd",
+      "kind": "pooled_fm",
+      "model": "cbramod-pretrained",
+      "probes": [
+        "P3"
+      ],
+      "repo": "braindecode/cbramod-pretrained",
+      "revision": "f97752d786867c45e8da6a18c22d2ed542592b6e",
+      "role": "pooled representation diagnostic (owner Q6)",
+      "sha256": "980edc6e48fd31d0beb397ada0e49ba38c4a10f537d5e51e68847ed85a35b156",
+      "stem": "lee2019_mi",
+      "tag": "D-C"
+    },
+    {
+      "config": "configs/demo/lee2019_mi.yaml",
+      "dataset_id": "Lee2019_MI",
+      "estimator_id": "fm:eegpt-pretrained@219dd7b2d1e2",
+      "file": "Lee2019_MI__eegpt-pretrained@219dd7b2d1e2.npz",
+      "fit_scope": "pooled",
+      "key": "lee2019_mi/pooled-p3_fm_eegpt-pretrained@219dd7b2d1e2",
+      "key_sha256": "e5c61acc24523681cbb6cda2c05b4dabc564e57dad418707c517dbf08d27c019",
+      "kind": "pooled_fm",
+      "model": "eegpt-pretrained",
+      "probes": [
+        "P3"
+      ],
+      "repo": "braindecode/eegpt-pretrained",
+      "revision": "219dd7b2d1e294007ea88b0a4dfec73b90bd2b6e",
+      "role": "pooled representation diagnostic (owner Q6)",
+      "sha256": "885bb2b2fab76216e56fb6d5d1942828d0eb024a97b28e2a00fe96321b6b68d2",
+      "stem": "lee2019_mi",
+      "tag": "D-C"
+    },
+    {
+      "config": "configs/demo/lee2019_mi.yaml",
+      "dataset_id": "Lee2019_MI",
+      "estimator_id": "fm:labram-pretrained@c644177b77f7",
+      "file": "Lee2019_MI__labram-pretrained@c644177b77f7.npz",
+      "fit_scope": "pooled",
+      "key": "lee2019_mi/pooled-p3_fm_labram-pretrained@c644177b77f7",
+      "key_sha256": "a98ed8af521c20ec7cede82812c0459800e0c6c60effc340b9a8ce1e9378e30e",
+      "kind": "pooled_fm",
+      "model": "labram-pretrained",
+      "probes": [
+        "P3"
+      ],
+      "repo": "braindecode/labram-pretrained",
+      "revision": "c644177b77f70f46705897482d5e47f91bdcdc3a",
+      "role": "pooled representation diagnostic (owner Q6)",
+      "sha256": "038470047f8a65d76c4ca258bb5d677003b09ca2a129f9c1f61cec46432fed3c",
+      "stem": "lee2019_mi",
+      "tag": "D-C"
+    },
+    {
+      "config": "configs/demo/lee2019_mi.yaml",
+      "dataset_id": "Lee2019_MI",
+      "estimator_id": "fm:STEEGFormer-base@150c4156e07b",
+      "file": "Lee2019_MI__STEEGFormer-base@150c4156e07b.npz",
+      "fit_scope": "pooled",
+      "key": "lee2019_mi/pooled-p3_fm_STEEGFormer-base@150c4156e07b",
+      "key_sha256": "cae0a1f90ebe8b8c9707a6cecf6ff6b648fe83c51c92e7cb07a31868f458de59",
+      "kind": "pooled_fm",
+      "model": "STEEGFormer-base",
+      "probes": [
+        "P3"
+      ],
+      "repo": "braindecode/STEEGFormer-base",
+      "revision": "150c4156e07b31b095ac8c921cc7a744c94aead3",
+      "role": "pooled representation diagnostic (owner Q6)",
+      "sha256": "bcfcd3d68e98e12e49f235cf986e3d825f09c4cbb0329cfb7f958483b2e06a6b",
+      "stem": "lee2019_mi",
+      "tag": "D-C"
+    },
+    {
+      "config": "configs/demo/lee2019_mi.yaml",
+      "dataset_id": "Lee2019_MI",
+      "estimator_id": "fm:signal-jepa@d7ce10fd888f",
+      "file": "Lee2019_MI__signal-jepa@d7ce10fd888f.npz",
+      "fit_scope": "pooled",
+      "key": "lee2019_mi/pooled-p3_fm_signal-jepa@d7ce10fd888f",
+      "key_sha256": "ca23459ceb5e51427fc8e13008418447abfa45bfa45c3d141124ea2ba38314cf",
+      "kind": "pooled_fm",
+      "model": "signal-jepa",
+      "probes": [
+        "P3"
+      ],
+      "repo": "braindecode/signal-jepa",
+      "revision": "d7ce10fd888f1ea167bc587d8a9cc702c7ad9adb",
+      "role": "pooled representation diagnostic (owner Q6)",
+      "sha256": "b91d21dcc1f60324599a3810c8f996e758ef68453d9145dceae2fbdce874cc06",
+      "stem": "lee2019_mi",
+      "tag": "D-C"
+    }
+  ],
+  "v1_reports": {
+    "bnci2014_001/psd-lr": "7ff353e591397512e45380c28dbaae7c62f627dde55b2e14d672cd5af0815eaf",
+    "bnci2014_001/ts-lr": "1a91e1fa4d3be129f0961a8e99bd33ac1403f40d110094adbeaaa9c539257753",
+    "ds004504/psd-lr": "3a7d93d08f7e973baefd790b76f7d41ae83fa22c133f7f3beb8f517a48fb1a69",
+    "ds004504/ts-lr": "60185418129f165a397fc73ad613bb8bd4071f58e42eef00a8ffad5485e25c90",
+    "lee2019_mi/psd-lr": "2333b6b21a75590dc16cb80e4c2249ad696f702a8907ba7fcd75b745a0f13dc8",
+    "lee2019_mi/ts-lr": "e0f8c02ce067e139291b694e72e484a562d164996b70410addce5429e4025307"
+  }
+}

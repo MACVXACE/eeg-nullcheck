@@ -1,0 +1,603 @@
+{
+  "commit_sha": "150c4156e07b31b095ac8c921cc7a744c94aead3",
+  "fetched_utc": "2026-12-20T15:57:15Z",
+  "model": "STEEGFormer-base",
+  "p7": {
+    "BNCI2014_001": {
+      "metrics": {
+        "card": {
+          "base_chain": [],
+          "base_model": [],
+          "commit_sha": "150c4156e07b31b095ac8c921cc7a744c94aead3",
+          "datasets": [
+            "nm000245",
+            "nm000172",
+            "nm000139",
+            "nm000135",
+            "nm000137",
+            "Won2022",
+            "nm000129",
+            "nm000339",
+            "nm000238",
+            "SEED-V"
+          ],
+          "fetched_utc": "2026-12-20T15:57:15Z",
+          "frontmatter_keys": [
+            "library_name",
+            "tags",
+            "license",
+            "datasets"
+          ],
+          "incomplete_list": false,
+          "nonrelease_terms": [
+            [
+              "private:KU-Leuven-in-house-EEG",
+              "not released"
+            ],
+            [
+              "private:KU-Leuven-in-house-EEG",
+              "in-house"
+            ]
+          ],
+          "notes": [
+            "MAE self-supervised pre-training, 288 epochs (release note). MAE pre-training corpus of App. E.2 (pp. 25-26), '11 public datasets' + an in-house set, as the paper lists them: 1) EEG-MI-BCI (Cho et al., 2017) -> Cho2017; 2) HGD (Schirrmeister et al., 2017) -> Schirrmeister2017; 3) BCI-Comp-IV2a (Tangermann et al., 2012) -> BNCI2014_001 (official training session only; the official test session was the validation split, E.4 p.26); 4) BCI-Comp-IV2b (Tangermann et al., 2012) -> BNCI2014_004; 5) Large-MI-Classic and 6) Large-MI-5F (both Kaya et al., 2018) -> Kaya2018 (one dataset, two paradigm subsets); 7) P300 (Won et al., 2022: P300 speller + RSVP) -> Won2022; 8) SSVEP (Liu et al., 2020 = BETA) -> Liu2020BETA; 9) Online MI BCI Classification (Stieger et al., 2021) -> Stieger2021; 10) KUL Auditory Decoding Dataset (Bollens et al., 2023 = SparrKULee) -> SparrKULee; 11) SEED-V (Liu et al., 2022) -> SEED-V; plus in-house EEG recorded in the authors' lab (multiple paradigms, e.g. MI and SSVEP) -> private:KU-Leuven-in-house-EEG. Preprocessing: notch, 0.1-64 Hz band-pass, 128 Hz, per-channel z-score (E.3). Windows: 6 s / 0.5 s hop for continuous sets, 6 s / 2.5 s hop for the three large MI sets, 2 s / 0.125 s hop for SSVEP (E.4). Validation: BCI-Comp-IV2a official test set; 20% held out for every other set; >8M overlapping segments overall.",
+            "Sources: Yang et al., ICLR 2026, https://openreview.net/forum?id=5Xwm8e6vbh; PDF via Wayback snapshot http://web.archive.org/web/20260609032700/https://openreview.net/pdf?id=5Xwm8e6vbh App. E.2, p.25; https://github.com/LiuyinYang1101/STEEGFormer/releases/tag/ST-EEGFormer-base (release body)."
+          ],
+          "readme_sha256": "55dcbd852bdd8d1076cf78df1af8a274f23e23a9d8facdc8383c0280cefe8c26",
+          "repo": "braindecode/STEEGFormer-base",
+          "rows": [
+            {
+              "description": "EEG-MI-BCI: Cho et al. 2017, EEG datasets for motor imagery BCI (52 subjects, 64 ch, left/right-hand MI; GigaDB 100295); MOABB Cho2017",
+              "id": "nm000245",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "High Gamma Dataset (HGD), Schirrmeister et al. 2017 (20 subjects, 128 ch, executed movements); MOABB Schirrmeister2017",
+              "id": "nm000172",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "BCI Competition IV dataset 2a (9 subjects, 22 ch, 4-class MI); MOABB BNCI2014_001",
+              "id": "nm000139",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "BCI Competition IV dataset 2b (9 subjects, 3 ch, 2-class MI); MOABB BNCI2014_004",
+              "id": "nm000135",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Kaya et al. 2018, A large electroencephalographic motor imagery dataset for EEG BCIs (Sci. Data 5:180211; Figshare collection 3917698). Paper uses two subsets, 'Large-MI-Classic' and 'Large-MI-5F'. MOABB Kaya2018 (moabb>=1.7.2) loads only the 17 CLA files, not the 5F (or HaLT) files (NEMAR nm000137 holds a subset of it)",
+              "id": "Kaya2018",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": [
+                "nm000137"
+              ]
+            },
+            {
+              "description": "Won et al. 2022, EEG dataset for RSVP and P300 speller BCIs (Sci. Data 9:388; 55 participants P300 speller, 50 RSVP; Figshare collection 5769449); not in MOABB",
+              "id": "Won2022",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "BETA: large benchmark database toward SSVEP-BCI application, Liu et al. 2020 (70 subjects, 40 targets); MOABB Liu2020BETA",
+              "id": "nm000129",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Stieger et al. 2021, continuous sensorimotor-rhythm BCI learning in a large population (62 subjects, ~600 h, 62 ch; Figshare 13123148); MOABB Stieger2021",
+              "id": "nm000339",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "SparrKULee: speech-evoked auditory response repository of KU Leuven (Bollens et al. 2023; 85 participants, 64 ch BioSemi); called 'KUL Auditory Decoding Dataset' in the paper (NEMAR nm000238 holds a subset of it)",
+              "id": "SparrKULee",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": [
+                "nm000238"
+              ]
+            },
+            {
+              "description": "SEED-V emotion EEG dataset (Liu et al. 2022; 16 subjects x 3 sessions, 62 ch, five emotions)",
+              "id": "SEED-V",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "In-house EEG recorded in the authors' lab (KU Leuven Laboratory for Neuro- & Psychophysiology), multiple paradigms (e.g. MI and SSVEP) and diverse montages; not released, not itemised",
+              "id": "private:KU-Leuven-in-house-EEG",
+              "is_private": true,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            }
+          ],
+          "source": "live",
+          "tags": [
+            "braindecode",
+            "STEEGFormer",
+            "eeg",
+            "foundation-model"
+          ],
+          "training_section": true,
+          "unresolved_base": [],
+          "weights": [
+            "model.safetensors",
+            "pytorch_model.bin"
+          ]
+        },
+        "non_claims": [
+          "P7 GREEN means the target dataset is not in this model card's declared training data. It does not mean these weights never saw it: a dataset missing from a card is not proof of absence.",
+          "P7 RED means the card declares the target dataset, or a corpus containing it, in the data that shaped these weights. It does not show that a downstream score is invalid, and it does not name or score any paper.",
+          "P7 reads only the card's `datasets:` list and its braindecode training-data table. Subject-, session- and validation-level notes are printed verbatim and never change the verdict."
+        ],
+        "outside_mentions": [],
+        "schema": "nullcheck-p7/1",
+        "target": "BNCI2014_001",
+        "target_ids": [
+          "bnci2014_001",
+          "nm000139"
+        ],
+        "target_same_cohort_ids": [],
+        "triggers": [
+          {
+            "detail": "`nm000139` (datasets:; table row, stage pretraining)",
+            "rule": "R1"
+          },
+          {
+            "detail": "private row `private:KU-Leuven-in-house-EEG`",
+            "rule": "A2"
+          },
+          {
+            "detail": "row `private:KU-Leuven-in-house-EEG` description says 'not released'",
+            "rule": "A3"
+          },
+          {
+            "detail": "row `private:KU-Leuven-in-house-EEG` description says 'in-house'",
+            "rule": "A3"
+          }
+        ]
+      },
+      "n_convergence_warnings": 0,
+      "notes": [
+        "braindecode/STEEGFormer-base: MAE self-supervised pre-training, 288 epochs (release note). MAE pre-training corpus of App. E.2 (pp. 25-26), '11 public datasets' + an in-house set, as the paper lists them: 1) EEG-MI-BCI (Cho et al., 2017) -> Cho2017; 2) HGD (Schirrmeister et al., 2017) -> Schirrmeister2017; 3) BCI-Comp-IV2a (Tangermann et al., 2012) -> BNCI2014_001 (official training session only; the official test session was the validation split, E.4 p.26); 4) BCI-Comp-IV2b (Tangermann et al., 2012) -> BNCI2014_004; 5) Large-MI-Classic and 6) Large-MI-5F (both Kaya et al., 2018) -> Kaya2018 (one dataset, two paradigm subsets); 7) P300 (Won et al., 2022: P300 speller + RSVP) -> Won2022; 8) SSVEP (Liu et al., 2020 = BETA) -> Liu2020BETA; 9) Online MI BCI Classification (Stieger et al., 2021) -> Stieger2021; 10) KUL Auditory Decoding Dataset (Bollens et al., 2023 = SparrKULee) -> SparrKULee; 11) SEED-V (Liu et al., 2022) -> SEED-V; plus in-house EEG recorded in the authors' lab (multiple paradigms, e.g. MI and SSVEP) -> private:KU-Leuven-in-house-EEG. Preprocessing: notch, 0.1-64 Hz band-pass, 128 Hz, per-channel z-score (E.3). Windows: 6 s / 0.5 s hop for continuous sets, 6 s / 2.5 s hop for the three large MI sets, 2 s / 0.125 s hop for SSVEP (E.4). Validation: BCI-Comp-IV2a official test set; 20% held out for every other set; >8M overlapping segments overall.",
+        "braindecode/STEEGFormer-base: Sources: Yang et al., ICLR 2026, https://openreview.net/forum?id=5Xwm8e6vbh; PDF via Wayback snapshot http://web.archive.org/web/20260609032700/https://openreview.net/pdf?id=5Xwm8e6vbh App. E.2, p.25; https://github.com/LiuyinYang1101/STEEGFormer/releases/tag/ST-EEGFormer-base (release body)."
+      ],
+      "null": [],
+      "probe": "P7",
+      "runtime_s": 0.0004030840063933283,
+      "verdict": {
+        "reason": "BNCI2014_001 is declared in this model's training data: `nm000139` (datasets:; table row, stage pretraining)",
+        "state": "RED"
+      }
+    },
+    "Lee2019_MI": {
+      "metrics": {
+        "card": {
+          "base_chain": [],
+          "base_model": [],
+          "commit_sha": "150c4156e07b31b095ac8c921cc7a744c94aead3",
+          "datasets": [
+            "nm000245",
+            "nm000172",
+            "nm000139",
+            "nm000135",
+            "nm000137",
+            "Won2022",
+            "nm000129",
+            "nm000339",
+            "nm000238",
+            "SEED-V"
+          ],
+          "fetched_utc": "2026-12-20T15:57:15Z",
+          "frontmatter_keys": [
+            "library_name",
+            "tags",
+            "license",
+            "datasets"
+          ],
+          "incomplete_list": false,
+          "nonrelease_terms": [
+            [
+              "private:KU-Leuven-in-house-EEG",
+              "not released"
+            ],
+            [
+              "private:KU-Leuven-in-house-EEG",
+              "in-house"
+            ]
+          ],
+          "notes": [
+            "MAE self-supervised pre-training, 288 epochs (release note). MAE pre-training corpus of App. E.2 (pp. 25-26), '11 public datasets' + an in-house set, as the paper lists them: 1) EEG-MI-BCI (Cho et al., 2017) -> Cho2017; 2) HGD (Schirrmeister et al., 2017) -> Schirrmeister2017; 3) BCI-Comp-IV2a (Tangermann et al., 2012) -> BNCI2014_001 (official training session only; the official test session was the validation split, E.4 p.26); 4) BCI-Comp-IV2b (Tangermann et al., 2012) -> BNCI2014_004; 5) Large-MI-Classic and 6) Large-MI-5F (both Kaya et al., 2018) -> Kaya2018 (one dataset, two paradigm subsets); 7) P300 (Won et al., 2022: P300 speller + RSVP) -> Won2022; 8) SSVEP (Liu et al., 2020 = BETA) -> Liu2020BETA; 9) Online MI BCI Classification (Stieger et al., 2021) -> Stieger2021; 10) KUL Auditory Decoding Dataset (Bollens et al., 2023 = SparrKULee) -> SparrKULee; 11) SEED-V (Liu et al., 2022) -> SEED-V; plus in-house EEG recorded in the authors' lab (multiple paradigms, e.g. MI and SSVEP) -> private:KU-Leuven-in-house-EEG. Preprocessing: notch, 0.1-64 Hz band-pass, 128 Hz, per-channel z-score (E.3). Windows: 6 s / 0.5 s hop for continuous sets, 6 s / 2.5 s hop for the three large MI sets, 2 s / 0.125 s hop for SSVEP (E.4). Validation: BCI-Comp-IV2a official test set; 20% held out for every other set; >8M overlapping segments overall.",
+            "Sources: Yang et al., ICLR 2026, https://openreview.net/forum?id=5Xwm8e6vbh; PDF via Wayback snapshot http://web.archive.org/web/20260609032700/https://openreview.net/pdf?id=5Xwm8e6vbh App. E.2, p.25; https://github.com/LiuyinYang1101/STEEGFormer/releases/tag/ST-EEGFormer-base (release body)."
+          ],
+          "readme_sha256": "55dcbd852bdd8d1076cf78df1af8a274f23e23a9d8facdc8383c0280cefe8c26",
+          "repo": "braindecode/STEEGFormer-base",
+          "rows": [
+            {
+              "description": "EEG-MI-BCI: Cho et al. 2017, EEG datasets for motor imagery BCI (52 subjects, 64 ch, left/right-hand MI; GigaDB 100295); MOABB Cho2017",
+              "id": "nm000245",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "High Gamma Dataset (HGD), Schirrmeister et al. 2017 (20 subjects, 128 ch, executed movements); MOABB Schirrmeister2017",
+              "id": "nm000172",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "BCI Competition IV dataset 2a (9 subjects, 22 ch, 4-class MI); MOABB BNCI2014_001",
+              "id": "nm000139",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "BCI Competition IV dataset 2b (9 subjects, 3 ch, 2-class MI); MOABB BNCI2014_004",
+              "id": "nm000135",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Kaya et al. 2018, A large electroencephalographic motor imagery dataset for EEG BCIs (Sci. Data 5:180211; Figshare collection 3917698). Paper uses two subsets, 'Large-MI-Classic' and 'Large-MI-5F'. MOABB Kaya2018 (moabb>=1.7.2) loads only the 17 CLA files, not the 5F (or HaLT) files (NEMAR nm000137 holds a subset of it)",
+              "id": "Kaya2018",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": [
+                "nm000137"
+              ]
+            },
+            {
+              "description": "Won et al. 2022, EEG dataset for RSVP and P300 speller BCIs (Sci. Data 9:388; 55 participants P300 speller, 50 RSVP; Figshare collection 5769449); not in MOABB",
+              "id": "Won2022",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "BETA: large benchmark database toward SSVEP-BCI application, Liu et al. 2020 (70 subjects, 40 targets); MOABB Liu2020BETA",
+              "id": "nm000129",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Stieger et al. 2021, continuous sensorimotor-rhythm BCI learning in a large population (62 subjects, ~600 h, 62 ch; Figshare 13123148); MOABB Stieger2021",
+              "id": "nm000339",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "SparrKULee: speech-evoked auditory response repository of KU Leuven (Bollens et al. 2023; 85 participants, 64 ch BioSemi); called 'KUL Auditory Decoding Dataset' in the paper (NEMAR nm000238 holds a subset of it)",
+              "id": "SparrKULee",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": [
+                "nm000238"
+              ]
+            },
+            {
+              "description": "SEED-V emotion EEG dataset (Liu et al. 2022; 16 subjects x 3 sessions, 62 ch, five emotions)",
+              "id": "SEED-V",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "In-house EEG recorded in the authors' lab (KU Leuven Laboratory for Neuro- & Psychophysiology), multiple paradigms (e.g. MI and SSVEP) and diverse montages; not released, not itemised",
+              "id": "private:KU-Leuven-in-house-EEG",
+              "is_private": true,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            }
+          ],
+          "source": "live",
+          "tags": [
+            "braindecode",
+            "STEEGFormer",
+            "eeg",
+            "foundation-model"
+          ],
+          "training_section": true,
+          "unresolved_base": [],
+          "weights": [
+            "model.safetensors",
+            "pytorch_model.bin"
+          ]
+        },
+        "non_claims": [
+          "P7 GREEN means the target dataset is not in this model card's declared training data. It does not mean these weights never saw it: a dataset missing from a card is not proof of absence.",
+          "P7 RED means the card declares the target dataset, or a corpus containing it, in the data that shaped these weights. It does not show that a downstream score is invalid, and it does not name or score any paper.",
+          "P7 reads only the card's `datasets:` list and its braindecode training-data table. Subject-, session- and validation-level notes are printed verbatim and never change the verdict."
+        ],
+        "outside_mentions": [],
+        "schema": "nullcheck-p7/1",
+        "target": "Lee2019_MI",
+        "target_ids": [
+          "lee2019_mi",
+          "nm000338"
+        ],
+        "target_same_cohort_ids": [
+          "lee2019_erp",
+          "lee2019_ssvep",
+          "nm000273",
+          "nm000323"
+        ],
+        "triggers": [
+          {
+            "detail": "private row `private:KU-Leuven-in-house-EEG`",
+            "rule": "A2"
+          },
+          {
+            "detail": "row `private:KU-Leuven-in-house-EEG` description says 'not released'",
+            "rule": "A3"
+          },
+          {
+            "detail": "row `private:KU-Leuven-in-house-EEG` description says 'in-house'",
+            "rule": "A3"
+          }
+        ]
+      },
+      "n_convergence_warnings": 0,
+      "notes": [
+        "braindecode/STEEGFormer-base: MAE self-supervised pre-training, 288 epochs (release note). MAE pre-training corpus of App. E.2 (pp. 25-26), '11 public datasets' + an in-house set, as the paper lists them: 1) EEG-MI-BCI (Cho et al., 2017) -> Cho2017; 2) HGD (Schirrmeister et al., 2017) -> Schirrmeister2017; 3) BCI-Comp-IV2a (Tangermann et al., 2012) -> BNCI2014_001 (official training session only; the official test session was the validation split, E.4 p.26); 4) BCI-Comp-IV2b (Tangermann et al., 2012) -> BNCI2014_004; 5) Large-MI-Classic and 6) Large-MI-5F (both Kaya et al., 2018) -> Kaya2018 (one dataset, two paradigm subsets); 7) P300 (Won et al., 2022: P300 speller + RSVP) -> Won2022; 8) SSVEP (Liu et al., 2020 = BETA) -> Liu2020BETA; 9) Online MI BCI Classification (Stieger et al., 2021) -> Stieger2021; 10) KUL Auditory Decoding Dataset (Bollens et al., 2023 = SparrKULee) -> SparrKULee; 11) SEED-V (Liu et al., 2022) -> SEED-V; plus in-house EEG recorded in the authors' lab (multiple paradigms, e.g. MI and SSVEP) -> private:KU-Leuven-in-house-EEG. Preprocessing: notch, 0.1-64 Hz band-pass, 128 Hz, per-channel z-score (E.3). Windows: 6 s / 0.5 s hop for continuous sets, 6 s / 2.5 s hop for the three large MI sets, 2 s / 0.125 s hop for SSVEP (E.4). Validation: BCI-Comp-IV2a official test set; 20% held out for every other set; >8M overlapping segments overall.",
+        "braindecode/STEEGFormer-base: Sources: Yang et al., ICLR 2026, https://openreview.net/forum?id=5Xwm8e6vbh; PDF via Wayback snapshot http://web.archive.org/web/20260609032700/https://openreview.net/pdf?id=5Xwm8e6vbh App. E.2, p.25; https://github.com/LiuyinYang1101/STEEGFormer/releases/tag/ST-EEGFormer-base (release body)."
+      ],
+      "null": [],
+      "probe": "P7",
+      "runtime_s": 0.0007742500165477395,
+      "verdict": {
+        "reason": "the declared training data is incomplete or unverifiable: A2, A3",
+        "state": "AMBER"
+      }
+    },
+    "ds004504": {
+      "metrics": {
+        "card": {
+          "base_chain": [],
+          "base_model": [],
+          "commit_sha": "150c4156e07b31b095ac8c921cc7a744c94aead3",
+          "datasets": [
+            "nm000245",
+            "nm000172",
+            "nm000139",
+            "nm000135",
+            "nm000137",
+            "Won2022",
+            "nm000129",
+            "nm000339",
+            "nm000238",
+            "SEED-V"
+          ],
+          "fetched_utc": "2026-12-20T15:57:15Z",
+          "frontmatter_keys": [
+            "library_name",
+            "tags",
+            "license",
+            "datasets"
+          ],
+          "incomplete_list": false,
+          "nonrelease_terms": [
+            [
+              "private:KU-Leuven-in-house-EEG",
+              "not released"
+            ],
+            [
+              "private:KU-Leuven-in-house-EEG",
+              "in-house"
+            ]
+          ],
+          "notes": [
+            "MAE self-supervised pre-training, 288 epochs (release note). MAE pre-training corpus of App. E.2 (pp. 25-26), '11 public datasets' + an in-house set, as the paper lists them: 1) EEG-MI-BCI (Cho et al., 2017) -> Cho2017; 2) HGD (Schirrmeister et al., 2017) -> Schirrmeister2017; 3) BCI-Comp-IV2a (Tangermann et al., 2012) -> BNCI2014_001 (official training session only; the official test session was the validation split, E.4 p.26); 4) BCI-Comp-IV2b (Tangermann et al., 2012) -> BNCI2014_004; 5) Large-MI-Classic and 6) Large-MI-5F (both Kaya et al., 2018) -> Kaya2018 (one dataset, two paradigm subsets); 7) P300 (Won et al., 2022: P300 speller + RSVP) -> Won2022; 8) SSVEP (Liu et al., 2020 = BETA) -> Liu2020BETA; 9) Online MI BCI Classification (Stieger et al., 2021) -> Stieger2021; 10) KUL Auditory Decoding Dataset (Bollens et al., 2023 = SparrKULee) -> SparrKULee; 11) SEED-V (Liu et al., 2022) -> SEED-V; plus in-house EEG recorded in the authors' lab (multiple paradigms, e.g. MI and SSVEP) -> private:KU-Leuven-in-house-EEG. Preprocessing: notch, 0.1-64 Hz band-pass, 128 Hz, per-channel z-score (E.3). Windows: 6 s / 0.5 s hop for continuous sets, 6 s / 2.5 s hop for the three large MI sets, 2 s / 0.125 s hop for SSVEP (E.4). Validation: BCI-Comp-IV2a official test set; 20% held out for every other set; >8M overlapping segments overall.",
+            "Sources: Yang et al., ICLR 2026, https://openreview.net/forum?id=5Xwm8e6vbh; PDF via Wayback snapshot http://web.archive.org/web/20260609032700/https://openreview.net/pdf?id=5Xwm8e6vbh App. E.2, p.25; https://github.com/LiuyinYang1101/STEEGFormer/releases/tag/ST-EEGFormer-base (release body)."
+          ],
+          "readme_sha256": "55dcbd852bdd8d1076cf78df1af8a274f23e23a9d8facdc8383c0280cefe8c26",
+          "repo": "braindecode/STEEGFormer-base",
+          "rows": [
+            {
+              "description": "EEG-MI-BCI: Cho et al. 2017, EEG datasets for motor imagery BCI (52 subjects, 64 ch, left/right-hand MI; GigaDB 100295); MOABB Cho2017",
+              "id": "nm000245",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "High Gamma Dataset (HGD), Schirrmeister et al. 2017 (20 subjects, 128 ch, executed movements); MOABB Schirrmeister2017",
+              "id": "nm000172",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "BCI Competition IV dataset 2a (9 subjects, 22 ch, 4-class MI); MOABB BNCI2014_001",
+              "id": "nm000139",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "BCI Competition IV dataset 2b (9 subjects, 3 ch, 2-class MI); MOABB BNCI2014_004",
+              "id": "nm000135",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Kaya et al. 2018, A large electroencephalographic motor imagery dataset for EEG BCIs (Sci. Data 5:180211; Figshare collection 3917698). Paper uses two subsets, 'Large-MI-Classic' and 'Large-MI-5F'. MOABB Kaya2018 (moabb>=1.7.2) loads only the 17 CLA files, not the 5F (or HaLT) files (NEMAR nm000137 holds a subset of it)",
+              "id": "Kaya2018",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": [
+                "nm000137"
+              ]
+            },
+            {
+              "description": "Won et al. 2022, EEG dataset for RSVP and P300 speller BCIs (Sci. Data 9:388; 55 participants P300 speller, 50 RSVP; Figshare collection 5769449); not in MOABB",
+              "id": "Won2022",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "BETA: large benchmark database toward SSVEP-BCI application, Liu et al. 2020 (70 subjects, 40 targets); MOABB Liu2020BETA",
+              "id": "nm000129",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Stieger et al. 2021, continuous sensorimotor-rhythm BCI learning in a large population (62 subjects, ~600 h, 62 ch; Figshare 13123148); MOABB Stieger2021",
+              "id": "nm000339",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "SparrKULee: speech-evoked auditory response repository of KU Leuven (Bollens et al. 2023; 85 participants, 64 ch BioSemi); called 'KUL Auditory Decoding Dataset' in the paper (NEMAR nm000238 holds a subset of it)",
+              "id": "SparrKULee",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": [
+                "nm000238"
+              ]
+            },
+            {
+              "description": "SEED-V emotion EEG dataset (Liu et al. 2022; 16 subjects x 3 sessions, 62 ch, five emotions)",
+              "id": "SEED-V",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "In-house EEG recorded in the authors' lab (KU Leuven Laboratory for Neuro- & Psychophysiology), multiple paradigms (e.g. MI and SSVEP) and diverse montages; not released, not itemised",
+              "id": "private:KU-Leuven-in-house-EEG",
+              "is_private": true,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            }
+          ],
+          "source": "live",
+          "tags": [
+            "braindecode",
+            "STEEGFormer",
+            "eeg",
+            "foundation-model"
+          ],
+          "training_section": true,
+          "unresolved_base": [],
+          "weights": [
+            "model.safetensors",
+            "pytorch_model.bin"
+          ]
+        },
+        "non_claims": [
+          "P7 GREEN means the target dataset is not in this model card's declared training data. It does not mean these weights never saw it: a dataset missing from a card is not proof of absence.",
+          "P7 RED means the card declares the target dataset, or a corpus containing it, in the data that shaped these weights. It does not show that a downstream score is invalid, and it does not name or score any paper.",
+          "P7 reads only the card's `datasets:` list and its braindecode training-data table. Subject-, session- and validation-level notes are printed verbatim and never change the verdict."
+        ],
+        "outside_mentions": [],
+        "schema": "nullcheck-p7/1",
+        "target": "ds004504",
+        "target_ids": [
+          "ds004504"
+        ],
+        "target_same_cohort_ids": [],
+        "triggers": [
+          {
+            "detail": "private row `private:KU-Leuven-in-house-EEG`",
+            "rule": "A2"
+          },
+          {
+            "detail": "row `private:KU-Leuven-in-house-EEG` description says 'not released'",
+            "rule": "A3"
+          },
+          {
+            "detail": "row `private:KU-Leuven-in-house-EEG` description says 'in-house'",
+            "rule": "A3"
+          }
+        ]
+      },
+      "n_convergence_warnings": 0,
+      "notes": [
+        "braindecode/STEEGFormer-base: MAE self-supervised pre-training, 288 epochs (release note). MAE pre-training corpus of App. E.2 (pp. 25-26), '11 public datasets' + an in-house set, as the paper lists them: 1) EEG-MI-BCI (Cho et al., 2017) -> Cho2017; 2) HGD (Schirrmeister et al., 2017) -> Schirrmeister2017; 3) BCI-Comp-IV2a (Tangermann et al., 2012) -> BNCI2014_001 (official training session only; the official test session was the validation split, E.4 p.26); 4) BCI-Comp-IV2b (Tangermann et al., 2012) -> BNCI2014_004; 5) Large-MI-Classic and 6) Large-MI-5F (both Kaya et al., 2018) -> Kaya2018 (one dataset, two paradigm subsets); 7) P300 (Won et al., 2022: P300 speller + RSVP) -> Won2022; 8) SSVEP (Liu et al., 2020 = BETA) -> Liu2020BETA; 9) Online MI BCI Classification (Stieger et al., 2021) -> Stieger2021; 10) KUL Auditory Decoding Dataset (Bollens et al., 2023 = SparrKULee) -> SparrKULee; 11) SEED-V (Liu et al., 2022) -> SEED-V; plus in-house EEG recorded in the authors' lab (multiple paradigms, e.g. MI and SSVEP) -> private:KU-Leuven-in-house-EEG. Preprocessing: notch, 0.1-64 Hz band-pass, 128 Hz, per-channel z-score (E.3). Windows: 6 s / 0.5 s hop for continuous sets, 6 s / 2.5 s hop for the three large MI sets, 2 s / 0.125 s hop for SSVEP (E.4). Validation: BCI-Comp-IV2a official test set; 20% held out for every other set; >8M overlapping segments overall.",
+        "braindecode/STEEGFormer-base: Sources: Yang et al., ICLR 2026, https://openreview.net/forum?id=5Xwm8e6vbh; PDF via Wayback snapshot http://web.archive.org/web/20260609032700/https://openreview.net/pdf?id=5Xwm8e6vbh App. E.2, p.25; https://github.com/LiuyinYang1101/STEEGFormer/releases/tag/ST-EEGFormer-base (release body)."
+      ],
+      "null": [],
+      "probe": "P7",
+      "runtime_s": 0.00045479199616238475,
+      "verdict": {
+        "reason": "the declared training data is incomplete or unverifiable: A2, A3",
+        "state": "AMBER"
+      }
+    }
+  },
+  "readme_sha256": "55dcbd852bdd8d1076cf78df1af8a274f23e23a9d8facdc8383c0280cefe8c26",
+  "repo": "braindecode/STEEGFormer-base",
+  "responses": [
+    {
+      "sha256": "d6bda1e1e09fd162d6203f0d083f2f38a3d78b9e6a8c49db52adfc579fedafb3",
+      "text": "{\"_id\":\"6a3bde42cd8afe6905ef7aba\",\"id\":\"braindecode/STEEGFormer-base\",\"private\":false,\"library_name\":\"braindecode\",\"tags\":[\"braindecode\",\"pytorch\",\"safetensors\",\"STEEGFormer\",\"eeg\",\"foundation-model\",\"dataset:nm000245\",\"dataset:nm000172\",\"dataset:nm000139\",\"dataset:nm000135\",\"dataset:nm000137\",\"dataset:Won2022\",\"dataset:nm000129\",\"dataset:nm000339\",\"dataset:nm000238\",\"dataset:SEED-V\",\"license:mit\",\"region:us\"],\"downloads\":4040,\"likes\":0,\"modelId\":\"braindecode/STEEGFormer-base\",\"author\":\"braindecode\",\"sha\":\"150c4156e07b31b095ac8c921cc7a744c94aead3\",\"lastModified\":\"2026-11-23T16:41:20.000Z\",\"gated\":false,\"disabled\":false,\"model-index\":null,\"config\":{},\"cardData\":{\"library_name\":\"braindecode\",\"tags\":[\"braindecode\",\"STEEGFormer\",\"eeg\",\"foundation-model\"],\"license\":\"mit\",\"datasets\":[\"nm000245\",\"nm000172\",\"nm000139\",\"nm000135\",\"nm000137\",\"Won2022\",\"nm000129\",\"nm000339\",\"nm000238\",\"SEED-V\"]},\"siblings\":[{\"rfilename\":\".gitattributes\"},{\"rfilename\":\"README.md\"},{\"rfilename\":\"config.json\"},{\"rfilename\":\"convert_steegformer_checkpoints.py\"},{\"rfilename\":\"model.safetensors\"},{\"rfilename\":\"pytorch_model.bin\"},{\"rfilename\":\"steegformer_channels.json\"}],\"spaces\":[],\"createdAt\":\"2026-06-24T13:40:18.000Z\",\"safetensors\":{\"parameters\":{\"F32\":85184260},\"total\":85184260,\"totalFileSize\":340756448},\"usedStorage\":681567971,\"hashAlgorithm\":\"sha1\",\"storageVersion\":1}",
+      "url": "https://huggingface.co/api/models/braindecode/STEEGFormer-base"
+    },
+    {
+      "sha256": "55dcbd852bdd8d1076cf78df1af8a274f23e23a9d8facdc8383c0280cefe8c26",
+      "text": "---\nlibrary_name: braindecode\ntags:\n- braindecode\n- STEEGFormer\n- eeg\n- foundation-model\nlicense: mit\ndatasets:\n- nm000245\n- nm000172\n- nm000139\n- nm000135\n- nm000137\n- Won2022\n- nm000129\n- nm000339\n- nm000238\n- SEED-V\n---\n\n# STEEGFormer (base)\n\nViT-MAE EEG foundation model \u2014 braindecode port of **ST-EEGFormer** (base variant).\n\n## Provenance\n\n- **Weights ported from:** [LiuyinYang1101/STEEGFormer](https://github.com/LiuyinYang1101/STEEGFormer),\n  release [`ST-EEGFormer-base`](https://github.com/LiuyinYang1101/STEEGFormer/releases/tag/ST-EEGFormer-base)\n  (asset `checkpoint-288.pth`).\n- **Upstream license:** MIT. The braindecode wrapper code is BSD-3-Clause.\n- The pre-trained encoder is loaded faithfully (numerical equivalence verified:\n  pre-encoder bit-exact, post-encoder relative error ~4e-6). The MAE decoder is\n  dropped and the classification head is re-initialised.\n\n## Architecture\n\n| | embed_dim | depth | num_heads | patch_size | channel vocab |\n|---|---|---|---|---|---|\n| base | 768 | 12 | 12 | 16 | 145 |\n\nChannel positions are resolved from electrode names in `chs_info` (145-slot shared montage vocabulary).\n\n<!-- braindecode:training-data -->\n## Training data\n\nThe data that shaped these weights. The ids are the `datasets:` field of this card,\nwhich braindecode reads into `model.card_data.datasets` when you call\n`from_pretrained` (MOABB class names for MOABB datasets, OpenNeuro / NEMAR\naccessions, Hub ids otherwise). `nm`/`on` ids are datasets on [NEMAR](https://nemar.org)\n(`on` = NEMAR's copy of the OpenNeuro dataset with the same number). Rows marked\n`private:` are data the authors did not release; they are not in `datasets:`.\n\n| `datasets:` id | Dataset | Stage | Modality |\n|---|---|---|---|\n| [`nm000245`](https://nemar.org/dataset/nm000245) | [EEG-MI-BCI: Cho et al. 2017, EEG datasets for motor imagery BCI (52 subjects, 64 ch, left/right-hand MI; GigaDB 100295); MOABB Cho2017](http://gigadb.org/dataset/100295) | pretraining | EEG |\n| [`nm000172`](https://nemar.org/dataset/nm000172) | [High Gamma Dataset (HGD), Schirrmeister et al. 2017 (20 subjects, 128 ch, executed movements); MOABB Schirrmeister2017](https://gin.g-node.org/robintibor/high-gamma-dataset) | pretraining | EEG |\n| [`nm000139`](https://nemar.org/dataset/nm000139) | [BCI Competition IV dataset 2a (9 subjects, 22 ch, 4-class MI); MOABB BNCI2014_001](https://www.bbci.de/competition/iv/#dataset2a) | pretraining | EEG |\n| [`nm000135`](https://nemar.org/dataset/nm000135) | [BCI Competition IV dataset 2b (9 subjects, 3 ch, 2-class MI); MOABB BNCI2014_004](https://www.bbci.de/competition/iv/#dataset2b) | pretraining | EEG |\n| `Kaya2018` | [Kaya et al. 2018, A large electroencephalographic motor imagery dataset for EEG BCIs (Sci. Data 5:180211; Figshare collection 3917698). Paper uses two subsets, 'Large-MI-Classic' and 'Large-MI-5F'. MOABB Kaya2018 (moabb>=1.7.2) loads only the 17 CLA files, not the 5F (or HaLT) files](https://figshare.com/collections/A_large_electroencephalographic_motor_imagery_dataset_for_electroencephalographic_brain_computer_interfaces/3917698) (NEMAR [nm000137](https://nemar.org/dataset/nm000137) holds a subset of it) | pretraining | EEG |\n| `Won2022` | [Won et al. 2022, EEG dataset for RSVP and P300 speller BCIs (Sci. Data 9:388; 55 participants P300 speller, 50 RSVP; Figshare collection 5769449); not in MOABB](https://doi.org/10.6084/m9.figshare.c.5769449.v1) | pretraining | EEG |\n| [`nm000129`](https://nemar.org/dataset/nm000129) | [BETA: large benchmark database toward SSVEP-BCI application, Liu et al. 2020 (70 subjects, 40 targets); MOABB Liu2020BETA](https://doi.org/10.3389/fnins.2020.00627) | pretraining | EEG |\n| [`nm000339`](https://nemar.org/dataset/nm000339) | [Stieger et al. 2021, continuous sensorimotor-rhythm BCI learning in a large population (62 subjects, ~600 h, 62 ch; Figshare 13123148); MOABB Stieger2021](https://doi.org/10.6084/m9.figshare.13123148.v1) | pretraining | EEG |\n| `SparrKULee` | [SparrKULee: speech-evoked auditory response repository of KU Leuven (Bollens et al. 2023; 85 participants, 64 ch BioSemi); called 'KUL Auditory Decoding Dataset' in the paper](https://doi.org/10.48804/K3VSND) (NEMAR [nm000238](https://nemar.org/dataset/nm000238) holds a subset of it) | pretraining | EEG |\n| `SEED-V` | [SEED-V emotion EEG dataset (Liu et al. 2022; 16 subjects x 3 sessions, 62 ch, five emotions)](https://bcmi.sjtu.edu.cn/home/seed/seed-v.html) | pretraining | EEG |\n| `private:KU-Leuven-in-house-EEG` | In-house EEG recorded in the authors' lab (KU Leuven Laboratory for Neuro- & Psychophysiology), multiple paradigms (e.g. MI and SSVEP) and diverse montages; not released, not itemised | pretraining | EEG |\n\n- MAE self-supervised pre-training, 288 epochs (release note). MAE pre-training corpus of App. E.2 (pp. 25-26), '11 public datasets' + an in-house set, as the paper lists them: 1) EEG-MI-BCI (Cho et al., 2017) -> Cho2017; 2) HGD (Schirrmeister et al., 2017) -> Schirrmeister2017; 3) BCI-Comp-IV2a (Tangermann et al., 2012) -> BNCI2014_001 (official training session only; the official test session was the validation split, E.4 p.26); 4) BCI-Comp-IV2b (Tangermann et al., 2012) -> BNCI2014_004; 5) Large-MI-Classic and 6) Large-MI-5F (both Kaya et al., 2018) -> Kaya2018 (one dataset, two paradigm subsets); 7) P300 (Won et al., 2022: P300 speller + RSVP) -> Won2022; 8) SSVEP (Liu et al., 2020 = BETA) -> Liu2020BETA; 9) Online MI BCI Classification (Stieger et al., 2021) -> Stieger2021; 10) KUL Auditory Decoding Dataset (Bollens et al., 2023 = SparrKULee) -> SparrKULee; 11) SEED-V (Liu et al., 2022) -> SEED-V; plus in-house EEG recorded in the authors' lab (multiple paradigms, e.g. MI and SSVEP) -> private:KU-Leuven-in-house-EEG. Preprocessing: notch, 0.1-64 Hz band-pass, 128 Hz, per-channel z-score (E.3). Windows: 6 s / 0.5 s hop for continuous sets, 6 s / 2.5 s hop for the three large MI sets, 2 s / 0.125 s hop for SSVEP (E.4). Validation: BCI-Comp-IV2a official test set; 20% held out for every other set; >8M overlapping segments overall.\n- Sources: Yang et al., ICLR 2026, https://openreview.net/forum?id=5Xwm8e6vbh; PDF via Wayback snapshot http://web.archive.org/web/20260609032700/https://openreview.net/pdf?id=5Xwm8e6vbh App. E.2, p.25; https://github.com/LiuyinYang1101/STEEGFormer/releases/tag/ST-EEGFormer-base (release body).\n\n\n## Usage\n\n```python\nfrom braindecode.models import STEEGFormer\n\nmodel = STEEGFormer.from_pretrained(\n    \"braindecode/STEEGFormer-base\",\n    n_outputs=4, n_chans=22, n_times=1000, chs_info=chs_info,\n)\n# Encoder features:  out = model(x, return_features=True); out[\"features\"]\n```\n\n## Citation\n\nYang, L., Sun, Q., Li, A. & Van Hulle, M. M. (2026). *Are EEG foundation models\nworth it? Comparative evaluation with traditional decoders in diverse BCI tasks.*\nICLR 2026. https://openreview.net/forum?id=5Xwm8e6vbh\n\n\n## Cite Braindecode\n\nIf you use this braindecode port in scientific work, cite the software on Zenodo,\n[doi:10.5281/zenodo.17699192](https://doi.org/10.5281/zenodo.17699192),\nand the original model and datasets cited above.\n\n```bibtex\n@software{braindecode,\n  author = {Aristimunha, Bruno and\n            Guetschel, Pierre and\n            Wimpff, Martin and\n            Gemein, Lukas and\n            Rommel, Cedric and\n            Banville, Hubert and\n            Sliwowski, Maciej and\n            Wilson, Daniel and\n            Brandt, Simon and\n            Gnassounou, Th\u00e9o and\n            Paillard, Joseph and\n            {Junqueira Lopes}, Bruna and\n            Sedlar, Sara and\n            Moreau, Thomas and\n            Chevallier, Sylvain and\n            Gramfort, Alexandre and\n            Schirrmeister, Robin Tibor},\n  title = {Braindecode: toolbox for decoding raw electrophysiological brain data\n           with deep learning models},\n  url = {https://github.com/braindecode/braindecode},\n  doi = {10.5281/zenodo.17699192},\n  publisher = {Zenodo},\n  license = {BSD-3-Clause},\n}\n```\n",
+      "url": "https://huggingface.co/braindecode/STEEGFormer-base/raw/main/README.md"
+    }
+  ],
+  "schema": "nullcheck-census-p7/1"
+}
