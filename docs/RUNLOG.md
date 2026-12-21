@@ -665,3 +665,52 @@
 - Git state before the commit: no tracked file modified, and the only untracked files were under `results/census/`.
 - Commands: `.venv/bin/pytest -q` → 323 passed, 346 warnings in 797 s. `.venv/bin/ruff check src tests scripts examples` →
   all checks passed. `.venv/bin/mypy --strict src/` → no issues in 40 source files.
+
+## 2026-12-21 — NC-V2-001: Module D (plan §9 step 5, part D): `action.yml`, `tests/unit/test_action.py`, RFC outlines
+
+- **`action.yml`** (composite, repo root). It gates an existing report and runs no audit. Inputs: `report` and `fail-on`
+  (RED|AMBER, default RED). They reach the inline stdlib-only `python3` script only through `env`
+  (`NULLCHECK_REPORT`, `NULLCHECK_FAIL_ON`, `NULLCHECK_LOCK`). No `${{ }}` appears in the `run` text. Exit codes: 0 pass,
+  1 `summary_state` ≥ `fail-on`, 2 report rejected.
+- **Differences from the plan §6.1 sketch** (recorded here and in the `action.yml` header; `docs/V2_FM_PLAN.md` is not
+  edited, see below):
+  - The expected oracle hash is the `src/eeg_nullcheck/core/locked.yaml` entry of `eval/LOCK.sha256` in the action's
+    checkout (`github.action_path`), per the owner's instruction of 2026-12-21. Nothing is installed, so
+    `setup-python`, the pip install and the `version` input are dropped. The caller's `uses:` ref fixes the oracle.
+  - This also avoids pinning `actions/setup-python` to a commit SHA, which could not be looked up offline (CLAUDE.md §9).
+  - Fail-closed: a `summary_state` other than GREEN/AMBER/RED exits 2. The sketch's `order.get(s, 0)` would pass
+    `SKIPPED` as GREEN, which SPEC §4.3 forbids. The committed census `pooled-p3_*` reports are `SKIPPED`.
+  - A missing or malformed report, a missing `oracle` or `summary_state`, an unreadable LOCK file or a bad `fail-on`
+    exits 2 with a message, not a traceback. No strict mode, because §6.1 specifies none.
+- **`tests/unit/test_action.py`** (35 tests). The script is extracted from `action.yml` and run in a subprocess:
+  - on the six committed `results/demo/*/*/nullcheck-report.json` and
+    `results/census/units/bnci2014_001/fm_STEEGFormer-base@150c4156e07b/nullcheck-report.json`, read-only, × both
+    `fail-on` values. Expected codes follow from each report's own `summary_state`. All seven are RED, so every case
+    exits 1;
+  - on `results/census/units/bnci2014_001/pooled-p3_psd-lr/nullcheck-report.json` (`SKIPPED`), which must exit 2;
+  - on `tmp_path` copies of a real demo report with one field changed or removed, for the GREEN/AMBER/RED × fail-on
+    threshold matrix (no committed report is GREEN or AMBER), oracle hash altered, `oracle`/`summary_state` removed,
+    and bytes truncated; also a non-object report, a missing report, a missing LOCK file, a LOCK entry differing from
+    the report, and invalid `fail-on` values;
+  - on the env wiring: inputs only via `env`, and no `${{` in `run`.
+  - Nothing under `results/` is written.
+- **RFC outlines (drafts; nothing sent upstream):**
+  - `docs/rfc/braindecode_training_data.md`: gaps observed in the committed `tests/fixtures/hf_cards/` snapshots.
+  - `docs/rfc/moabb_evaluation_hook.md`: moabb 1.7.2 inspected locally in `.venv`. All evaluations take
+    `cv_class`/`cv_kwargs`, but the within-session indices are local to a per-session slice
+    (`metadata[ix].reset_index(drop=True)`) and are not returned. `nemar_id` is set on 156 of 161 concrete dataset
+    classes, with no OpenNeuro attribute. This corrects plan §6.3's premise that accessions are "not exposed
+    uniformly": the open gap is what `nemar_id` means (NC-34: Lee2019_MI's bytes come from GigaDB).
+- **Not edited: `docs/V2_FM_PLAN.md`.** The signed `docs/V2_PREREG_MANIFEST.json` pins it in `repo_files` (SHA-256
+  `13790e28d7d6fee58b86f1792b29f1a46b5f4ef767946e0422df915946296f58`), and `fm/census.py` `build_plan` checks it with
+  `expect_sha256`. An edit would break the pre-registration pin. The requested §7 note goes to the owner instead:
+  `configs/census/plan_v2.yaml` was never created. It is superseded by `docs/V2_PREREG_MANIFEST.json` (pinned by the
+  signed packet) and `results/census/plan.json` (built from it by `fm/census.py`).
+- **SPEC §2.4 (owner-only, not edited).** The NC-E013–E017 rows from owner commit `2985e9f` sit after the "Every error
+  is a subclass…" paragraph, so they render outside the table. A proposed diff moves them under NC-E011 and aligns each
+  row with the raise sites in `src/eeg_nullcheck/fm/` (`contamination.py`, `census.py`, `embeddings.py`,
+  `harness.py`). It was handed to the owner in session. NC-E012 (`ContainerInvalid`) has no SPEC row either; not proposed.
+- No number was produced. No file under `results/`, `docs/V2_PREREG_PACKET.md`, `eval/LOCK.sha256` or SPEC.md changed.
+- Commands: `.venv/bin/pytest -q tests/unit/test_action.py` → 35 passed. `.venv/bin/ruff check src tests scripts
+  examples` → all checks passed. `.venv/bin/mypy --strict src/` → no issues in 40 source files. `.venv/bin/pytest -q` →
+  358 passed, 346 warnings in 793 s.

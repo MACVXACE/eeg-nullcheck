@@ -1,0 +1,90 @@
+# NullCheck gate (NC-V2-001 Module D, docs/V2_FM_PLAN.md §6.1).
+#
+# Gates an existing nullcheck-report.json. It does not run an audit: audits need the data, which CI does not have.
+# The expected oracle hash is the `src/eeg_nullcheck/core/locked.yaml` entry of eval/LOCK.sha256 in this action's own
+# checkout, so the oracle version is the ref the caller pins in `uses: <owner>/eeg-nullcheck@<ref>`.
+#
+# Exit codes: 0 = pass; 1 = summary_state is at or above fail-on; 2 = report rejected (missing or malformed report,
+# oracle hash differs from eval/LOCK.sha256, summary_state not GREEN/AMBER/RED, or fail-on not RED/AMBER).
+# SKIPPED and N/A summaries are rejected, never passed, because SPEC §4.3 never counts them as GREEN.
+#
+# Inputs reach the script only through `env`, never by `${{ }}` substitution into the script text.
+# The script uses only the Python standard library and needs `python3` on the runner (GitHub-hosted Linux and macOS
+# runners have it). Nothing is installed.
+name: NullCheck gate
+description: Fail the job when a NullCheck report's summary (P1-P6) reaches a given state or was not made by the locked oracle.
+inputs:
+  report:
+    description: Path to nullcheck-report.json, relative to the workspace
+    required: true
+  fail-on:
+    description: Lowest summary_state that fails the job, RED or AMBER
+    required: false
+    default: RED
+runs:
+  using: composite
+  steps:
+    - name: Check the NullCheck report
+      shell: bash
+      env:
+        NULLCHECK_REPORT: ${{ inputs.report }}
+        NULLCHECK_FAIL_ON: ${{ inputs.fail-on }}
+        NULLCHECK_LOCK: ${{ github.action_path }}/eval/LOCK.sha256
+      run: |
+        python3 - <<'PY'
+        import json
+        import os
+        import sys
+
+        ORDER = {"GREEN": 0, "AMBER": 1, "RED": 2}
+        LOCKED_CONFIG = "src/eeg_nullcheck/core/locked.yaml"
+
+
+        def reject(message):
+            print(f"NullCheck gate: report rejected: {message}", file=sys.stderr)
+            sys.exit(2)
+
+
+        fail_on = os.environ.get("NULLCHECK_FAIL_ON", "")
+        if fail_on not in ("RED", "AMBER"):
+            reject(f"fail-on must be RED or AMBER, got {fail_on!r}")
+
+        lock_path = os.environ.get("NULLCHECK_LOCK", "")
+        lock = {}
+        try:
+            with open(lock_path, encoding="utf-8") as f:
+                for line in f:
+                    if line.strip() and not line.startswith("#"):
+                        sha, path = line.split(maxsplit=1)
+                        lock[path.strip()] = sha
+        except (OSError, ValueError) as exc:
+            reject(f"cannot read {lock_path!r}: {exc}")
+        want = lock.get(LOCKED_CONFIG)
+        if want is None:
+            reject(f"{lock_path!r} has no {LOCKED_CONFIG} entry")
+
+        report_path = os.environ.get("NULLCHECK_REPORT", "")
+        try:
+            with open(report_path, encoding="utf-8") as f:
+                report = json.load(f)
+        except (OSError, ValueError) as exc:
+            reject(f"cannot read {report_path!r}: {exc}")
+        if not isinstance(report, dict):
+            reject(f"{report_path!r} is not a JSON object")
+
+        oracle = report.get("oracle")
+        got = oracle.get("locked_config_sha256") if isinstance(oracle, dict) else None
+        if got != want:
+            reject(f"oracle.locked_config_sha256 is {got!r}, eval/LOCK.sha256 has {want!r}: "
+                   "the report was not produced by the locked oracle of this version")
+
+        state = report.get("summary_state")
+        if state not in ORDER:
+            reject(f"summary_state is {state!r}, not GREEN, AMBER or RED (SKIPPED and N/A never count as GREEN)")
+
+        print(f"NullCheck summary: {state}; not scored: {report.get('not_scored')}; fail-on: {fail_on}")
+        if ORDER[state] >= ORDER[fail_on]:
+            print(f"NullCheck gate: failed: summary_state {state} is at or above {fail_on}", file=sys.stderr)
+            sys.exit(1)
+        print("NullCheck gate: passed")
+        PY
