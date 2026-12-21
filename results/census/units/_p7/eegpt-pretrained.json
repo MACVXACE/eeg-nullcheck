@@ -1,0 +1,374 @@
+{
+  "commit_sha": "219dd7b2d1e294007ea88b0a4dfec73b90bd2b6e",
+  "fetched_utc": "2026-12-20T15:57:11Z",
+  "model": "eegpt-pretrained",
+  "p7": {
+    "BNCI2014_001": {
+      "metrics": {
+        "card": {
+          "base_chain": [],
+          "base_model": [],
+          "commit_sha": "219dd7b2d1e294007ea88b0a4dfec73b90bd2b6e",
+          "datasets": [
+            "on004362",
+            "nm000172",
+            "nm000126",
+            "SEED",
+            "nm000166"
+          ],
+          "fetched_utc": "2026-12-20T15:57:11Z",
+          "frontmatter_keys": [
+            "library_name",
+            "license",
+            "tags",
+            "datasets"
+          ],
+          "incomplete_list": false,
+          "nonrelease_terms": [],
+          "notes": [
+            "self-supervised (alignment + masked reconstruction), 58 ch, 256 Hz, 4 s; 90% of each dataset's samples for training, 10% validation; PhysionetMI: all 109 subjects, MI+ME runs; HGD: train and test files of all 14 subjects; TSU: all 35 subjects/40 targets",
+            "Sources: Wang et al. NeurIPS 2024 (proceedings PDF 4540d267...-Paper-Conference.pdf) p.6, Table 1 and text; Wang et al. NeurIPS 2024, Sec. 3 (pretraining strategy); https://github.com/BINE022/EEGPT README (Pretrained Models); https://github.com/BINE022/EEGPT/blob/main/datasets/pretrain/prepare_pretrain_dataset.py."
+          ],
+          "readme_sha256": "61787086c4ed84ff58c9404a098b170367e79e8bc5d0a1ae86982c20a3b0b348",
+          "repo": "braindecode/eegpt-pretrained",
+          "rows": [
+            {
+              "description": "EEG Motor Movement/Imagery Dataset (EEGMMIDB; 'PhysioMI' in the paper)",
+              "id": "on004362",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "High-Gamma Dataset (HGD; Schirrmeister et al. 2017; 14 subjects)",
+              "id": "nm000172",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Tsinghua SSVEP benchmark dataset (TSU; Wang et al. 2016; 35 subjects, 40 targets) (NEMAR nm000126 holds a subset of it)",
+              "id": "Wang2016",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": [
+                "nm000126"
+              ]
+            },
+            {
+              "description": "SJTU Emotion EEG Dataset (15 subjects; Preprocessed_EEG release)",
+              "id": "SEED",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "M3CV: Multi-subject, Multi-session, Multi-task EEG biometrics database (106 subjects; Huang et al. 2022) (NEMAR nm000166 holds a subset of it)",
+              "id": "M3CV",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": [
+                "nm000166"
+              ]
+            }
+          ],
+          "source": "live",
+          "tags": [
+            "EEGPT",
+            "braindecode",
+            "model_hub_mixin",
+            "pytorch_model_hub_mixin"
+          ],
+          "training_section": true,
+          "unresolved_base": [],
+          "weights": [
+            "model.safetensors",
+            "pytorch_model.bin"
+          ]
+        },
+        "non_claims": [
+          "P7 GREEN means the target dataset is not in this model card's declared training data. It does not mean these weights never saw it: a dataset missing from a card is not proof of absence.",
+          "P7 RED means the card declares the target dataset, or a corpus containing it, in the data that shaped these weights. It does not show that a downstream score is invalid, and it does not name or score any paper.",
+          "P7 reads only the card's `datasets:` list and its braindecode training-data table. Subject-, session- and validation-level notes are printed verbatim and never change the verdict."
+        ],
+        "outside_mentions": [],
+        "schema": "nullcheck-p7/1",
+        "target": "BNCI2014_001",
+        "target_ids": [
+          "bnci2014_001",
+          "nm000139"
+        ],
+        "target_same_cohort_ids": [],
+        "triggers": []
+      },
+      "n_convergence_warnings": 0,
+      "notes": [
+        "braindecode/eegpt-pretrained: self-supervised (alignment + masked reconstruction), 58 ch, 256 Hz, 4 s; 90% of each dataset's samples for training, 10% validation; PhysionetMI: all 109 subjects, MI+ME runs; HGD: train and test files of all 14 subjects; TSU: all 35 subjects/40 targets",
+        "braindecode/eegpt-pretrained: Sources: Wang et al. NeurIPS 2024 (proceedings PDF 4540d267...-Paper-Conference.pdf) p.6, Table 1 and text; Wang et al. NeurIPS 2024, Sec. 3 (pretraining strategy); https://github.com/BINE022/EEGPT README (Pretrained Models); https://github.com/BINE022/EEGPT/blob/main/datasets/pretrain/prepare_pretrain_dataset.py."
+      ],
+      "null": [],
+      "probe": "P7",
+      "runtime_s": 0.0006078330043237656,
+      "verdict": {
+        "reason": "BNCI2014_001 is not in this card's declared training data",
+        "state": "GREEN"
+      }
+    },
+    "Lee2019_MI": {
+      "metrics": {
+        "card": {
+          "base_chain": [],
+          "base_model": [],
+          "commit_sha": "219dd7b2d1e294007ea88b0a4dfec73b90bd2b6e",
+          "datasets": [
+            "on004362",
+            "nm000172",
+            "nm000126",
+            "SEED",
+            "nm000166"
+          ],
+          "fetched_utc": "2026-12-20T15:57:11Z",
+          "frontmatter_keys": [
+            "library_name",
+            "license",
+            "tags",
+            "datasets"
+          ],
+          "incomplete_list": false,
+          "nonrelease_terms": [],
+          "notes": [
+            "self-supervised (alignment + masked reconstruction), 58 ch, 256 Hz, 4 s; 90% of each dataset's samples for training, 10% validation; PhysionetMI: all 109 subjects, MI+ME runs; HGD: train and test files of all 14 subjects; TSU: all 35 subjects/40 targets",
+            "Sources: Wang et al. NeurIPS 2024 (proceedings PDF 4540d267...-Paper-Conference.pdf) p.6, Table 1 and text; Wang et al. NeurIPS 2024, Sec. 3 (pretraining strategy); https://github.com/BINE022/EEGPT README (Pretrained Models); https://github.com/BINE022/EEGPT/blob/main/datasets/pretrain/prepare_pretrain_dataset.py."
+          ],
+          "readme_sha256": "61787086c4ed84ff58c9404a098b170367e79e8bc5d0a1ae86982c20a3b0b348",
+          "repo": "braindecode/eegpt-pretrained",
+          "rows": [
+            {
+              "description": "EEG Motor Movement/Imagery Dataset (EEGMMIDB; 'PhysioMI' in the paper)",
+              "id": "on004362",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "High-Gamma Dataset (HGD; Schirrmeister et al. 2017; 14 subjects)",
+              "id": "nm000172",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Tsinghua SSVEP benchmark dataset (TSU; Wang et al. 2016; 35 subjects, 40 targets) (NEMAR nm000126 holds a subset of it)",
+              "id": "Wang2016",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": [
+                "nm000126"
+              ]
+            },
+            {
+              "description": "SJTU Emotion EEG Dataset (15 subjects; Preprocessed_EEG release)",
+              "id": "SEED",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "M3CV: Multi-subject, Multi-session, Multi-task EEG biometrics database (106 subjects; Huang et al. 2022) (NEMAR nm000166 holds a subset of it)",
+              "id": "M3CV",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": [
+                "nm000166"
+              ]
+            }
+          ],
+          "source": "live",
+          "tags": [
+            "EEGPT",
+            "braindecode",
+            "model_hub_mixin",
+            "pytorch_model_hub_mixin"
+          ],
+          "training_section": true,
+          "unresolved_base": [],
+          "weights": [
+            "model.safetensors",
+            "pytorch_model.bin"
+          ]
+        },
+        "non_claims": [
+          "P7 GREEN means the target dataset is not in this model card's declared training data. It does not mean these weights never saw it: a dataset missing from a card is not proof of absence.",
+          "P7 RED means the card declares the target dataset, or a corpus containing it, in the data that shaped these weights. It does not show that a downstream score is invalid, and it does not name or score any paper.",
+          "P7 reads only the card's `datasets:` list and its braindecode training-data table. Subject-, session- and validation-level notes are printed verbatim and never change the verdict."
+        ],
+        "outside_mentions": [],
+        "schema": "nullcheck-p7/1",
+        "target": "Lee2019_MI",
+        "target_ids": [
+          "lee2019_mi",
+          "nm000338"
+        ],
+        "target_same_cohort_ids": [
+          "lee2019_erp",
+          "lee2019_ssvep",
+          "nm000273",
+          "nm000323"
+        ],
+        "triggers": []
+      },
+      "n_convergence_warnings": 0,
+      "notes": [
+        "braindecode/eegpt-pretrained: self-supervised (alignment + masked reconstruction), 58 ch, 256 Hz, 4 s; 90% of each dataset's samples for training, 10% validation; PhysionetMI: all 109 subjects, MI+ME runs; HGD: train and test files of all 14 subjects; TSU: all 35 subjects/40 targets",
+        "braindecode/eegpt-pretrained: Sources: Wang et al. NeurIPS 2024 (proceedings PDF 4540d267...-Paper-Conference.pdf) p.6, Table 1 and text; Wang et al. NeurIPS 2024, Sec. 3 (pretraining strategy); https://github.com/BINE022/EEGPT README (Pretrained Models); https://github.com/BINE022/EEGPT/blob/main/datasets/pretrain/prepare_pretrain_dataset.py."
+      ],
+      "null": [],
+      "probe": "P7",
+      "runtime_s": 0.0018718749925028533,
+      "verdict": {
+        "reason": "Lee2019_MI is not in this card's declared training data",
+        "state": "GREEN"
+      }
+    },
+    "ds004504": {
+      "metrics": {
+        "card": {
+          "base_chain": [],
+          "base_model": [],
+          "commit_sha": "219dd7b2d1e294007ea88b0a4dfec73b90bd2b6e",
+          "datasets": [
+            "on004362",
+            "nm000172",
+            "nm000126",
+            "SEED",
+            "nm000166"
+          ],
+          "fetched_utc": "2026-12-20T15:57:11Z",
+          "frontmatter_keys": [
+            "library_name",
+            "license",
+            "tags",
+            "datasets"
+          ],
+          "incomplete_list": false,
+          "nonrelease_terms": [],
+          "notes": [
+            "self-supervised (alignment + masked reconstruction), 58 ch, 256 Hz, 4 s; 90% of each dataset's samples for training, 10% validation; PhysionetMI: all 109 subjects, MI+ME runs; HGD: train and test files of all 14 subjects; TSU: all 35 subjects/40 targets",
+            "Sources: Wang et al. NeurIPS 2024 (proceedings PDF 4540d267...-Paper-Conference.pdf) p.6, Table 1 and text; Wang et al. NeurIPS 2024, Sec. 3 (pretraining strategy); https://github.com/BINE022/EEGPT README (Pretrained Models); https://github.com/BINE022/EEGPT/blob/main/datasets/pretrain/prepare_pretrain_dataset.py."
+          ],
+          "readme_sha256": "61787086c4ed84ff58c9404a098b170367e79e8bc5d0a1ae86982c20a3b0b348",
+          "repo": "braindecode/eegpt-pretrained",
+          "rows": [
+            {
+              "description": "EEG Motor Movement/Imagery Dataset (EEGMMIDB; 'PhysioMI' in the paper)",
+              "id": "on004362",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "High-Gamma Dataset (HGD; Schirrmeister et al. 2017; 14 subjects)",
+              "id": "nm000172",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "Tsinghua SSVEP benchmark dataset (TSU; Wang et al. 2016; 35 subjects, 40 targets) (NEMAR nm000126 holds a subset of it)",
+              "id": "Wang2016",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": [
+                "nm000126"
+              ]
+            },
+            {
+              "description": "SJTU Emotion EEG Dataset (15 subjects; Preprocessed_EEG release)",
+              "id": "SEED",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": []
+            },
+            {
+              "description": "M3CV: Multi-subject, Multi-session, Multi-task EEG biometrics database (106 subjects; Huang et al. 2022) (NEMAR nm000166 holds a subset of it)",
+              "id": "M3CV",
+              "is_private": false,
+              "modality": "EEG",
+              "stage": "pretraining",
+              "subset_ids": [
+                "nm000166"
+              ]
+            }
+          ],
+          "source": "live",
+          "tags": [
+            "EEGPT",
+            "braindecode",
+            "model_hub_mixin",
+            "pytorch_model_hub_mixin"
+          ],
+          "training_section": true,
+          "unresolved_base": [],
+          "weights": [
+            "model.safetensors",
+            "pytorch_model.bin"
+          ]
+        },
+        "non_claims": [
+          "P7 GREEN means the target dataset is not in this model card's declared training data. It does not mean these weights never saw it: a dataset missing from a card is not proof of absence.",
+          "P7 RED means the card declares the target dataset, or a corpus containing it, in the data that shaped these weights. It does not show that a downstream score is invalid, and it does not name or score any paper.",
+          "P7 reads only the card's `datasets:` list and its braindecode training-data table. Subject-, session- and validation-level notes are printed verbatim and never change the verdict."
+        ],
+        "outside_mentions": [],
+        "schema": "nullcheck-p7/1",
+        "target": "ds004504",
+        "target_ids": [
+          "ds004504"
+        ],
+        "target_same_cohort_ids": [],
+        "triggers": []
+      },
+      "n_convergence_warnings": 0,
+      "notes": [
+        "braindecode/eegpt-pretrained: self-supervised (alignment + masked reconstruction), 58 ch, 256 Hz, 4 s; 90% of each dataset's samples for training, 10% validation; PhysionetMI: all 109 subjects, MI+ME runs; HGD: train and test files of all 14 subjects; TSU: all 35 subjects/40 targets",
+        "braindecode/eegpt-pretrained: Sources: Wang et al. NeurIPS 2024 (proceedings PDF 4540d267...-Paper-Conference.pdf) p.6, Table 1 and text; Wang et al. NeurIPS 2024, Sec. 3 (pretraining strategy); https://github.com/BINE022/EEGPT README (Pretrained Models); https://github.com/BINE022/EEGPT/blob/main/datasets/pretrain/prepare_pretrain_dataset.py."
+      ],
+      "null": [],
+      "probe": "P7",
+      "runtime_s": 0.0005263750208541751,
+      "verdict": {
+        "reason": "ds004504 is not in this card's declared training data",
+        "state": "GREEN"
+      }
+    }
+  },
+  "readme_sha256": "61787086c4ed84ff58c9404a098b170367e79e8bc5d0a1ae86982c20a3b0b348",
+  "repo": "braindecode/eegpt-pretrained",
+  "responses": [
+    {
+      "sha256": "5c085b142e9e4a4bd15a4a0d0624809730ab820ef0225c77e84befedd4f14ea3",
+      "text": "{\"_id\":\"695d3c9aaf2e5efffeb8d64d\",\"id\":\"braindecode/eegpt-pretrained\",\"private\":false,\"library_name\":\"braindecode\",\"tags\":[\"braindecode\",\"pytorch\",\"safetensors\",\"EEGPT\",\"model_hub_mixin\",\"pytorch_model_hub_mixin\",\"dataset:on004362\",\"dataset:nm000172\",\"dataset:nm000126\",\"dataset:SEED\",\"dataset:nm000166\",\"license:bsd-3-clause\",\"region:us\"],\"downloads\":8560,\"likes\":3,\"modelId\":\"braindecode/eegpt-pretrained\",\"author\":\"braindecode\",\"sha\":\"219dd7b2d1e294007ea88b0a4dfec73b90bd2b6e\",\"lastModified\":\"2026-11-23T16:41:15.000Z\",\"gated\":false,\"disabled\":false,\"model-index\":null,\"config\":{},\"cardData\":{\"library_name\":\"braindecode\",\"license\":\"bsd-3-clause\",\"tags\":[\"EEGPT\",\"braindecode\",\"model_hub_mixin\",\"pytorch_model_hub_mixin\"],\"datasets\":[\"on004362\",\"nm000172\",\"nm000126\",\"SEED\",\"nm000166\"]},\"siblings\":[{\"rfilename\":\".gitattributes\"},{\"rfilename\":\"README.md\"},{\"rfilename\":\"config.json\"},{\"rfilename\":\"model.safetensors\"},{\"rfilename\":\"pytorch_model.bin\"}],\"spaces\":[\"Q-GRID-NET/GLOBAL_BIO_FOUNDRY\"],\"createdAt\":\"2026-01-06T16:47:22.000Z\",\"safetensors\":{\"parameters\":{\"I64\":62,\"F32\":25287168},\"total\":25287230,\"totalFileSize\":101160080},\"usedStorage\":1734165812,\"hashAlgorithm\":\"sha1\",\"storageVersion\":1}",
+      "url": "https://huggingface.co/api/models/braindecode/eegpt-pretrained"
+    },
+    {
+      "sha256": "61787086c4ed84ff58c9404a098b170367e79e8bc5d0a1ae86982c20a3b0b348",
+      "text": "---\nlibrary_name: braindecode\nlicense: bsd-3-clause\ntags:\n- EEGPT\n- braindecode\n- model_hub_mixin\n- pytorch_model_hub_mixin\ndatasets:\n- on004362\n- nm000172\n- nm000126\n- SEED\n- nm000166\n---\n\nThis model has been pushed to the Hub using the [PytorchModelHubMixin](https://huggingface.co/docs/huggingface_hub/package_reference/mixins#huggingface_hub.PyTorchModelHubMixin) integration:\n- Code: https://braindecode.org\n- Paper: [More Information Needed]\n- Docs: https://braindecode.org/stable/generated/braindecode.models.EEGPT.html\n\n## Input geometry (config.json)\n\nThe encoder weights are the `target_encoder` of the original EEGPT-large checkpoint\n`eegpt_mcae_58chs_4s_large4E.ckpt`, pretrained on 58 channels resampled to 256 Hz in\n4-s windows (1024 samples; patches of 64 samples = 250 ms; Wang et al., NeurIPS 2024;\nBINE022/EEGPT `pretrain/engine_pretraining.py`, `img_size=[58, 256*4]`). `config.json`\ntherefore declares `sfreq=256` and `n_times=1024`. The original linear-probe and\nfine-tuning scripts in `downstream/` (BCIC-IV-2a/2b, KaggleERN, PhysioNet P300, Sleep-EDF)\nalso bring their data to 256 Hz before the encoder; BCIC-IV-2a, recorded at 250 Hz, is\ninterpolated to 1024 samples. `n_chans=62` and `chs_info` list the model's channel\nvocabulary: the 62 rows of `chan_embed`, in the original `CHANNEL_DICT` order. Four of\nthem (AF7, AF8, PO5, PO6) were not in the 58-channel pretraining montage, so pretraining\nnever trained their embeddings. With your own data, pass `chs_info`, `n_times` and\n`sfreq` to `from_pretrained`; the channel IDs are rebuilt from the channel names. The\ndefault `chan_proj_type=\"conv1d_constraint\"` adds a new 1x1 projection onto the 19\n10-20 channels used by the original BCIC-IV-2a probe. `chan_proj_type=\"none\"` feeds your\nchannels to the encoder directly. The model does not resample, so resample your data to\n256 Hz first.\n\n<!-- braindecode:training-data -->\n## Training data\n\nThe data that shaped these weights. The ids are the `datasets:` field of this card,\nwhich braindecode reads into `model.card_data.datasets` when you call\n`from_pretrained` (MOABB class names for MOABB datasets, OpenNeuro / NEMAR\naccessions, Hub ids otherwise). `nm`/`on` ids are datasets on [NEMAR](https://nemar.org)\n(`on` = NEMAR's copy of the OpenNeuro dataset with the same number). Rows marked\n`private:` are data the authors did not release; they are not in `datasets:`.\n\n| `datasets:` id | Dataset | Stage | Modality |\n|---|---|---|---|\n| [`on004362`](https://nemar.org/dataset/on004362) | [EEG Motor Movement/Imagery Dataset (EEGMMIDB; 'PhysioMI' in the paper)](https://physionet.org/content/eegmmidb/1.0.0/) | pretraining | EEG |\n| [`nm000172`](https://nemar.org/dataset/nm000172) | [High-Gamma Dataset (HGD; Schirrmeister et al. 2017; 14 subjects)](https://gin.g-node.org/robintibor/high-gamma-dataset) | pretraining | EEG |\n| `Wang2016` | [Tsinghua SSVEP benchmark dataset (TSU; Wang et al. 2016; 35 subjects, 40 targets)](http://bci.med.tsinghua.edu.cn/) (NEMAR [nm000126](https://nemar.org/dataset/nm000126) holds a subset of it) | pretraining | EEG |\n| `SEED` | [SJTU Emotion EEG Dataset (15 subjects; Preprocessed_EEG release)](https://bcmi.sjtu.edu.cn/home/seed/) | pretraining | EEG |\n| `M3CV` | [M3CV: Multi-subject, Multi-session, Multi-task EEG biometrics database (106 subjects; Huang et al. 2022)](https://aistudio.baidu.com/aistudio/datasetdetail/151025/0) (NEMAR [nm000166](https://nemar.org/dataset/nm000166) holds a subset of it) | pretraining | EEG |\n\n- self-supervised (alignment + masked reconstruction), 58 ch, 256 Hz, 4 s; 90% of each dataset's samples for training, 10% validation; PhysionetMI: all 109 subjects, MI+ME runs; HGD: train and test files of all 14 subjects; TSU: all 35 subjects/40 targets\n- Sources: Wang et al. NeurIPS 2024 (proceedings PDF 4540d267...-Paper-Conference.pdf) p.6, Table 1 and text; Wang et al. NeurIPS 2024, Sec. 3 (pretraining strategy); https://github.com/BINE022/EEGPT README (Pretrained Models); https://github.com/BINE022/EEGPT/blob/main/datasets/pretrain/prepare_pretrain_dataset.py.\n\n\n\n## Pretrained components\n\nThe released EEGPT encoder is pretrained; the task probe/head and the default channel projection are newly initialized in braindecode. Train those components for the downstream task rather than treating this as a pretrained classifier.\n\n\n## Cite Braindecode\n\nIf you use this braindecode port in scientific work, cite the software on Zenodo,\n[doi:10.5281/zenodo.17699192](https://doi.org/10.5281/zenodo.17699192),\nand the original model and datasets cited above.\n\n```bibtex\n@software{braindecode,\n  author = {Aristimunha, Bruno and\n            Guetschel, Pierre and\n            Wimpff, Martin and\n            Gemein, Lukas and\n            Rommel, Cedric and\n            Banville, Hubert and\n            Sliwowski, Maciej and\n            Wilson, Daniel and\n            Brandt, Simon and\n            Gnassounou, Th\u00e9o and\n            Paillard, Joseph and\n            {Junqueira Lopes}, Bruna and\n            Sedlar, Sara and\n            Moreau, Thomas and\n            Chevallier, Sylvain and\n            Gramfort, Alexandre and\n            Schirrmeister, Robin Tibor},\n  title = {Braindecode: toolbox for decoding raw electrophysiological brain data\n           with deep learning models},\n  url = {https://github.com/braindecode/braindecode},\n  doi = {10.5281/zenodo.17699192},\n  publisher = {Zenodo},\n  license = {BSD-3-Clause},\n}\n```\n",
+      "url": "https://huggingface.co/braindecode/eegpt-pretrained/raw/main/README.md"
+    }
+  ],
+  "schema": "nullcheck-census-p7/1"
+}

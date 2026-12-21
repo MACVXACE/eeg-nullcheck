@@ -1,0 +1,220 @@
+{
+  "harness": {
+    "dataset_sha256": "1bfcbf64bc5352b43cde75cd7e1ec30a0c551bde2efe5f239b8b540fda878ee1",
+    "fit_log": [
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "24ac21281310ed37052f47ced63e2935d9ed656e6391bfe011fd945c3eb82a0c",
+        "fold": "naive/pooled/0",
+        "n_fit": 2073,
+        "n_predict": 519,
+        "predict_rows_sha256": "6e28185a0af62f4a6f9a7df6f35a77af9a12814e3c6355ec637957b44754003a",
+        "probe": "headline"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "75261696eec3a4b19a78fb57fbb2b39830ed7c1381004a727b92ab40cfd83975",
+        "fold": "naive/pooled/1",
+        "n_fit": 2073,
+        "n_predict": 519,
+        "predict_rows_sha256": "4a0060e248c302b1c25a849fc50f54b36d7ea04c5cd1cb6cc48682b16dbc697c",
+        "probe": "headline"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "90428e54e172b9467ce84e80f9d1f90757c238560c4f7485eb20b33b4d99493d",
+        "fold": "naive/pooled/2",
+        "n_fit": 2074,
+        "n_predict": 518,
+        "predict_rows_sha256": "0cb9682f49bc7201b32a16079ccc272fa529186db8b9f7aae62a7458d63c9c93",
+        "probe": "headline"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "725e407c1baaf5c3ab693ec663c46be8bfeee5961218c264ca2b56dcc0a21a7b",
+        "fold": "naive/pooled/3",
+        "n_fit": 2074,
+        "n_predict": 518,
+        "predict_rows_sha256": "289bf2ea2abd625f3fd59b32be9c3f30a948768afdb90ef66a5c3c3f8d8e1f8b",
+        "probe": "headline"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "058c73af06266d4b77ff0c832e91b13bbac05e03dbaf79d074fdbb2fb7786bc5",
+        "fold": "naive/pooled/4",
+        "n_fit": 2074,
+        "n_predict": 518,
+        "predict_rows_sha256": "213b673648d7ac2c4c10dd93b0891736c73e1776be49babbf022e611a3b8859c",
+        "probe": "headline"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "24ac21281310ed37052f47ced63e2935d9ed656e6391bfe011fd945c3eb82a0c",
+        "fold": "naive/pooled/0",
+        "n_fit": 2073,
+        "n_predict": 519,
+        "predict_rows_sha256": "6e28185a0af62f4a6f9a7df6f35a77af9a12814e3c6355ec637957b44754003a",
+        "probe": "headline"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "75261696eec3a4b19a78fb57fbb2b39830ed7c1381004a727b92ab40cfd83975",
+        "fold": "naive/pooled/1",
+        "n_fit": 2073,
+        "n_predict": 519,
+        "predict_rows_sha256": "4a0060e248c302b1c25a849fc50f54b36d7ea04c5cd1cb6cc48682b16dbc697c",
+        "probe": "headline"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "90428e54e172b9467ce84e80f9d1f90757c238560c4f7485eb20b33b4d99493d",
+        "fold": "naive/pooled/2",
+        "n_fit": 2074,
+        "n_predict": 518,
+        "predict_rows_sha256": "0cb9682f49bc7201b32a16079ccc272fa529186db8b9f7aae62a7458d63c9c93",
+        "probe": "headline"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "725e407c1baaf5c3ab693ec663c46be8bfeee5961218c264ca2b56dcc0a21a7b",
+        "fold": "naive/pooled/3",
+        "n_fit": 2074,
+        "n_predict": 518,
+        "predict_rows_sha256": "289bf2ea2abd625f3fd59b32be9c3f30a948768afdb90ef66a5c3c3f8d8e1f8b",
+        "probe": "headline"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "058c73af06266d4b77ff0c832e91b13bbac05e03dbaf79d074fdbb2fb7786bc5",
+        "fold": "naive/pooled/4",
+        "n_fit": 2074,
+        "n_predict": 518,
+        "predict_rows_sha256": "213b673648d7ac2c4c10dd93b0891736c73e1776be49babbf022e611a3b8859c",
+        "probe": "headline"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "24ac21281310ed37052f47ced63e2935d9ed656e6391bfe011fd945c3eb82a0c",
+        "fold": "naive/pooled/0",
+        "n_fit": 2073,
+        "n_predict": 519,
+        "predict_rows_sha256": "6e28185a0af62f4a6f9a7df6f35a77af9a12814e3c6355ec637957b44754003a",
+        "probe": "P3"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "75261696eec3a4b19a78fb57fbb2b39830ed7c1381004a727b92ab40cfd83975",
+        "fold": "naive/pooled/1",
+        "n_fit": 2073,
+        "n_predict": 519,
+        "predict_rows_sha256": "4a0060e248c302b1c25a849fc50f54b36d7ea04c5cd1cb6cc48682b16dbc697c",
+        "probe": "P3"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "90428e54e172b9467ce84e80f9d1f90757c238560c4f7485eb20b33b4d99493d",
+        "fold": "naive/pooled/2",
+        "n_fit": 2074,
+        "n_predict": 518,
+        "predict_rows_sha256": "0cb9682f49bc7201b32a16079ccc272fa529186db8b9f7aae62a7458d63c9c93",
+        "probe": "P3"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "725e407c1baaf5c3ab693ec663c46be8bfeee5961218c264ca2b56dcc0a21a7b",
+        "fold": "naive/pooled/3",
+        "n_fit": 2074,
+        "n_predict": 518,
+        "predict_rows_sha256": "289bf2ea2abd625f3fd59b32be9c3f30a948768afdb90ef66a5c3c3f8d8e1f8b",
+        "probe": "P3"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "058c73af06266d4b77ff0c832e91b13bbac05e03dbaf79d074fdbb2fb7786bc5",
+        "fold": "naive/pooled/4",
+        "n_fit": 2074,
+        "n_predict": 518,
+        "predict_rows_sha256": "213b673648d7ac2c4c10dd93b0891736c73e1776be49babbf022e611a3b8859c",
+        "probe": "P3"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "24ac21281310ed37052f47ced63e2935d9ed656e6391bfe011fd945c3eb82a0c",
+        "fold": "naive/pooled/0",
+        "n_fit": 2073,
+        "n_predict": 519,
+        "predict_rows_sha256": "6e28185a0af62f4a6f9a7df6f35a77af9a12814e3c6355ec637957b44754003a",
+        "probe": "P3/identity"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "75261696eec3a4b19a78fb57fbb2b39830ed7c1381004a727b92ab40cfd83975",
+        "fold": "naive/pooled/1",
+        "n_fit": 2073,
+        "n_predict": 519,
+        "predict_rows_sha256": "4a0060e248c302b1c25a849fc50f54b36d7ea04c5cd1cb6cc48682b16dbc697c",
+        "probe": "P3/identity"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "90428e54e172b9467ce84e80f9d1f90757c238560c4f7485eb20b33b4d99493d",
+        "fold": "naive/pooled/2",
+        "n_fit": 2074,
+        "n_predict": 518,
+        "predict_rows_sha256": "0cb9682f49bc7201b32a16079ccc272fa529186db8b9f7aae62a7458d63c9c93",
+        "probe": "P3/identity"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "725e407c1baaf5c3ab693ec663c46be8bfeee5961218c264ca2b56dcc0a21a7b",
+        "fold": "naive/pooled/3",
+        "n_fit": 2074,
+        "n_predict": 518,
+        "predict_rows_sha256": "289bf2ea2abd625f3fd59b32be9c3f30a948768afdb90ef66a5c3c3f8d8e1f8b",
+        "probe": "P3/identity"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "058c73af06266d4b77ff0c832e91b13bbac05e03dbaf79d074fdbb2fb7786bc5",
+        "fold": "naive/pooled/4",
+        "n_fit": 2074,
+        "n_predict": 518,
+        "predict_rows_sha256": "213b673648d7ac2c4c10dd93b0891736c73e1776be49babbf022e611a3b8859c",
+        "probe": "P3/identity"
+      }
+    ],
+    "oracle_sha256": "95c6dac09c3f10e543182a3b2ffa6148b26222d31c94f5744c8cc3f242304f9c",
+    "p6_cache": [],
+    "p6_cache_dir": "/Users/macvxace/eeg-nullcheck/results/cache/census_p6",
+    "perm_computed": {},
+    "schema": "nullcheck-v2-harness/1",
+    "versions": {
+      "eeg_nullcheck": "1.0.0",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1"
+    },
+    "wall_s": 4.909471874998417
+  },
+  "started_utc": "2026-12-21T06:31:05+00:00",
+  "unit": {
+    "config": "configs/demo/bnci2014_001.yaml",
+    "dataset_id": "BNCI2014_001",
+    "estimator_id": "psd-lr",
+    "file": null,
+    "fit_scope": "pooled",
+    "key": "bnci2014_001/pooled-p3_psd-lr",
+    "key_sha256": "dd3d3238d71eb881a05e4686ab48c13b2d142b8b50e53dc42b673868c76146f1",
+    "kind": "pooled_classical",
+    "model": null,
+    "probes": [
+      "P3"
+    ],
+    "repo": null,
+    "revision": null,
+    "role": "pooled representation diagnostic (owner Q6)",
+    "sha256": null,
+    "stem": "bnci2014_001",
+    "tag": "D-B"
+  }
+}

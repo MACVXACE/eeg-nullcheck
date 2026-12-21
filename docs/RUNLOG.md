@@ -625,3 +625,43 @@
 - BLOCKED.md 2026-12-21 Rule 6 entry marked resolved. Next (owner): from the repo root,
   `.venv/bin/python scripts/shortcut_census.py --data ~/data/nullcheck-fm --out results/census` resumes at
   bnci2014_001/ts-lr.
+
+## 2026-12-21 — NC-V2-001: live Module C census complete (plan §9 step 5, part C); artifacts committed
+
+- Run by the owner from the repo root (started 2026-12-20; resumed after the 2026-12-21 Rule 6 fix):
+  `.venv/bin/python scripts/shortcut_census.py --data ~/data/nullcheck-fm --out results/census`.
+  `census.lock` was removed at exit. No unit or aggregate was recomputed in this session.
+- Artifact SHA-256s (all under `results/census/`):
+  - `plan.json` `b6b5fc593362b17841bd198f2ac88cb394086c75de0c01e94f1c438c64affc5a` (unchanged since the plan was
+    written on 2026-12-20).
+  - `census.json` `35e3b6f54bd2de986102729b862f49a1e7f05c6111f08bdb6f3561a5b5a4ccc5`
+  - `census.md` `cd6976c18ac0aa15faa44415b9f46c1713599be5c367a455014a096a8bfe7f16`
+  - `census.svg` `d7bd8f34c30c66c0dba4f6e58c6cbea5c9b3bb45bdf6ea521af5b84a44725e01`
+- Consistency checks (read-only, scratch script, nothing in `results/` written):
+  - `plan.json` pins the signed packet `1388c0cf74958a72775aa01592c29a8b556e64bc6fbd57fc8d5463c3afa50ac6` and the
+    manifest `241bc44f…`. `census.json` `plan_sha256`, `packet_sha256`, `manifest_sha256` and `oracle` equal
+    `plan.json`. A fresh `build_plan()` (hashing only) is byte-identical to `plan.json`, so no pinned input drifted
+    during the run.
+  - 36/36 plan units pass `unit_complete`. Each `done.json` file hash equals the file on disk and the `units` entry in
+    `census.json`. No file under `units/` is unlisted.
+  - `census.json` rows: 24 in plan order, 8 per dataset, 21 `AUDITED` and 3 `SKIPPED (channel map)` (MIRepNet).
+    `pooled_identity_runs`: 12.
+  - Rule 6 (`census.json` `consistency`): 6/6 classical units passed, 0 differences in
+    5830 + 5830 + 3049 + 3049 + 3081 + 2874 = 23,713 compared values (ds004504, bnci2014_001, lee2019_mi; ts-lr,
+    psd-lr). Each `v1_sha256` equals `results/demo/SHA256SUMS`, `plan.json` `v1_reports` and the file on disk.
+  - P7 (`census.json` `p7_cards`): 6/6 live cards (fetched 2026-12-20 15:57Z) match the manifest revision and
+    README SHA-256.
+  - Rule 7 (`census.json` `surprising_cells`): empty. BLOCKED.md was not changed by the run. This is as predicted in
+    the 2026-12-20 entry: P1 is RED in every audited row, so `summary_state` is RED in 21/21 rows.
+  - Pure aggregation: `aggregate()` run on a scratch copy of `results/census/` reproduces `census.json`, `census.md`
+    and `census.svg` byte for byte. `census.md` states the plan and packet SHA-256s.
+- Every census number is in `results/census/census.json`, copied from `results/census/units/*/*/nullcheck-report.json`
+  (or `esfr()` over them). None is retyped here.
+- Committed: all of `results/census/` (plan, aggregates, 36 unit folders and `units/_p7/`, 115 files, 4.6 MB).
+  Neither `.gitignore` nor plan §5.4/§9 excludes `units/`. The unit reports are the JSON sources that CLAUDE.md §6
+  requires, and the hashes in `census.json` refer to them. As in `results/demo/`, the reports' provenance holds
+  absolute local paths. They are not rewritten, because that would break the pinned hashes. The P6 null cache stays
+  in the ignored `results/cache/`.
+- Git state before the commit: no tracked file modified, and the only untracked files were under `results/census/`.
+- Commands: `.venv/bin/pytest -q` → 323 passed, 346 warnings in 797 s. `.venv/bin/ruff check src tests scripts examples` →
+  all checks passed. `.venv/bin/mypy --strict src/` → no issues in 40 source files.

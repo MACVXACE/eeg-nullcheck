@@ -1,0 +1,220 @@
+{
+  "harness": {
+    "dataset_sha256": "d3d176d274b633631b2e71a5b48b86b776b57f41703cacf8f73424ac4f44b1d0",
+    "fit_log": [
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "40a0160e047c202d112c1de3caf7c668c85617b29379670daf1f694f80a43585",
+        "fold": "naive/pooled/0",
+        "n_fit": 3200,
+        "n_predict": 800,
+        "predict_rows_sha256": "34d1f50b06d77152fe1dfc81a08509bcf4c720855bc0e6d81f55f46e2a968360",
+        "probe": "headline"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "56693f2b1fb38d1339c9fb084aeb21cc48428ed7f5ef825ba5edfc08ddf737b9",
+        "fold": "naive/pooled/1",
+        "n_fit": 3200,
+        "n_predict": 800,
+        "predict_rows_sha256": "9286bd818ad619831f48d528af7a17bbac59bf80613fe50f391c8c102a7e17bf",
+        "probe": "headline"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "dc6c0b21afedc13e8a61eb3f13c657bb9f6e19ffa69d4ed64171731f1cc8102f",
+        "fold": "naive/pooled/2",
+        "n_fit": 3200,
+        "n_predict": 800,
+        "predict_rows_sha256": "c4c40af5556f857db5efc185509d1221829abca9cb092be5681b7b66abdc41c6",
+        "probe": "headline"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "117318c99f756f85e0f42c7dcb6e1ec2295074cd6de30be2b4f24ce41d091558",
+        "fold": "naive/pooled/3",
+        "n_fit": 3200,
+        "n_predict": 800,
+        "predict_rows_sha256": "f79061bd07ce5606ccece90c1e238b956d4905bedee3b6d782cfc5cbf3925c6b",
+        "probe": "headline"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "2dbb3475c784a004ad02152f663c29270b674f97e6f0e495ce771b1324ab8a1e",
+        "fold": "naive/pooled/4",
+        "n_fit": 3200,
+        "n_predict": 800,
+        "predict_rows_sha256": "5a684a1b7034f2f31c7f7ad480e6bcfca98ee8847b40f73a6c2cf347ed0988ad",
+        "probe": "headline"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "40a0160e047c202d112c1de3caf7c668c85617b29379670daf1f694f80a43585",
+        "fold": "naive/pooled/0",
+        "n_fit": 3200,
+        "n_predict": 800,
+        "predict_rows_sha256": "34d1f50b06d77152fe1dfc81a08509bcf4c720855bc0e6d81f55f46e2a968360",
+        "probe": "headline"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "56693f2b1fb38d1339c9fb084aeb21cc48428ed7f5ef825ba5edfc08ddf737b9",
+        "fold": "naive/pooled/1",
+        "n_fit": 3200,
+        "n_predict": 800,
+        "predict_rows_sha256": "9286bd818ad619831f48d528af7a17bbac59bf80613fe50f391c8c102a7e17bf",
+        "probe": "headline"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "dc6c0b21afedc13e8a61eb3f13c657bb9f6e19ffa69d4ed64171731f1cc8102f",
+        "fold": "naive/pooled/2",
+        "n_fit": 3200,
+        "n_predict": 800,
+        "predict_rows_sha256": "c4c40af5556f857db5efc185509d1221829abca9cb092be5681b7b66abdc41c6",
+        "probe": "headline"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "117318c99f756f85e0f42c7dcb6e1ec2295074cd6de30be2b4f24ce41d091558",
+        "fold": "naive/pooled/3",
+        "n_fit": 3200,
+        "n_predict": 800,
+        "predict_rows_sha256": "f79061bd07ce5606ccece90c1e238b956d4905bedee3b6d782cfc5cbf3925c6b",
+        "probe": "headline"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "2dbb3475c784a004ad02152f663c29270b674f97e6f0e495ce771b1324ab8a1e",
+        "fold": "naive/pooled/4",
+        "n_fit": 3200,
+        "n_predict": 800,
+        "predict_rows_sha256": "5a684a1b7034f2f31c7f7ad480e6bcfca98ee8847b40f73a6c2cf347ed0988ad",
+        "probe": "headline"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "40a0160e047c202d112c1de3caf7c668c85617b29379670daf1f694f80a43585",
+        "fold": "naive/pooled/0",
+        "n_fit": 3200,
+        "n_predict": 800,
+        "predict_rows_sha256": "34d1f50b06d77152fe1dfc81a08509bcf4c720855bc0e6d81f55f46e2a968360",
+        "probe": "P3"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "56693f2b1fb38d1339c9fb084aeb21cc48428ed7f5ef825ba5edfc08ddf737b9",
+        "fold": "naive/pooled/1",
+        "n_fit": 3200,
+        "n_predict": 800,
+        "predict_rows_sha256": "9286bd818ad619831f48d528af7a17bbac59bf80613fe50f391c8c102a7e17bf",
+        "probe": "P3"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "dc6c0b21afedc13e8a61eb3f13c657bb9f6e19ffa69d4ed64171731f1cc8102f",
+        "fold": "naive/pooled/2",
+        "n_fit": 3200,
+        "n_predict": 800,
+        "predict_rows_sha256": "c4c40af5556f857db5efc185509d1221829abca9cb092be5681b7b66abdc41c6",
+        "probe": "P3"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "117318c99f756f85e0f42c7dcb6e1ec2295074cd6de30be2b4f24ce41d091558",
+        "fold": "naive/pooled/3",
+        "n_fit": 3200,
+        "n_predict": 800,
+        "predict_rows_sha256": "f79061bd07ce5606ccece90c1e238b956d4905bedee3b6d782cfc5cbf3925c6b",
+        "probe": "P3"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "2dbb3475c784a004ad02152f663c29270b674f97e6f0e495ce771b1324ab8a1e",
+        "fold": "naive/pooled/4",
+        "n_fit": 3200,
+        "n_predict": 800,
+        "predict_rows_sha256": "5a684a1b7034f2f31c7f7ad480e6bcfca98ee8847b40f73a6c2cf347ed0988ad",
+        "probe": "P3"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "40a0160e047c202d112c1de3caf7c668c85617b29379670daf1f694f80a43585",
+        "fold": "naive/pooled/0",
+        "n_fit": 3200,
+        "n_predict": 800,
+        "predict_rows_sha256": "34d1f50b06d77152fe1dfc81a08509bcf4c720855bc0e6d81f55f46e2a968360",
+        "probe": "P3/identity"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "56693f2b1fb38d1339c9fb084aeb21cc48428ed7f5ef825ba5edfc08ddf737b9",
+        "fold": "naive/pooled/1",
+        "n_fit": 3200,
+        "n_predict": 800,
+        "predict_rows_sha256": "9286bd818ad619831f48d528af7a17bbac59bf80613fe50f391c8c102a7e17bf",
+        "probe": "P3/identity"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "dc6c0b21afedc13e8a61eb3f13c657bb9f6e19ffa69d4ed64171731f1cc8102f",
+        "fold": "naive/pooled/2",
+        "n_fit": 3200,
+        "n_predict": 800,
+        "predict_rows_sha256": "c4c40af5556f857db5efc185509d1221829abca9cb092be5681b7b66abdc41c6",
+        "probe": "P3/identity"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "117318c99f756f85e0f42c7dcb6e1ec2295074cd6de30be2b4f24ce41d091558",
+        "fold": "naive/pooled/3",
+        "n_fit": 3200,
+        "n_predict": 800,
+        "predict_rows_sha256": "f79061bd07ce5606ccece90c1e238b956d4905bedee3b6d782cfc5cbf3925c6b",
+        "probe": "P3/identity"
+      },
+      {
+        "disjoint": true,
+        "fit_rows_sha256": "2dbb3475c784a004ad02152f663c29270b674f97e6f0e495ce771b1324ab8a1e",
+        "fold": "naive/pooled/4",
+        "n_fit": 3200,
+        "n_predict": 800,
+        "predict_rows_sha256": "5a684a1b7034f2f31c7f7ad480e6bcfca98ee8847b40f73a6c2cf347ed0988ad",
+        "probe": "P3/identity"
+      }
+    ],
+    "oracle_sha256": "95c6dac09c3f10e543182a3b2ffa6148b26222d31c94f5744c8cc3f242304f9c",
+    "p6_cache": [],
+    "p6_cache_dir": "/Users/macvxace/eeg-nullcheck/results/cache/census_p6",
+    "perm_computed": {},
+    "schema": "nullcheck-v2-harness/1",
+    "versions": {
+      "eeg_nullcheck": "1.0.0",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1"
+    },
+    "wall_s": 31.770035291003296
+  },
+  "started_utc": "2026-12-21T08:15:48+00:00",
+  "unit": {
+    "config": "configs/demo/lee2019_mi.yaml",
+    "dataset_id": "Lee2019_MI",
+    "estimator_id": "psd-lr",
+    "file": null,
+    "fit_scope": "pooled",
+    "key": "lee2019_mi/pooled-p3_psd-lr",
+    "key_sha256": "50c2a6eb31b66897c316311c398ec6a57e6c76f3206a9c1e00452a548ab7683b",
+    "kind": "pooled_classical",
+    "model": null,
+    "probes": [
+      "P3"
+    ],
+    "repo": null,
+    "revision": null,
+    "role": "pooled representation diagnostic (owner Q6)",
+    "sha256": null,
+    "stem": "lee2019_mi",
+    "tag": "D-C"
+  }
+}
