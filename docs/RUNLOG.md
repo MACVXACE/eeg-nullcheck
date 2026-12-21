@@ -714,3 +714,49 @@
 - Commands: `.venv/bin/pytest -q tests/unit/test_action.py` → 35 passed. `.venv/bin/ruff check src tests scripts
   examples` → all checks passed. `.venv/bin/mypy --strict src/` → no issues in 40 source files. `.venv/bin/pytest -q` →
   358 passed, 346 warnings in 793 s.
+
+## 2026-12-21 — NC-V2-001: V2 release prep (README census/Action/RFC sections, version 2.0.0)
+
+- **Pin check (read-only).**
+  - `README.md`, `pyproject.toml`, `src/eeg_nullcheck/__init__.py` and `.github/workflows/ci.yml` are not pinned in
+    `eval/LOCK.sha256`, `docs/V2_PREREG_MANIFEST.json` `repo_files` or `results/census/plan.json`. The only `README.md`
+    keys in `plan.json` are the model-card fixtures under `pins.fixtures`.
+  - `plan.json` and the manifest contain no `1.0.0`.
+- **Version 1.0.0 → 2.0.0** (`pyproject.toml`, `eeg_nullcheck.__version__`). `__version__` feeds:
+  - `oracle.version` in new reports. Census Rule 6 already ignores this field (`fm/census.py` ignore list), and the
+    v1.0 demo reports record `0.1.0.dev0`;
+  - the in-memory engine L1 key (`probes/engine.py`, cache only);
+  - the P6 null-cache key (`fm/harness.py` `numeric_versions`), so existing `results/cache/` entries will miss and
+    recompute. The cache is ignored by git; all 36 census units are complete;
+  - the `nullcheck_version` field of new `export.json` files. `verify()` does not compare it.
+  - `aggregate()` reads only the stored unit reports. The oracle (`eval/LOCK.sha256`) is unchanged.
+  - The `.venv` editable-install metadata still reads 1.0.0 until `pip install -e .`; no code reads it.
+- **README:**
+  - `## Foundation-model shortcut census (NC-V2-001)` after the demo results. It links the signed packet (SHA-256
+    re-checked: `1388c0cf…`), `census.md` and `census.json`, and embeds `census.svg`;
+  - the four P7/ESFR non-claims, copied verbatim from `census.md`;
+  - `## GitHub Action (CI report gate)` and `## Upstream RFC drafts (not submitted)`.
+- **Sources of the README numbers:** every one was recomputed from `results/census/census.json` `rows`/`consistency`
+  in a read-only scratch script, not retyped from `census.md`:
+  - 21 AUDITED rows, all RED. Rule 6: 23,713 values, 0 differences, 6/6 passed.
+  - D-A FM headline 0.697–0.798, honest 0.599–0.688, tax 9.4–11.0, P3 subject-ID 0.501–0.744 (chance 0.015).
+  - D-B/D-C FM headline 0.497–0.541 (chance 0.5), tax −3.8 to 2.6, P5/P6 N/A ("headline near chance").
+  - Pooled ESFR 0.552–0.937 (four FMs); `signal-jepa` ESFR 0.127–0.132.
+  - MIRepNet 30/24/9 of 45 channels missing.
+- **Correction of a requested phrase:** "signal-jepa near chance on subject identity" was not written. Its P3
+  subject-ID accuracy is above chance on every dataset:
+  - D-A 0.123 vs 0.015 (`results/census/units/ds004504/fm_signal-jepa@d7ce10fd888f/nullcheck-report.json`
+    `probes.P3.metrics`);
+  - D-B 0.216 vs 0.111 and D-C 0.212 vs 0.100 (`results/census/units/{bnci2014_001,lee2019_mi}/pooled-p3_fm_signal-jepa@d7ce10fd888f/nullcheck-report.json`).
+  - The README says its identity signal is far below the log-PSD reference.
+- **CI (`.github/workflows/ci.yml`, not edited).** The data-free steps were run on a fresh `git clone` of `01609ce`,
+  with `HOME` set to an empty folder and `PYTHONPATH` set to the clone's `src`. Results: no-synthetic + oracle lock
+  2 passed; `tests/unit` 271 passed (including `test_census.py` and `test_action.py`); ruff clean; mypy clean.
+  - A `uses: ./` self-test step was not added. Every committed report fails the gate (RED, or SKIPPED → 2). A
+    composite step's outcome cannot distinguish exit 1 from 2, so `outcome == failure` would also pass on broken
+    wiring. A meaningful pass control would need an altered report copy in CI. `tests/unit/test_action.py` already
+    covers the exit codes.
+- No number was computed. No file under `results/`, `docs/V2_PREREG_PACKET.md`, `docs/V2_PREREG_MANIFEST.json` or
+  `eval/LOCK.sha256` changed.
+- Commands: `.venv/bin/ruff check src tests scripts examples` → all checks passed. `.venv/bin/mypy --strict src/` → no
+  issues in 40 source files. `.venv/bin/pytest -q` → 358 passed, 346 warnings in 830 s (version 2.0.0).

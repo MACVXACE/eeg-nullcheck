@@ -99,6 +99,38 @@ eeg-nullcheck demo                                            # the three locked
 `mne_bids.read_raw_bids` can read. Errors are numbered (`NC-E001`–`NC-E011`) and never fall back to other data. A
 missing or hash-mismatched file stops the run.
 
+## GitHub Action (CI report gate)
+
+[`action.yml`](action.yml) gates an existing `nullcheck-report.json` in CI. It does not run an audit, because CI has no
+data. Pin it to a commit of this repository:
+
+```yaml
+- uses: <owner>/eeg-nullcheck@<commit-sha>
+  with:
+    report: reports/my-run/nullcheck-report.json
+    fail-on: RED          # or AMBER; default RED
+```
+
+- **Oracle check:** the report's `oracle.locked_config_sha256` must equal the `src/eeg_nullcheck/core/locked.yaml`
+  entry of `eval/LOCK.sha256` at the pinned ref. A report made under edited thresholds is rejected.
+- **Exit codes:**
+  - `0`: `summary_state` is below `fail-on`;
+  - `1`: `summary_state` is at or above `fail-on`;
+  - `2`: report rejected. Causes: a missing or malformed report, an oracle hash mismatch, a `summary_state` other than
+    GREEN/AMBER/RED (SKIPPED and N/A never count as GREEN), or a `fail-on` other than RED/AMBER.
+- Inputs reach the script only through environment variables. The script uses only the Python standard library and
+  needs `python3` on the runner. Nothing is installed.
+
+## Upstream RFC drafts (not submitted)
+
+Two draft outlines, not yet submitted upstream:
+- [`docs/rfc/braindecode_training_data.md`](docs/rfc/braindecode_training_data.md): machine-readable training data on
+  braindecode model cards;
+- [`docs/rfc/moabb_evaluation_hook.md`](docs/rfc/moabb_evaluation_hook.md): split visibility and accession semantics in
+  MOABB.
+
+Each one lists the format and provenance gaps P7 and P1/P2 ran into in this repository.
+
 ## Reproduce the demos
 
 ```sh
@@ -130,6 +162,49 @@ every run because a shuffled split shares the units each claim needs held out. T
 shortcut. The pre-registered hypotheses H1–H3 held. The write-up, with H4–H5, is in
 [`docs/TECHNICAL_NOTE.md`](docs/TECHNICAL_NOTE.md).
 
+## Foundation-model shortcut census (NC-V2-001)
+
+The census audits frozen embeddings from six `braindecode/` foundation-model checkpoints on the three demo datasets.
+Each embedding is mean-pooled and read out with `StandardScaler` plus the locked `LogisticRegression`. The audit uses
+the same locked P1–P6 oracle and user split as the demo, next to `ts-lr` and `psd-lr`. Two context panels sit beside the
+locked states and never change `summary_state`:
+- P7, a model-card pretraining-data check;
+- ESFR = (FM subject-ID accuracy − chance) / (log-PSD subject-ID accuracy − chance).
+
+Roster, settings and exploratory hypotheses FH1–FH4 were signed before any FM score existed, in
+[`docs/V2_PREREG_PACKET.md`](docs/V2_PREREG_PACKET.md) (SHA-256
+`1388c0cf74958a72775aa01592c29a8b556e64bc6fbd57fc8d5463c3afa50ac6`). FH1–FH4 are reported as values only. Full matrix:
+[`results/census/census.md`](results/census/census.md). Every value is in
+[`results/census/census.json`](results/census/census.json), copied from
+`results/census/units/*/*/nullcheck-report.json`.
+
+![shortcut_tax_pp (P2 naive headline − honest, pp, paired CI) per estimator on D-A, D-B and D-C, with each model's P7 state](results/census/census.svg)
+
+- **Classical parity (Rule 6).** The census re-ran `ts-lr` and `psd-lr` on all three datasets. All six unit reports
+  match their v1.0 demo reports, with 0 differences in 23,713 compared values (`census.json` `consistency`).
+- **D-A `ds004504` (cross-subject, 65 subjects).** Four FMs score above chance (headline 0.697–0.798):
+  - `shortcut_tax_pp` is 9.4–11.0. P2 is RED for `eegpt-pretrained` and `STEEGFormer-base`, AMBER for
+    `cbramod-pretrained` and `labram-pretrained`.
+  - P3 is RED for all four, with 65-way subject-ID accuracy 0.501–0.744 (chance 0.015).
+  - Their honest scores (0.599–0.688) are below `psd-lr` (0.711) and `ts-lr` (0.727). The classical decoders' own tax
+    is larger: 12.2 (`psd-lr`) and 17.4 (`ts-lr`).
+  - `signal-jepa` is near chance (headline 0.533). Its P3 is N/A.
+- **D-B `BNCI2014_001` and D-C `Lee2019_MI` (cross-session, per-subject fits).**
+  - All five audited FMs have headlines of 0.497–0.541 on these two-class tasks (chance 0.500), with
+    `shortcut_tax_pp` from −3.8 to 2.6. With so little task signal, a near-zero tax does not show an absence of
+    shortcuts. The near-chance guard (NC-13) sets P5 and P6 to N/A in these rows.
+  - In the pooled P3 diagnostic (owner Q6), ESFR is 0.552–0.937 for `cbramod-pretrained`, `eegpt-pretrained`,
+    `labram-pretrained` and `STEEGFormer-base`: a linear readout recovers subject identity from these embeddings while
+    the task stays near chance.
+  - `signal-jepa`'s ESFR is 0.127–0.132 across all three datasets: its subject-ID accuracy is above chance, but far
+    below the log-PSD reference.
+- **Not evaluated.**
+  - `mirepnet-pretrained` is SKIPPED (channel map) on all three datasets: 30, 24 and 9 of its 45 template channels are
+    missing from D-A, D-B and D-C, and no channel is interpolated (owner Q15).
+  - FH1 (tax of P7-RED vs P7-GREEN FMs) is not informative: D-A has no P7-RED FM, and on D-B and D-C every compared FM
+    is near chance. P7 is RED for `STEEGFormer-base` on D-B and for `signal-jepa` and `mirepnet-pretrained` on D-C.
+- `summary_state` is RED in all 21 audited rows. As in the demo, P1 is RED for the shuffled user split.
+
 ## What the verdicts do not mean (non-claims, SPEC §1)
 
 - **GREEN** means "these six probes did not detect a shortcut." It does **not** mean the result is valid.
@@ -140,6 +215,13 @@ shortcut. The pre-registered hypotheses H1–H3 held. The write-up, with H4–H5
   - NullCheck never claims any band or channel is purely muscle or purely ocular.
 - NullCheck does not evaluate, name or score any published paper. Demo results are produced by NullCheck's own default pipelines on public data.
 - All probe results are **lower bounds** on confounding. Shortcuts not covered by P1–P6 can exist.
+
+Foundation-model census, P7 and ESFR (verbatim from [`results/census/census.md`](results/census/census.md)):
+
+- P7 GREEN means the target dataset is not in this model card's declared training data. It does not mean these weights never saw it: a dataset missing from a card is not proof of absence.
+- P7 RED means the card declares the target dataset, or a corpus containing it, in the data that shaped these weights. It does not show that a downstream score is invalid, and it does not name or score any paper.
+- P7 reads only the card's `datasets:` list and its braindecode training-data table. Subject-, session- and validation-level notes are printed verbatim and never change the verdict.
+- Context only (owner Q7): no threshold and no verdict. ESFR compares how much subject identity a linear model reads from the frozen embedding versus from log-PSD features under the same split; it does not say that the embedding encodes identity for any other model or task.
 
 ## Limitations
 
