@@ -124,9 +124,9 @@ data. Pin it to a commit of this repository:
 ## Upstream RFC drafts (not submitted)
 
 Two draft outlines, not yet submitted upstream:
-- [`docs/rfc/braindecode_training_data.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/docs/rfc/braindecode_training_data.md): machine-readable training data on
+- [`docs/rfc/braindecode_training_data.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.1/docs/rfc/braindecode_training_data.md): machine-readable training data on
   braindecode model cards;
-- [`docs/rfc/moabb_evaluation_hook.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/docs/rfc/moabb_evaluation_hook.md): split visibility and accession semantics in
+- [`docs/rfc/moabb_evaluation_hook.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.1/docs/rfc/moabb_evaluation_hook.md): split visibility and accession semantics in
   MOABB.
 
 Each one lists the format and provenance gaps P7 and P1/P2 ran into in this repository.
