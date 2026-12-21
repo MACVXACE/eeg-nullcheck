@@ -152,14 +152,14 @@ For each epoch window `[t0, t1]` relative to its anchor:
 | NC-E009 | `--moabb` dataset not in verified list | The list |
 | NC-E010 | `mne_bids.read_raw_bids` failed | File path + original exception |
 | NC-E011 | Estimator not clonable or not sklearn-compatible | Failing check |
+| NC-E012 | `AuditDataset`, builder input, split, DSP, or locked config fails an internal consistency check (array shape/dtype/finiteness, `sfreq`, metadata/labels/trial indices, channel names, `aux`/`eeg_pre`/`pre_valid` invariants, split session/block counts, or invalid windows/classes) | Failing check and offending field, shape, or value |
+| NC-E013 | P7 URL outside the NC-V2-001 read-only Hugging Face allowlist, or a repo that is not `braindecode/<name>` (raised before any socket opens) | The refused URL or repo |
+| NC-E014 | Model card revision or content disagrees: commit SHA changed during the fetch; Hub metadata has no valid SHA or names another repo; README `datasets:` ≠ Hub `cardData.datasets`; snapshot folder name ≠ its `api.json` SHA; census only: a stored response fails its SHA-256, a URL returns different bytes or was not fetched in this run, the live card ≠ the pinned commit/README, or the live P7 verdict ≠ the pre-registered one | Repo or URL and the two differing values |
+| NC-E015 | Model card format changed: frontmatter not a mapping or not closed by `---`; marker not followed by `## Training data`; no table, changed header or no separator line; a row without 4 cells or without a backticked id | The offending line or value |
+| NC-E016 | Frozen-embedding file fails a Module B check: sidecar, file SHA-256, npz keys, provenance schema, array dtype/shape/finiteness, P5 pre-window table, channel names or renames, model kind or card fields, container fields or hash, per-epoch or per-P5-window SHA-256 | Which check failed and the two values |
+| NC-E017 | A cached P6 null is unreadable, or fails its stored key pre-image, its checksum, or the recomputation of permutations 0–1 | Cache file path and the failed check |
 
 Every error is a subclass of `NullCheckError`. **No error path falls back to other or substitute data.**
-
-| NC-E013 | P7 URL or repo outside the NC-V2-001 read-only Hugging Face allowlist | The refused URL or repo |
-| NC-E014 | Model card changed during the fetch, its `datasets:` list disagrees with the Hub metadata, or a snapshot folder name doesn't match its commit SHA | Repo, the two SHAs or the two dataset lists |
-| NC-E015 | The card's training-data section no longer has the expected heading, table header or 4-column rows | Repo and the offending line |
-| NC-E016 | Embedding file's SHA-256, container hash, epoch hashes or model-card SHA don't match the audited dataset (Module B) | Which check failed |
-| NC-E017 | A cached P6 null fails its stored key, checksum or the permutation 0–1 recomputation | Cache file path and the failed check |
 
 ### 2.5 CLI (scoped; the Python API covers everything else)
 
