@@ -164,6 +164,8 @@ shortcut. The pre-registered hypotheses H1–H3 held. The write-up, with H4–H5
 
 ## Foundation-model shortcut census (NC-V2-001)
 
+Preprint: [10.5281/zenodo.25504703](https://doi.org/10.5281/zenodo.25504703) (`paper/main.pdf`).
+
 The census audits frozen embeddings from six `braindecode/` foundation-model checkpoints on the three demo datasets.
 Each embedding is mean-pooled and read out with `StandardScaler` plus the locked `LogisticRegression`. The audit uses
 the same locked P1–P6 oracle and user split as the demo, next to `ts-lr` and `psd-lr`. Two context panels sit beside the

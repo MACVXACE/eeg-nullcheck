@@ -879,3 +879,6 @@
   no issues in 40 source files (the new scripts also pass). no-synthetic + oracle lock → 2 passed.
   `scripts/verify_paper.py` → 991 passed, 0 failed. `scripts/audit_rfcs.py` → 96 passed, 0 failed.
   `.venv/bin/pytest -q` → 359 passed (358 + the new demo test), 346 warnings (unchanged) in 905.88 s.
+
+## 2026-12-22 — Preprint DOI & upstream RFC log
+- Published `NC-V2-001` preprint on Zenodo: https://doi.org/10.5281/zenodo.25504703
