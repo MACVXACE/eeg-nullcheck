@@ -760,3 +760,58 @@
   `eval/LOCK.sha256` changed.
 - Commands: `.venv/bin/ruff check src tests scripts examples` → all checks passed. `.venv/bin/mypy --strict src/` → no
   issues in 40 source files. `.venv/bin/pytest -q` → 358 passed, 346 warnings in 830 s (version 2.0.0).
+
+## 2026-12-21 — v2-deliverables: NC-V2-001 preprint, RFC audit + checklist, PyPI dry-run audit (branch `v2-deliverables`)
+
+- **Branch** `v2-deliverables` off `master` at `db31d28`, the commit tag `v2.0.0` points to. Not pushed. Nothing was
+  uploaded to PyPI, and no issue, discussion or PR was opened upstream.
+- **Pins (read-only; all byte-identical to `git show v2.0.0:<path>`).** `docs/V2_PREREG_PACKET.md` `1388c0cf…`,
+  `eval/LOCK.sha256` `9eb02604…`, `results/census/plan.json` `b6b5fc59…`, `results/census/census.json` `35e3b6f5…`,
+  `results/census/census.md` `cd6976c1…`, `results/census/census.svg` `d7bd8f34…`. `git diff v2.0.0 --stat` over
+  `results/`, the packet, the manifest and `eval/` is empty.
+- **Preprint (`paper/`).**
+  - `scripts/build_paper_assets.py` writes `paper/generated/macros.tex` (602 macros, each with a source comment naming
+    its `census.json`/`plan.json` path or installed-package field), `tables.tex` (D-A, D-B, D-C, Rule 6, FH1–FH4),
+    `fig1_shortcut_tax.pdf` and `fig2_esfr_vs_task.pdf` (vector; P7 states as text and marker shape). It asserts the
+    prose preconditions (e.g. 4 above-chance FMs on D-A, every D-B/D-C FM near chance) and stops if any fails. Output
+    is byte-deterministic: macros `595a3c80…`, tables `132e9b89…`, fig1 `0b402941…`, fig2 `1b483918…`.
+  - `paper/main.tex` prints no number by hand: every value is a macro or comes from `tables.tex`. `paper/references.bib`
+    holds 13 `% VERIFY_CITE:` flags, one above each entry with a detail not readable locally. The braindecode
+    authors/title/DOI come verbatim from the identical citation block in 10 committed card fixtures; only its year is
+    flagged.
+  - `scripts/verify_paper.py` (independent re-parse of `census.json`/`plan.json`, unit report SHA-256s and the six
+    pins; rebuilds the assets into a temp dir and byte-compares; checks verbatim non-claims, the AI disclosure, banned
+    words, hand-typed census numbers, cite keys, and the TeX log): **991 checks passed, 0 failed**. A deliberate
+    tamper test (one macro altered, one census decimal typed into `main.tex`) was caught (3 failures), then reverted.
+  - Compiled with Tectonic 0.16.9 into a scratch dir: 15 pages, 0 errors, 0 undefined references/citations, 0
+    overfull hboxes; one underfull hbox in the bibliography (badness 4846). BibTeX warns "empty year" for entries
+    whose year was not invented. `paper/main.pdf` committed.
+  - **Network:** Tectonic fetched its TeX bundle files (e.g. `lmodern.sty`) read-only from its bundle server; this is
+    package installation under CLAUDE.md §9. No other network access.
+- **RFCs (`docs/rfc/`).** `scripts/audit_rfcs.py` re-checks every factual claim against the SHA-verified card
+  fixtures, the P7 source and installed moabb 1.7.2: **96 passed, 0 failed**.
+  - Corrections: (1) moabb result records hold counts, never indices, and `WithinSessionEvaluation` yields one
+    fold-averaged record per session unless `cv_class` defines `get_metadata` (the draft said "scores per fold").
+    (2) The `nemar_id` count is now defined as public non-abstract `BaseDataset` subclasses exported by
+    `moabb.datasets`: 156 of 161 (a walk over all subclasses, including base and private classes, gives 164 of 190).
+    (3) The braindecode accessor name `model.card_data.training_data` was removed: braindecode is not installed here,
+    so the existing accessor was not inspected. (4) The P7 cross-check is described as README `datasets:` vs Hub
+    `cardData.datasets`, as `parse_card` implements it.
+  - Every internal link is pinned to `https://github.com/MACVXACE/eeg-nullcheck/{blob,tree}/v2.0.0/…`, and each
+    target is checked to exist at the tag. Both files keep "draft outline, not yet submitted upstream".
+  - `docs/rfc/SUBMISSION_CHECKLIST.md`: target repository/tab, title, body mapping, the checks passed, and the
+    pre-posting items (the MOABB outline's own §4 says its code backing must be written first).
+- **PyPI dry run (no upload).** sdist + wheel built with `uv build` from a clean `git archive v2.0.0` in a scratch dir
+  (wheel `bb8e45c3…`, sdist `e78631c9…`). `uvx twine check --strict` (twine 7.0.0): both PASSED. Fresh Python 3.12
+  venv with the wheel: `import eeg_nullcheck` → `2.0.0`; `eeg-nullcheck --help` exit 0; `core/locked.yaml`,
+  `fm/aliases.yaml` and `fm/models.yaml` present in the wheel. Findings: no `LICENSE` file in the repository (BSD-3-Clause
+  requires the notice to travel with redistributions); no `[project.urls]`; no classifiers; `license = { text = … }`
+  instead of the PEP 639 SPDX string + `license-files`; README has 2 relative images and 15 relative links, which
+  break on PyPI; the sdist ships `results/`, `reports/`, `.claude/settings.json` and `BLOCKED.md` (2.75 MB);
+  `eeg-nullcheck demo` outside a checkout runs zero units, exits 0 and writes a `results/provenance.json` with empty
+  `runs`. Verdict: do not publish 2.0.0 as-is; cut 2.0.1 (owner decision; nothing changed here).
+- Commands: `.venv/bin/ruff check src tests scripts examples` → all checks passed. `.venv/bin/mypy --strict src/` →
+  no issues in 40 source files (the three new scripts also pass `mypy --strict`). `tests/test_no_synthetic.py` +
+  `tests/test_oracle_lock.py` → 2 passed. `.venv/bin/python scripts/verify_paper.py` → 991 passed, 0 failed.
+  `.venv/bin/python scripts/audit_rfcs.py` → 96 passed, 0 failed.
+  `.venv/bin/pytest -q` → 358 passed, 346 warnings in 940.80 s (same count and warnings as v2.0.0).

@@ -1,10 +1,14 @@
 # RFC outline: machine-readable training data on braindecode model cards
 
-Status: draft outline (NC-V2-001 Module D, `docs/V2_FM_PLAN.md` §6.2). Nothing has been sent upstream. Opening an
-issue or PR is outward-facing, so the owner decides whether and when to send it.
+**Status: draft outline, not yet submitted upstream.** Written for NullCheck v2.0.0 (NC-V2-001 Module D,
+[`docs/V2_FM_PLAN.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/docs/V2_FM_PLAN.md) §6.2). Nothing has been sent upstream. Opening an issue or PR is
+outward-facing, so the owner decides whether and when to send it. Every NullCheck link below is pinned to tag
+`v2.0.0`.
 
 Scope: the curated `braindecode/<repo>` Hugging Face model cards. Every card fact below is from the snapshots
-committed in `tests/fixtures/hf_cards/` (exact bytes, `SHA256SUMS`; plan §1.3 Table 1 gives the commit SHAs).
+committed in [`tests/fixtures/hf_cards/`](https://github.com/MACVXACE/eeg-nullcheck/tree/v2.0.0/tests/fixtures/hf_cards) (exact bytes,
+[`SHA256SUMS`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/tests/fixtures/hf_cards/SHA256SUMS); [plan](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/docs/V2_FM_PLAN.md) §1.3 Table 1 gives the commit
+SHAs).
 
 ## 1. Problem
 
@@ -16,7 +20,8 @@ The cards declare training data twice, in two shapes that are not equally machin
 | `<!-- braindecode:training-data -->` + `## Training data` | 4-column markdown table + free-text bullets | only by parsing prose |
 
 A consumer that needs more than the flat id list has to parse markdown. NullCheck's Probe P7
-(`src/eeg_nullcheck/fm/contamination.py`) does this, and the gaps it has to handle are:
+([`src/eeg_nullcheck/fm/contamination.py`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/src/eeg_nullcheck/fm/contamination.py)) does this, and the gaps it
+has to handle are:
 
 1. **Facts that exist only in prose.** Granularity below dataset level is in bullets, not fields:
    - `signal-jepa@d7ce10fd`: Lee2019 subjects 1–40 for training, 41–47 as SSL validation, 48–54 unused;
@@ -70,14 +75,17 @@ training_data:
 
 ## 3. Code backing
 
-- **Reference consumer:** `fm/contamination.py` (`parse_card`, `load_offline`, `fetch_live`) and the 15 committed
-  fixtures, tested by `tests/unit/test_p7_cards.py`. A structured block would replace `_training_section`,
+- **Reference consumer:** [`fm/contamination.py`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/src/eeg_nullcheck/fm/contamination.py) (`parse_card`,
+  `load_offline`, `fetch_live`) and the 15 committed [fixtures](https://github.com/MACVXACE/eeg-nullcheck/tree/v2.0.0/tests/fixtures/hf_cards), tested by
+  [`tests/unit/test_p7_cards.py`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/tests/unit/test_p7_cards.py). A structured block would replace `_training_section`,
   `NONRELEASE_TERMS` and the `subset_ids` regex with a schema check.
-- **Accessor:** a `model.card_data.training_data` accessor next to the existing `model.card_data.datasets`. Exact
-  placement to be agreed upstream.
+- **Accessor:** a Python accessor for the block, next to wherever braindecode exposes the card's `datasets` list
+  today. The existing braindecode accessor was not inspected for this draft (braindecode is not installed in
+  NullCheck's audit environment), so its name and placement are left to upstream.
 - **Conformance test:** run over every hosted curated card. It fails when the block and `datasets:` disagree, and when
-  a card has weights but no block. This is the same check P7 runs today against `cardData.datasets`
-  (`CardRevisionMismatch`, NC-E014).
+  a card has weights but no block. P7 already runs the analogous check between the README `datasets:` and the Hub
+  `cardData.datasets` (`CardRevisionMismatch`, NC-E014, in
+  [`parse_card`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/src/eeg_nullcheck/fm/contamination.py)).
 
 ## 4. Non-goals
 

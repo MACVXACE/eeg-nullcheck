@@ -1,0 +1,341 @@
+% NC-V2-001 technical preprint. Every census value enters through a \nc... macro (generated/macros.tex) or the
+% generated tables (generated/tables.tex); both are written by scripts/build_paper_assets.py from
+% results/census/census.json and checked by scripts/verify_paper.py. Do not type census numbers here.
+\documentclass[10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=0.9in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{seqsplit}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\cellalign}{cc}
+\newcommand{\nchash}[1]{\texttt{\expandafter\seqsplit\expandafter{#1}}}
+\input{generated/macros.tex}
+
+\title{The EEG shortcut tax: a pre-registered audit of frozen foundation-model embeddings with NullCheck}
+\author{Varun Bajpai}
+\date{NullCheck v\ncNullcheckVersion, ticket NC-V2-001}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We report a pre-registered census that audits frozen embeddings from \ncNFmRoster{} \texttt{braindecode/}
+foundation-model (FM) checkpoints, next to two classical decoders, on \ncNDatasets{} public EEG datasets. Every row
+is scored by the locked P1--P6 oracle of NullCheck under the same naive shuffled user split. Two context panels sit
+beside the locked states: P7, a model-card pretraining-data check, and ESFR, a ratio of subject-identity readouts.
+The census re-ran the classical rows, which match their v1.0 reports with \ncRuleSixDiffs{} differences in
+\ncRuleSixValues{} compared values. On D-A (\ncDAId, \ncDAClaim, \ncDANSubjects{} subjects), \ncDAFmAboveN{} FMs
+score above chance (headline \ncDAFmHeadlineMin--\ncDAFmHeadlineMax). Their \texttt{shortcut\_tax\_pp} is
+\ncDAFmTaxMin--\ncDAFmTaxMax{} percentage points (pp), against \ncDAPsdlrTax{} pp for \texttt{psd-lr} and
+\ncDATslrTax{} pp for \texttt{ts-lr}, and P3 Identity-Lookup is RED for all \ncDAFmAboveN. On D-B and D-C every
+audited FM is near chance (headline \ncDBDCFmHeadlineMin--\ncDBDCFmHeadlineMax), so a near-zero tax there does not
+show an absence of shortcuts. A pooled identity diagnostic on the same embeddings still gives ESFR
+\ncPooledESFRMin--\ncPooledESFRMax{} for the four FMs that are above chance on D-A. The exploratory hypotheses are
+reported as values only; FH1 is not informative, and one model was not evaluated because of its channel map.
+\end{abstract}
+
+\section{Introduction}
+
+A decoding score can be inflated by structure that is not the claimed neural effect: shared subjects or sessions
+between train and test folds, label order within runs, pre-stimulus activity, and non-neural signals. When each
+subject carries a single label, a model that recognises the subject and returns that subject's training label can
+score well without learning the condition~\citep{wang2024}. Generic leakage auditing tools already compare leaky and
+group-safe re-evaluations~\citep{leakproof}, and leakage in EEG decoding has been documented
+before~\citep{brookshire2024}. NullCheck~\citep{nullcheck} builds on this work. It runs a fixed battery of
+probes against a user's own pipeline and split, with verdict rules that were pre-registered and hash-locked before
+any demonstration result existed.
+
+Version 2 asks one question of frozen EEG foundation models. When their embeddings are read out by a linear model
+under the same evaluation as classical decoders, how much of the naive score is a split shortcut, and how much subject
+identity do the embeddings carry? This note reports the census that answers it for the pre-registered roster. It
+names model repositories only~\citep{card:cbramod,card:eegpt,card:labram,card:steegformer,card:signaljepa,card:mirepnet}
+and evaluates, names or scores no published paper.
+
+\section{Methods}
+
+\subsection{Locked audit oracle}
+
+Every row is audited by the P1--P6 probes of NullCheck, whose thresholds, permutation counts, windows and splits are
+fixed in \nolinkurl{src/eeg_nullcheck/core/locked.yaml} (SHA-256 \nchash{\ncShaLockedYaml}) and pinned by
+\nolinkurl{eval/LOCK.sha256} at gate~\ncOracleGate{} (SHA-256 \nchash{\ncShaLockFile}). The census changes none of them.
+The locked settings are seed \ncSeed; \ncNPermEstimator{} permutations for estimator probes and \ncNPermCheap{} for
+the P3 lookup and P4 nulls; \ncBootstrapB{} subject-bootstrap resamples with percentile intervals
+[\ncCILo, \ncCIHi]; and a near-chance guard that sets P3, P5 and P6 to N/A when headline $-$ chance $\le$
+\ncNearChanceDelta.
+\begin{itemize}
+  \item \textbf{P1 Split audit:} does any fold share a subject, session or run that the claim needs held out?
+  \item \textbf{P2 Honest re-split:} the drop from the naive headline to a split that matches the claim.
+  \item \textbf{P3 Identity-Lookup:} can recognising the subject and answering with its training label reach the
+        score? P3 also reports the subject-ID accuracy of the decoder's own features.
+  \item \textbf{P4 Trial order:} do trial position or within-run label order alone predict the labels?
+  \item \textbf{P5 Pre-stimulus:} can the pipeline decode the label from EEG that ends at least 0.2\,s before the
+        cue?
+  \item \textbf{P6 Non-neural signals:} can EOG, EMG or $>$40\,Hz EEG alone predict the labels?
+\end{itemize}
+Each probe returns RED, AMBER, GREEN, SKIPPED or N/A, and \texttt{summary\_state} is the worst scored state. Balanced
+accuracy is the metric throughout.
+
+\paragraph{Shortcut tax.} \texttt{shortcut\_tax\_pp} is the locked P2 gap: the naive headline minus the honest score,
+in percentage points, with its paired subject-bootstrap CI. Its state is the P2 verdict. It is a gap between two
+evaluations of the same pipeline, not a measure of validity.
+
+\subsection{Datasets}
+
+The census uses the three v1.0 demonstration datasets, loaded and processed exactly as in v1.0 (MOABB
+\ncMoabbVersion~\citep{moabb}, MNE \ncMneVersion~\citep{mne}, MNE-BIDS \ncMnebidsVersion~\citep{mnebids}).
+\begin{itemize}
+  \item \textbf{D-A} \ncDAId~\citep{ds004504}: Alzheimer's disease vs control, resting state. Claim \ncDAClaim, fit
+        scope \ncDAFitScope, \ncDANSubjects{} subjects, \ncDANEpochs{} segments. The recordings have no cue onsets,
+        so P5 is SKIPPED for every estimator.
+  \item \textbf{D-B} \ncDBId{} (BCI Competition IV 2a~\citep{tangermann2012}): left vs right hand motor imagery.
+        Claim \ncDBClaim, fit scope \ncDBFitScope, \ncDBNSubjects{} subjects, \ncDBNEpochs{} epochs.
+  \item \textbf{D-C} \ncDCId~\citep{lee2019,lee2019data}, subjects 1--10: left vs right hand motor imagery. Claim
+        \ncDCClaim, fit scope \ncDCFitScope, \ncDCNSubjects{} subjects, \ncDCNEpochs{} epochs.
+\end{itemize}
+
+\subsection{Estimators}
+
+\paragraph{Classical.} The locked \texttt{ts-lr} (OAS covariances, Riemannian tangent space, logistic regression)
+and \texttt{psd-lr} (log-PSD features, logistic regression) pipelines~\citep{pyriemann,sklearn}.
+
+\paragraph{Frozen FMs.} \ncNFmRoster{} checkpoints were fixed at pinned revisions before any FM score existed,
+chosen by P7 status and never by performance: \nolinkurl{cbramod-pretrained}, \nolinkurl{eegpt-pretrained},
+\nolinkurl{labram-pretrained}, \nolinkurl{STEEGFormer-base}, \nolinkurl{signal-jepa} and
+\nolinkurl{mirepnet-pretrained}, all under \texttt{braindecode/}. Embeddings were extracted on a separate GPU host with braindecode
+\ncBraindecodeVersion~\citep{braindecode}. The readout is the same for every model: the checkpoint's feature output,
+mean-pooled over every axis except batch and features. Preprocessing selects channels by name, converts volts to
+microvolts and resamples to the model's rate. It applies no band-pass, normalisation, alignment or channel
+interpolation. In the audit, each embedding file is hash-checked and verified against the rebuilt container, then read
+out by \texttt{StandardScaler} followed by the locked logistic regression. FM rows therefore measure frozen
+representations under a linear readout. They do not measure fine-tuned models.
+
+\subsection{Context panels: P7 and ESFR}
+
+\paragraph{P7 (model-card pretraining data).} P7 reads the pinned card's \texttt{datasets:} list and its braindecode
+training-data table. It is RED when the card declares the target dataset (rule R1) or a corpus containing it (R2).
+It is AMBER on weaker signals. The rules triggered in this census are a same-cohort dataset (A1), a private corpus
+row (A2), a description that marks data as not released (A3) and an ``Incomplete list'' note (A4). With no trigger it
+is GREEN. The cards were fetched live once, on
+\ncCardFetchDate, and had to match the pinned revisions. P7 never changes \texttt{summary\_state}.
+
+\paragraph{ESFR.} The embedding subject-fingerprinting ratio is
+\begin{equation*}
+\mathrm{ESFR} = \frac{A_{\mathrm{id}}(\mathrm{FM}) - c_{\mathrm{id}}}{A_{\mathrm{id}}(\text{log-PSD}) - c_{\mathrm{id}}},
+\end{equation*}
+where $A_{\mathrm{id}}$ is the P3 subject-ID accuracy of a linear readout under the same split and $c_{\mathrm{id}}$ is
+its chance level. The CI is a paired subject bootstrap. ESFR $= 0$ means subject-ID accuracy at chance. ESFR $=1$
+means as much identity as the log-PSD reference (\texttt{psd-lr}). On D-A the task reports measure subject identity
+directly. On D-B and D-C the models are fitted per subject, so P3 has no subject-ID accuracy. There, ESFR comes from
+\ncNPooledRuns{} separate P3-only runs with pooled fit scope (a pooled representation diagnostic). These runs are
+never the within-subject headline and are reported in their own column. ESFR has no threshold and no verdict.
+
+\subsection{Pre-registration and reporting rules}
+
+The roster, readout, estimators, unit list, expected P7 states and four exploratory hypotheses were signed in
+\nolinkurl{docs/V2_PREREG_PACKET.md} (SHA-256 \nchash{\ncShaPacket}) before any FM score existed. Its pinned manifest
+has SHA-256 \nchash{\ncShaManifest}. The frozen census plan (\nolinkurl{results/census/plan.json}, SHA-256
+\nchash{\ncShaPlan}) lists \ncNUnits{} units: \ncNAudited{} audited rows, \ncNSkippedRows{} rows that carry P7 only,
+and \ncNPooledRuns{} pooled identity runs.
+\begin{itemize}
+  \item \textbf{FH1:} \texttt{shortcut\_tax\_pp} differs between P7-RED and P7-GREEN FMs on the same dataset.
+  \item \textbf{FH2:} the \texttt{shortcut\_tax\_pp} of an FM differs from that of the classical decoders on the same
+        dataset.
+  \item \textbf{FH3:} within one FM, \texttt{shortcut\_tax\_pp} differs between its P7-RED dataset and its other
+        datasets. The datasets also differ in claim, paradigm and size, so FH3 is descriptive only.
+  \item \textbf{FH4:} FM embeddings carry a different amount of subject identity than log-PSD features
+        (ESFR $\neq 1$).
+\end{itemize}
+All four are exploratory and non-directional. They are reported under owner decision S2 = (a), \emph{values only}.
+Each cell shows its point estimate with its own locked CI, and pairs show the difference of point estimates. No
+label, threshold, interval comparison, test or significance wording is attached. No new verdict is defined over the
+matrix.
+
+\paragraph{Classical parity (Rule 6).} The census re-ran \texttt{ts-lr} and \texttt{psd-lr} on every dataset. Each unit
+report was compared field by field with its v1.0 demo report. States, integers and hashes had to match exactly, and
+floats within an absolute tolerance. A failure would have stopped the census.
+
+\paragraph{Surprising cells (Rule 7).} An FM row whose \texttt{summary\_state} differs from both classical rows on the
+same dataset is logged for a hygiene audit before it is cited.
+
+\section{Results}
+
+\subsection{Execution and parity}
+
+\texttt{census.json} holds all \ncNUnits{} planned units. Rule 6 passed for \ncRuleSixPassed{} of \ncRuleSixUnits{} classical units, with
+\ncRuleSixDiffs{} differences in \ncRuleSixValues{} compared values (Table~\ref{tab:rule6}). Rule 7 flagged
+\ncNSurprising{} cells. \texttt{summary\_state} is RED in \ncNAuditedRed{} of the \ncNAudited{} audited rows. As in
+v1.0, P1 is RED in every audited row: the shuffled user split shares the subjects or sessions that each claim needs
+held out. This describes the split, not a shortcut learned by any model. Tables~\ref{tab:da}--\ref{tab:dc} give every row, and
+Figure~\ref{fig:tax} plots \texttt{shortcut\_tax\_pp} with its CI.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{generated/fig1_shortcut_tax.pdf}
+  \caption{\texttt{shortcut\_tax\_pp} (P2 gap, pp) with paired 95\% CIs per estimator and dataset, from
+  \texttt{census.json}. Squares are classical decoders. FM markers encode the P7 state, which is also written on each
+  row with the P2 state. MIRepNet rows are kept: they are SKIPPED (channel map) and carry P7 only.}
+  \label{fig:tax}
+\end{figure}
+
+\subsection{D-A: cross-subject, above-chance FMs}
+
+\ncDAFmAboveN{} FMs score above chance on D-A, with headlines \ncDAFmHeadlineMin--\ncDAFmHeadlineMax{} (chance
+\ncDAChance). Their \texttt{shortcut\_tax\_pp} is \ncDAFmTaxMin--\ncDAFmTaxMax{} pp. P2 is RED for
+\texttt{eegpt-pretrained} (\ncDAEegptTax{} pp [\ncDAEegptTaxLo, \ncDAEegptTaxHi]) and \texttt{STEEGFormer-base}
+(\ncDASteegformerTax{} pp [\ncDASteegformerTaxLo, \ncDASteegformerTaxHi]). It is AMBER for
+\texttt{cbramod-pretrained} (\ncDACbramodTax{} pp [\ncDACbramodTaxLo, \ncDACbramodTaxHi]) and
+\texttt{labram-pretrained} (\ncDALabramTax{} pp [\ncDALabramTaxLo, \ncDALabramTaxHi]). P3 is RED for all
+\ncDAFmAboveN. Their \ncDANSubjects-way subject-ID accuracy is \ncDAFmSubjIDMin--\ncDAFmSubjIDMax{} (chance
+\ncDASubjIDChance), and Identity-Lookup reaches \ncDAFmLookupMin--\ncDAFmLookupMax.
+
+\paragraph{Classical baseline.} The classical decoders' own tax on D-A is larger: \ncDAPsdlrTax{} pp
+[\ncDAPsdlrTaxLo, \ncDAPsdlrTaxHi] for \texttt{psd-lr} and \ncDATslrTax{} pp [\ncDATslrTaxLo, \ncDATslrTaxHi] for
+\texttt{ts-lr}, against \ncDAFmTaxMin--\ncDAFmTaxMax{} pp for the \ncDAFmAboveN{} above-chance FMs. The FMs' honest
+scores (\ncDAFmHonestMin--\ncDAFmHonestMax) are also below those of \texttt{psd-lr} (\ncDAPsdlrHonest) and
+\texttt{ts-lr} (\ncDATslrHonest). A smaller tax therefore comes with a smaller headline and a smaller honest score.
+It does not show that the embeddings carry less of the subject shortcut. Under the values-only rule, these are
+differences of point estimates (Table~\ref{tab:fh2}) with no test attached.
+
+\paragraph{\texttt{signal-jepa}.} \texttt{signal-jepa} is near chance on the D-A task (headline \ncDASignaljepaHeadline,
+tax \ncDASignaljepaTax{} pp [\ncDASignaljepaTaxLo, \ncDASignaljepaTaxHi]). Its P3 is therefore N/A under the
+near-chance guard.
+
+\subsection{D-B and D-C: cross-session, near chance}
+
+On D-B and D-C every audited FM has a headline of \ncDBDCFmHeadlineMin--\ncDBDCFmHeadlineMax{} on these two-class
+tasks (chance \ncDBChance). Their \texttt{shortcut\_tax\_pp} lies between \ncDBDCFmTaxMin{} and \ncDBDCFmTaxMax{} pp.
+With so little task signal the headline sits at the chance floor and cannot fall further under the honest split.
+\textbf{A near-zero tax on these rows therefore does not show an absence of shortcuts.} For the same reason, the
+near-chance guard sets P5 and P6 to N/A in every D-B and D-C FM row. P3 is N/A on both datasets for every estimator (labels vary within
+subject), and the task reports carry no subject-ID accuracy because the models are fitted per subject.
+
+The pooled P3 diagnostic shows that identity remains readable. For the four FMs that are above chance on D-A, ESFR on
+D-B and D-C is \ncPooledESFRMin--\ncPooledESFRMax{} (Figure~\ref{fig:esfr}, Table~\ref{tab:fh4}). A linear readout
+recovers subject identity from these embeddings while the task stays near chance.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{generated/fig2_esfr_vs_task.pdf}
+  \caption{ESFR [95\% CI] against the task headline for each audited FM, from \texttt{census.json}. D-A uses the task
+  P3 readout. D-B and D-C use the pooled P3-only identity runs (diagnostic) and are never merged with D-A. The shaded
+  band is the locked near-chance guard. Marker shape and the written label both give the P7 state. MIRepNet is
+  SKIPPED (channel map) on every dataset and is listed, not plotted.}
+  \label{fig:esfr}
+\end{figure}
+
+\subsection{\texttt{signal-jepa}: above-chance identity, far below log-PSD}
+
+\texttt{signal-jepa}'s subject-ID accuracy is above chance on every dataset:
+\ncDASignaljepaSubjID{} vs \ncDASignaljepaSubjIDChance{} on D-A (task P3),
+\ncDBSignaljepaPooledSubjID{} vs \ncDBSignaljepaPooledSubjIDChance{} on D-B and
+\ncDCSignaljepaPooledSubjID{} vs \ncDCSignaljepaPooledSubjIDChance{} on D-C (pooled diagnostic).
+It is far below the log-PSD reference, so its ESFR is \ncSJESFRMin--\ncSJESFRMax{} across the \ncNDatasets{}
+datasets. This is the lowest ESFR in the census. It does not mean the embedding carries no subject identity.
+
+\subsection{Not evaluated: MIRepNet}
+
+\texttt{mirepnet-pretrained} uses a fixed channel template. \ncDAMirepnetMissing/\ncDAMirepnetTemplate,
+\ncDBMirepnetMissing/\ncDBMirepnetTemplate{} and \ncDCMirepnetMissing/\ncDCMirepnetTemplate{} of its template channels
+are missing from D-A, D-B and D-C. No channel is interpolated, so all three rows are SKIPPED (channel map) and carry
+their P7 state only (D-A \ncDAMirepnetPSeven, D-B \ncDBMirepnetPSeven, D-C \ncDCMirepnetPSeven). As a result, D-C has
+one P7-RED FM with metrics (\texttt{signal-jepa}) rather than two.
+
+\subsection{Exploratory hypotheses (values only)}
+
+\begin{itemize}
+  \item \textbf{FH1 is not informative.} D-A has no P7-RED FM. The \ncFHOneNDB{} D-B pairs (\texttt{STEEGFormer-base},
+        P7 \ncDBSteegformerPSeven) and \ncFHOneNDC{} D-C pairs (\texttt{signal-jepa}, P7 \ncDCSignaljepaPSeven) compare
+        FMs that are all near chance on the task, so their taxes are differences between near-chance scores
+        (Table~\ref{tab:fh13}). No conclusion about contamination and tax follows.
+  \item \textbf{FH2} (\ncFHTwoN{} pairs, Table~\ref{tab:fh2}) and \textbf{FH3} (\ncFHThreeN{} pairs,
+        Table~\ref{tab:fh13}) are listed as values. FH3 is confounded by design.
+  \item \textbf{FH4} (\ncFHFourN{} cells, Table~\ref{tab:fh4}) is reported with D-A task values and D-B/D-C pooled
+        diagnostic values in separate columns.
+\end{itemize}
+
+\section{Discussion and limitations}
+
+The census separates two quantities that a single headline conflates: the score lost under an honest split, and the
+subject identity a linear readout can recover. On D-A the classical decoders' tax point estimates are larger than
+the FMs'. The FMs' headline and honest point estimates are also lower, and their embeddings support subject-ID
+accuracy far above chance. On D-B and D-C the tax is
+uninformative because the frozen-embedding readouts are at the chance floor. The identity diagnostic is not
+uninformative there.
+\begin{itemize}
+  \item \textbf{Frozen, linear, mean-pooled.} One readout and one pooling rule were fixed for every model. Fine-tuning,
+        other layers and other pooling were not evaluated, and the results say nothing about them.
+  \item \textbf{Input conventions.} Channel coverage differs by model, because channels are matched by name and never
+        interpolated. The microvolt input scale is documented on the card for \texttt{signal-jepa} and assumed for the
+        other models. Pretraining normalisation described on a card (for example per-channel z-scoring) is not applied.
+  \item \textbf{P7 reads declarations.} A dataset missing from a card is not proof that the weights never saw it.
+        Sub-dataset notes (subjects, sessions, validation splits) are printed, not scored.
+  \item \textbf{Small N.} Subject counts are small, so CIs are wide. Permutation $p$-values have a floor of one over
+        the number of permutations plus one.
+  \item \textbf{Not blind for classical rows.} The v1.0 classical reports existed before the packet was signed. Only
+        the FM cells were blind.
+  \item \textbf{One GPU type.} All embedding files come from one GPU type. Bit-identity across devices is not claimed.
+\end{itemize}
+
+\section{Non-claims}
+
+The following are reproduced verbatim from \texttt{results/census/census.json}.
+\begin{itemize}
+  \item GREEN means ``these six probes did not detect a shortcut.'' It does not mean the result is valid.
+  \item RED means ``a shortcut can explain or inflate this score under this evaluation.'' It does not mean misconduct,
+        and it does not prove the decoder actually used the shortcut.
+  \item P6 measures non-neural shortcut sensitivity. High-band ($>$40 Hz) scalp EEG mixes muscle activity with neural
+        gamma; EOG mixes eye movement with frontal EEG. NullCheck never claims any band or channel is purely muscle or
+        purely ocular.
+  \item NullCheck does not evaluate, name or score any published paper. Demo results are produced by NullCheck's own
+        default pipelines on public data.
+  \item All probe results are lower bounds on confounding. Shortcuts not covered by P1-P6 can exist.
+  \item P7 GREEN means the target dataset is not in this model card's declared training data. It does not mean these
+        weights never saw it: a dataset missing from a card is not proof of absence.
+  \item P7 RED means the card declares the target dataset, or a corpus containing it, in the data that shaped these
+        weights. It does not show that a downstream score is invalid, and it does not name or score any paper.
+  \item P7 reads only the card's \texttt{datasets:} list and its braindecode training-data table. Subject-, session-
+        and validation-level notes are printed verbatim and never change the verdict.
+  \item Context only (owner Q7): no threshold and no verdict. ESFR compares how much subject identity a linear model
+        reads from the frozen embedding versus from log-PSD features under the same split; it does not say that the
+        embedding encodes identity for any other model or task.
+  \item No new verdict is defined over the matrix: locked states, P7 and ESFR are shown side by side (packet \S6 rule
+        4). Census output names model repositories, never papers.
+\end{itemize}
+
+\section*{Data and code availability}
+
+Code, the signed pre-registration packet, the census plan, every unit report and the aggregated census are in the
+NullCheck repository at tag \texttt{v2.0.0}:
+\url{https://github.com/MACVXACE/eeg-nullcheck/tree/v2.0.0}. The census artifacts are
+\nolinkurl{results/census/census.json} (SHA-256 \nchash{\ncShaCensusJson}), \texttt{census.md}
+(\nchash{\ncShaCensusMd}) and \texttt{census.svg} (\nchash{\ncShaCensusSvg}). This document's numbers, tables and
+figures are generated by \nolinkurl{scripts/build_paper_assets.py} and checked by \nolinkurl{scripts/verify_paper.py}.
+No raw or derivative EEG data is redistributed.
+
+\section*{AI-assistance disclosure}
+
+\begin{quote}
+Design, hypotheses, thresholds and analysis decisions: Varun Bajpai. Implementation assisted by Claude Code under the
+guardrails in CLAUDE.md. All numbers generated by scripts in this repository.
+\end{quote}
+
+\input{generated/tables.tex}
+
+\clearpage
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
