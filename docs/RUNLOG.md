@@ -882,3 +882,6 @@
 
 ## 2026-12-22 — Preprint DOI & upstream RFC log
 - Published `NC-V2-001` preprint on Zenodo: https://doi.org/10.5281/zenodo.25504703
+
+## 2026-12-22 — Braindecode RFC submitted upstream
+- Opened follow-up to #1816 on `braindecode/braindecode`: https://github.com/braindecode/braindecode/issues/1965

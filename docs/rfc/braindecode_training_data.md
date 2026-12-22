@@ -1,6 +1,6 @@
 # RFC outline: machine-readable training data on braindecode model cards
 
-**Status: draft outline, not yet submitted upstream.** Written for NullCheck v2.0.0 (NC-V2-001 Module D,
+Status: submitted upstream on 2026-12-22: https://github.com/braindecode/braindecode/issues/1965 draft outline, not yet submitted upstream.** Written for NullCheck v2.0.0 (NC-V2-001 Module D,
 [`docs/V2_FM_PLAN.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/docs/V2_FM_PLAN.md) §6.2). Nothing has been sent upstream. Opening an issue or PR is
 outward-facing, so the owner decides whether and when to send it. Every NullCheck link below is pinned to tag
 `v2.0.0`.
