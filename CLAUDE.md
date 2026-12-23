@@ -100,7 +100,7 @@ Never mark a test `skip`/`xfail`, add `filterwarnings("ignore")`, loosen a toler
 ## 9. Forbidden actions
 
 - `git push --force`, rewriting history, or deleting `results/`, `reports/` or `docs/RUNLOG.md`.
-- Network access, except `scripts/download.py`, `scripts/day1_verify.py`, `openneuro-py`, package installation, and (on branch `v2-fm-shortcut-tax` under ticket `NC-V2-001`) read-only HTTPS GET fetches of `https://huggingface.co/braindecode/*/raw/main/README.md` and Hugging Face Hub read-only model-card metadata API endpoints for Probe P7 verification.
+- Network access, except `scripts/download.py`, `scripts/day1_verify.py`, `openneuro-py`, package installation, (on branch `v2-fm-shortcut-tax` under ticket `NC-V2-001`) read-only HTTPS GET fetches of `https://huggingface.co/braindecode/*/raw/main/README.md` and Hugging Face Hub read-only model-card metadata API endpoints for Probe P7 verification, and (on branch `v3-product-pivot` under ticket `NC-V3-001`) read-only GitHub access and read-only fetches of `.tsv`, `.json` and `README.md` files from Hugging Face datasets, never `dataset.zarr/`.
 - Editing any of: `.claude/settings.json`, `CLAUDE.md`, `SPEC.md` (after Gate 1), `tests/synthetic_allowlist.txt`, `tests/test_no_synthetic.py`, `eval/LOCK.sha256`.
 - Running `scripts/lock_oracle.py`. It is owner-only.
 
