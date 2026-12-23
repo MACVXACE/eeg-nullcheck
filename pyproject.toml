@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "eeg-nullcheck"
-version = "2.0.1"
+version = "3.0.0.dev0"
 description = "Shortcut and leakage probes for EEG/BCI decoding results, with a single-file HTML report."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -27,14 +27,9 @@ classifiers = [
 dependencies = [
   "numpy>=2.0",
   "scipy>=1.14",
-  "scikit-learn>=1.5,<1.14",
-  "pyriemann>=0.8",
-  "mne>=1.13",
-  "mne-bids>=0.17",
-  "moabb==1.7.2",
   "pandas>=2.2",
+  "scikit-learn>=1.5",
   "pyyaml>=6.0",
-  "matplotlib>=3.9",
 ]
 
 [project.urls]
@@ -47,7 +42,16 @@ Changelog = "https://github.com/MACVXACE/eeg-nullcheck/releases"
 eeg-nullcheck = "eeg_nullcheck.cli:main"
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13", "types-PyYAML", "pandas-stubs"]
+# the v2 audit battery (`eeg-nullcheck run|demo|report`, eeg_nullcheck.audit); needed only for those
+v2 = [
+  "mne>=1.13",
+  "mne-bids>=0.17",
+  "moabb==1.7.2",
+  "pyriemann>=0.8",
+  "matplotlib>=3.9",
+  "scikit-learn<1.14",
+]
+dev = ["eeg-nullcheck[v2]", "pytest>=8", "ruff>=0.8", "mypy>=1.13", "types-PyYAML", "pandas-stubs"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/eeg_nullcheck"]

@@ -1,4 +1,4 @@
-# Prior art and positioning (updated Day 2, Dec 17 2026)
+# Prior art and positioning (updated Dec 24 2026 for v3)
 
 ## What already exists, and what NullCheck must not claim
 
@@ -9,8 +9,11 @@
 | `ssoufiene/shortcut_eeg` | Study notebooks on ds004504 v1.0.8: subject identity as a shortcut; JTT/GroupDRO/DFR mitigation fails subject-independently | README read Day 2 | **Same dataset and same phenomenon as our D-A demo.** Not a tool |
 | Wang et al., arXiv 2410.03057 | Single-class-per-subject tasks (brain disease detection) degrade cross-subject mainly from shortcut learning on subject-specific features. Uses subject-discrimination and random-label tests (per the shortcut_eeg README) | Abstract only | **P3's idea is published.** NullCheck's Identity-Lookup is an operationalization of it. Cite |
 | Brookshire et al. 2024 (Front. Neurosci.); Del Pup et al. 2025; Li et al. 2021 (block design); "Preventing data leakage in neural decoding" (bioRxiv 2026); julearn | Leakage and temporal confounds documented; general leakage-free pipelines | Previously cited | Motivation, not tools that audit an existing result |
-| `R-Koda/splittrace` ("metadata-first audits for EEG") | Unknown | **Not read** (GitHub fetch limit hit twice) | Owner must read before outreach |
-| `YG-paaleee/eegauge`, `JOYJIT-06/LeakCheck`, `coopylee1/ocular-confound-auditor`, `kartic03/eeg-fm-shortcut-audit`, `ImSpxrsh/stew-shortcut-audit`, `neural-processing-lab/SimpleB2T`, `roy056/iccit26-eeg-stimulus-structure-audit` | Leakage-aware dataset cards, a benchmarking framework, an ocular-confound auditor (close to P6 eog), an acquisition-shortcut audit, timing shortcuts in brain-to-text, a stimulus-structure audit | Not read (names/descriptions only) | Possible overlaps with P4, P5 and P6. Owner reads before outreach |
+| `R-Koda/splittrace` 0.1.0 (MIT, on PyPI, 5 commits, `9fc677d`) | Audits existing train/val/test assignments from metadata: subject mixing, half-open interval overlap in original-recording coordinates, chronological order, and shared ancestry through declared parent ids, with the evidence path. Missing metadata is UNKNOWN, not a pass. No model, no predictions. Quadratic; "small manifests only" | README read Dec 24 | **Overlaps v3 `check_split`** (subject and interval checks, val/test, unknown is not a pass). It traces derived examples; we do not |
+| `ptapal/leakfence` 0.5.0 (MIT, on PyPI, 8 commits, `38111a9`) | `audit_split(train_idx, test_idx, subject, session, sample_range, recording, paradigm)` with `raise_if_failed()`: group overlap by claim, exact O(n log n + k) interval overlap per recording, shared rows. Also duplicate rows, a fit guard, leak-free window splits, independent-window counts | README and overlap source read Dec 24 | **Closest to v3 `check_split`: nearly the same inputs and results.** It has no val argument and no framework adapters. It checks no predictions or trained model |
+| `YG-paaleee/eegauge` (MIT, 16 commits, `19ed226`) | Dataset cards for public EEG sets. Runs its own CSP+LDA baseline on four MOABB motor-imagery sets with the split named, chance level, binomial test and per-class metrics. Metadata cards for EEGDash sets | README read Dec 24 | Shares the aim (state the split, show an honest baseline). It scores its own baseline, not a user's finished evaluation. Its binomial test counts trials, not subjects |
+| PhysioTRACE, arXiv 2609.34466 (v2, Dec 21 2026); `physiotrace` (MIT, on PyPI) | Does a linear head on a model's embeddings *rely on* acquisition provenance (reference, site, device)? Compares an exposed head with a control head when the association is reversed, removes the provenance subspace, checks against matched random controls. Subject-clustered bootstrap; rejects a cluster on both sides. EEG and ECG. The library takes embeddings and fits its own heads. The paper adds a nonlinear head (K.8) and an end-to-end fine-tuned CBraMod (K.11) as secondary analyses | README, abstract, K.8 and K.11 read Dec 24; rest of the paper skimmed | **"Reliance, not decodability" is published, and not only for frozen encoders.** v3 M3 differs in what it tests: input bands and channels of the user's own trained model, through `predict` alone. No input band or channel swap was found in the paper |
+| `JOYJIT-06/LeakCheck`, `coopylee1/ocular-confound-auditor`, `kartic03/eeg-fm-shortcut-audit`, `ImSpxrsh/stew-shortcut-audit`, `neural-processing-lab/SimpleB2T`, `roy056/iccit26-eeg-stimulus-structure-audit` | A benchmarking framework, an ocular-confound auditor (close to P6 eog), an acquisition-shortcut audit, timing shortcuts in brain-to-text, a stimulus-structure audit | Not read (names/descriptions only) | Possible overlaps with P4, P5 and P6. Owner reads before outreach |
 
 ## Honest positioning
 
@@ -29,3 +32,18 @@ segment-vs-subject gap on ds004504. Its contribution is narrower:
 
 The README and outreach must state "builds on leakproof / Wang et al. / Brookshire et al.", not
 "first tool to".
+
+## v3 positioning (NC-V3-001)
+
+**Not new, and never to be claimed as new:** checking an existing split for shared subjects or overlapping windows
+(`leakproof`, `leakfence`, `splittrace`); reporting unknown instead of clean; testing reliance instead of decodability
+(PhysioTRACE); resampling subjects instead of windows.
+
+**What v3 may claim, once each part is built and passes its gate:**
+1. M1: the same split facts read directly from braindecode and MNE objects, with val/test leakage included. This is
+   convenience, not novelty.
+2. M2: no-EEG baselines scored on the user's own finished split, and a refusal to give intervals when there are too few test
+   subjects. No tool read so far does both on supplied predictions.
+3. M3: input-level reliance of an arbitrary trained model, with controls that catch the method's own artefacts.
+
+Tools marked "Not read" above must be read before any "no other tool" statement leaves this repository.

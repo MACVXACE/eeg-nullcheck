@@ -34,7 +34,7 @@ Python ≥ 3.12. From a clone:
 
 ```sh
 pip install -r requirements.lock.txt   # the pinned stack the demo results were produced with
-pip install -e .                       # add ".[dev]" for pytest, ruff, mypy
+pip install -e ".[v2]"                 # the audit battery below; use ".[dev]" for pytest, ruff, mypy
 ```
 
 ## Quickstart: Python API (the universal entry point)

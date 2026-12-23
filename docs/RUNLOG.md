@@ -885,3 +885,20 @@
 
 ## 2026-12-22 — Braindecode RFC submitted upstream
 - Opened follow-up to #1816 on `braindecode/braindecode`: https://github.com/braindecode/braindecode/issues/1965
+
+## 2026-12-24 — NC-V3-001 M1: Windows, check_split, lean install (awaiting gate review)
+- **Added:** `src/eeg_nullcheck/{windows,split,findings}.py`; errors NC-E018 to NC-E020; lazy `__init__.py`; a `[v2]` check at
+  the start of every CLI command. MNE, mne-bids, MOABB, pyRiemann and matplotlib moved from core to `[v2]`; `dev` includes
+  `[v2]`. Version `3.0.0.dev0` until the M5 release. README install line updated.
+- **Docs:** `docs/V3_ARCHITECTURE.md` (owner decisions, resolved facts), `docs/PRIOR_ART.md` (splittrace, leakfence, eegauge,
+  PhysioTRACE), `docs/TICKETS.md`, `BLOCKED.md` (CLAUDE.md §9 conflict with a proposed diff).
+- **New environment, no new project dependency:** `.venv-torch` with torch 2.16.0, braindecode 2.1.0, moabb 1.7.2, for
+  `tests_torch/`. `.venv` has no torch or braindecode.
+- **Tests:** all 418 collected tests pass (359 existing, unmodified, plus 59 new), run as three pytest processes that cover each
+  test exactly once: 12 in 231.77 s, 20 in 427.29 s, 386 in 521.01 s. `tests_torch`: 3 passed. `ruff check` and
+  `mypy --strict src/` clean (43 files). Nine deliberate bugs put into a copy of `split.py` were all caught by its tests.
+- **Clean install:** wheel plus core dependencies in a fresh Python 3.15 venv. Import and `check_split` work and load none of
+  the `[v2]` packages. `run`, `demo` and `report` stop with NC-E018 and write nothing.
+- **Incident:** the first full run was cut off when WindowServer hung (watchdog report 01:32). Three pytest processes were
+  running at once. Peak memory footprint of the groups in the later run was 8.8 to 11.0 GB each on this 8 GB machine, so run
+  the real-data groups one at a time.

@@ -96,3 +96,21 @@ class NullCacheCorrupt(NullCheckError):
     """A cached P6 permutation null failed its integrity or recomputation check."""
 
     code = "NC-E017"
+
+
+class MissingExtra(NullCheckError, ImportError):
+    """A v2 name or command was used without the packages of the [v2] extra."""
+
+    code = "NC-E018"
+
+
+class WindowsInvalid(NullCheckError, ValueError):
+    """The window table or the split indices are unusable (v3)."""
+
+    code = "NC-E019"
+
+
+class EvaluationInvalid(NullCheckError):
+    """`Report.raise_for_errors()` found at least one error-level finding (v3)."""
+
+    code = "NC-E020"

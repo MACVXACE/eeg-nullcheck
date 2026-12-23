@@ -30,6 +30,7 @@ from typing import Any
 
 import yaml
 
+from eeg_nullcheck import require_v2
 from eeg_nullcheck.config import locked
 from eeg_nullcheck.errors import MissingDataError
 
@@ -242,6 +243,7 @@ def _all_subjects(name: str) -> list[int]:
 def main(argv: Sequence[str] | None = None) -> int:
     args_in = list(sys.argv[1:] if argv is None else argv)
     a = build_parser().parse_args(args_in)
+    require_v2(f"eeg-nullcheck {a.command}")
     if a.command == "run":
         written = execute(spec_from_args(a, args_in), args_in)
     elif a.command == "demo":

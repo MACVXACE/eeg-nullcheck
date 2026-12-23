@@ -68,3 +68,18 @@
   `tests/unit/test_census.py::test_census_build_records_the_v1_manifest_path`. The owner re-runs the live census
   from the repo root (RUNLOG 2026-12-21).
 <!-- census-rule6:c640fe0268dd17255eaaadfd10771bdc80920d72ca8b04820bf7a16c22fb2e9e:ff214d214b08f3012081e9ad290f80d87619bc12e80e54b179b1dd6117a75537 -->
+
+## 2026-12-24 — NC-V3-001 conflicts with CLAUDE.md §9 (RESOLVED 2026-12-24)
+
+- **Conflict.** CLAUDE.md §9 allows network access only for the listed scripts and the P7 model-card reads. The owner approved,
+  in session on 2026-12-24, read-only GitHub access and read-only Hugging Face dataset metadata (`.tsv`/`.json` only).
+- **What was done under that approval.** GET requests only: four GitHub repositories and braindecode issues; metadata of
+  `braindecode/*` datasets; arXiv 2609.34466. No `dataset.zarr/` file was fetched.
+- **Owner action.** Apply this replacement in CLAUDE.md §9 so the file matches the decision. Claude Code does not edit it.
+
+```diff
+-- Network access, except `scripts/download.py`, `scripts/day1_verify.py`, `openneuro-py`, package installation, and (on branch `v2-fm-shortcut-tax` under ticket `NC-V2-001`) read-only HTTPS GET fetches of `https://huggingface.co/braindecode/*/raw/main/README.md` and Hugging Face Hub read-only model-card metadata API endpoints for Probe P7 verification.
++- Network access, except `scripts/download.py`, `scripts/day1_verify.py`, `openneuro-py`, package installation, (on branch `v2-fm-shortcut-tax` under ticket `NC-V2-001`) read-only HTTPS GET fetches of `https://huggingface.co/braindecode/*/raw/main/README.md` and Hugging Face Hub read-only model-card metadata API endpoints for Probe P7 verification, and (on branch `v3-product-pivot` under ticket `NC-V3-001`) read-only GitHub access and read-only fetches of `.tsv`, `.json` and `README.md` files from Hugging Face datasets, never `dataset.zarr/`.
+```
+
+- **Resolved 2026-12-24.** The owner applied and committed the replacement line above in CLAUDE.md §9.
