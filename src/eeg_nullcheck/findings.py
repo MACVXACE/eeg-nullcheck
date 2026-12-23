@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from typing import Any, Literal
 
 from eeg_nullcheck.errors import EvaluationInvalid
@@ -17,6 +17,7 @@ class Finding:
     fold: int | None = None                 # position in the list of folds; None for a single split
     rows: tuple[tuple[int, int], ...] = ()  # (test row, row it shares samples with)
     units: tuple[Any, ...] = ()             # subjects, (subject, session) or (subject, session, run)
+    values: dict[str, Any] = field(default_factory=dict)  # the numbers behind the message
 
     def __str__(self) -> str:
         where = "" if self.fold is None else f" fold {self.fold}"

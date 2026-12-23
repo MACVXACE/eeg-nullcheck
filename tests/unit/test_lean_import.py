@@ -22,12 +22,14 @@ def test_core_imports_and_checks_a_split_without_the_extra(tmp_path):
     p = run("import eeg_nullcheck as nc\n"
             "w = nc.Windows.from_columns(y=[0, 1], subject=[1, 2], recording=['a', 'b'], start=[0, 0], stop=[9, 9])\n"
             "nc.check_split(w, {'train': [0], 'test': [1]}, claim='cross-subject').raise_for_errors()\n"
+            "nc.check_predictions(w, [1], train=[0], test=[1], claim='cross-subject')\n"
+            "nc.compare(w, [1], [0], test=[1], claim='cross-subject')\n"
             "print(nc.__version__)", tmp_path)
     assert p.returncode == 0, p.stderr
 
 
 def test_plain_import_loads_no_v2_or_torch_package():
-    p = subprocess.run([sys.executable, "-c", "import sys, eeg_nullcheck as nc; nc.check_split; nc.Windows\n"
+    p = subprocess.run([sys.executable, "-c", "import sys, eeg_nullcheck as nc; nc.compare\n"
                         "print(*{m.split('.')[0] for m in sys.modules})"], capture_output=True, text=True, check=True)
     assert not {"mne", "mne_bids", "moabb", "pyriemann", "matplotlib", "torch", "braindecode"} & set(p.stdout.split())
 
@@ -74,8 +76,8 @@ def test_declared_dependencies_match_the_split():
 
 
 def test_new_modules_import_only_core_dependencies():
-    allowed = {"numpy", "pandas", "eeg_nullcheck", *sys.stdlib_module_names}
-    for name in ("windows", "split", "findings"):
+    allowed = {"numpy", "pandas", "sklearn", "eeg_nullcheck", *sys.stdlib_module_names}
+    for name in ("windows", "split", "findings", "floor", "evaluate"):
         for node in ast.walk(ast.parse((REPO / "src" / "eeg_nullcheck" / f"{name}.py").read_text())):
             names = ([a.name for a in node.names] if isinstance(node, ast.Import)
                      else [node.module or ""] if isinstance(node, ast.ImportFrom) else [])

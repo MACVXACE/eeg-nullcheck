@@ -902,3 +902,17 @@
 - **Incident:** the first full run was cut off when WindowServer hung (watchdog report 01:32). Three pytest processes were
   running at once. Peak memory footprint of the groups in the later run was 8.8 to 11.0 GB each on this 8 GB machine, so run
   the real-data groups one at a time.
+
+## 2026-12-24 — NC-V3-001 M2: no-EEG floors, subject-level uncertainty, compare (awaiting gate review)
+- **Added:** `src/eeg_nullcheck/floor.py` (group, position, neighbour) and `evaluate.py` (`check_predictions`, `compare`,
+  `sign_flip_p`); `Finding.values` carries the numbers behind each message. No new dependency and no new RNG call site: resampling
+  uses the locked `core.stats.subject_bootstrap`.
+- **Real-data gate (`tests/realdata/test_evaluate_real.py`):** the `group` floor is exactly 1.0 on ds004504 naive folds, on the
+  10-subject subset and on the full A-vs-C set, and below 1.0 on honest folds. A 3-subject BNCI2014_001 test set gets per-subject
+  scores and no interval or p. Nine left-out subjects get an interval and an exact p.
+- **Tests:** all 450 collected tests pass, in six pytest processes run strictly one after another: 354 in 19.89 s, 5 in 202.26 s,
+  25 in 216.09 s, 49 in 324.22 s, 11 in 117.23 s, 6 in 161.03 s. `tests_torch`: 3 passed. `ruff check` and `mypy --strict src/`
+  clean (45 files). 13 deliberate bugs in copies of the two files were all caught, one only after a test was added for it.
+- **Clean install:** wheel plus core dependencies; `check_predictions` and `compare` run and load none of the `[v2]` packages.
+- **M5 note (owner decision):** Stage A covers public OpenEEGBench datasets only. `bcic2020_3` is the only one of them not split by
+  subject, so hypothesis V1 rests on it alone.

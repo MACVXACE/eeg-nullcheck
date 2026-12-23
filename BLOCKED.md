@@ -83,3 +83,42 @@
 ```
 
 - **Resolved 2026-12-24.** The owner applied and committed the replacement line above in CLAUDE.md §9.
+
+## 2026-12-24 — NC-V3-001 M3 waits for an owner edit of CLAUDE.md §1 and the allowlist (RESOLVED 2026-12-24)
+
+- **Why.** `reliance.py` will give a real test window one component (a band or a channel group) of another real window of the
+  same run. That is recombined real EEG. CLAUDE.md §1 does not mention it, and the allowlist entry for
+  `permute_labels_within_run` was approved for labels, not row indices.
+- **What the diff does.** It allows exactly that in one file and forbids saving swapped windows, fitting on them or calling them
+  recordings. The allowlist change is a comment: M3 adds no RNG call site, so the gate itself needs no new entry.
+- **Checked.** `git apply --check` passes on the repo, and `tests/test_no_synthetic.py` passes on a copy with the diff applied.
+- **Owner action.** Review, then `git apply logs/m3_owner.diff` (same text as below) and commit. M3 does not start before that.
+
+```diff
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 574f3dc..e1a40d1 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -17,6 +17,7 @@ NullCheck audits other people's decoding results for shortcuts. It must hold its
+   - **R3:** an identifier containing `synthetic`, `simulat`, `dummy`, `fake` or `mock`;
+   - **R4:** importing `unittest.mock` / `mock`;
+   - **R5:** a continuous-data processing call (`.filter`, `.notch_filter`, `.resample`, `.apply_hilbert`, `filter_data`) not in the allowlist. NullCheck processes epoch-local samples only (SPEC §2.3, §3.3).
++- **Component swaps (ticket `NC-V3-001`, M3).** Only `src/eeg_nullcheck/reliance.py` may recombine real windows: it may replace one component (a frequency band or a channel group) of a real test window with the same component of another real test window of the same run. The donor order comes only from `core/stats.py::permute_labels_within_run` applied to row indices. Swapped windows are only passed to the user's `predict`: never saved, never used for fitting, and never described as recordings.
+ - **The allowlist is owner-maintained.** The Gate-1 proposed entries (commented until the owner approves) are `core/stats.py::permute_labels_by_subject::permutation`, `core/stats.py::permute_labels_within_run::permutation` and `core/stats.py::subject_bootstrap::integers`. If your code needs a new RNG draw or an exception to R5, **do not edit the allowlist**. Write the exact `path::qualname::method` triple in `BLOCKED.md` and stop.
+ 
+ ## 2. The oracle is locked
+diff --git a/tests/synthetic_allowlist.txt b/tests/synthetic_allowlist.txt
+index 3dccec5..3ca0af6 100644
+--- a/tests/synthetic_allowlist.txt
++++ b/tests/synthetic_allowlist.txt
+@@ -3,5 +3,7 @@
+ # PROPOSED at Gate 1 (Day 2). Read each call site in src/eeg_nullcheck/core/stats.py, then
+ # uncomment. Until then tests/test_no_synthetic.py fails with exactly these three R2 findings.
+ src/eeg_nullcheck/core/stats.py::permute_labels_by_subject::permutation
++# Owner-approved for NC-V3-001 M3: the next call site may also be given row indices, so that src/eeg_nullcheck/reliance.py
++# can pair each test window with a real donor window of the same run. No new call site is approved.
+ src/eeg_nullcheck/core/stats.py::permute_labels_within_run::permutation
+ src/eeg_nullcheck/core/stats.py::subject_bootstrap::integers
+```
+
+- **Resolved 2026-12-24.** The owner applied and committed the diff in `79fc431`.

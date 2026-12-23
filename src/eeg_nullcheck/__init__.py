@@ -24,15 +24,17 @@ if TYPE_CHECKING:
         save_figures,
         write_json,
     )
+    from eeg_nullcheck.evaluate import check_predictions, compare
     from eeg_nullcheck.findings import Finding, Report
     from eeg_nullcheck.split import check_split
     from eeg_nullcheck.windows import Windows
 
 __all__ = ["AuditDataset", "AuditResult", "Finding", "Report", "Windows", "__version__", "audit", "build_bids",
-           "build_moabb", "check_split", "from_arrays", "from_epochs", "load_report", "render_html", "save_figures",
-           "write_json"]
+           "build_moabb", "check_predictions", "check_split", "compare", "from_arrays", "from_epochs", "load_report",
+           "render_html", "save_figures", "write_json"]
 
-_CORE = {"Finding": "findings", "Report": "findings", "Windows": "windows", "check_split": "split"}
+_CORE = {"Finding": "findings", "Report": "findings", "Windows": "windows", "check_split": "split",
+         "check_predictions": "evaluate", "compare": "evaluate"}
 _V2_PACKAGES = ("mne", "mne_bids", "moabb", "pyriemann", "matplotlib")
 
 

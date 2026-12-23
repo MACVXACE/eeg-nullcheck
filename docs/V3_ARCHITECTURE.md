@@ -1,7 +1,7 @@
 # V3 architecture: NullCheck as an evaluation-integrity library for EEG decoders
 
 **Status:** 2026-12-24, branch `v3-product-pivot`. Ticket `NC-V3-001` approved for M1–M5 with a stop at each gate (§7).
-M1 is built and awaits gate review.
+M1 and M2 are approved. M3 is in progress.
 
 **Evidence labels**
 - *Read:* checked in this repo, or in the source of the installed package named.
@@ -209,18 +209,25 @@ train or val row for every affected test row, not every pair. A row used on both
 
 | Floor | Rule | Catches |
 |---|---|---|
-| `group` | The group's most common training label (subject, then recording) | Subject-level labels under a leaky split; prevalence differences |
+| `group` | The most common training label of the window's recording, else of its subject | Subject-level labels under a leaky split; prevalence differences |
 | `position` | Depth-3 tree on time in the recording | Fixed stimulus order; blocked designs |
 | `neighbour` | Label of the nearest training window in the same recording | Autocorrelated labels under shuffled windows |
 
+- Windows a rule cannot place get the overall majority label, and the text says what share of test windows it applies to.
 - The result is **score − floor** with a paired subject-level interval, not a red/amber threshold.
 - Card text: "this split lets a model reach X without EEG". It never says the model did so. Time of night predicting
   sleep stage is physiology, not an error.
 - On ds004504's shuffled split the `group` floor is 1.0 by construction (labels constant per subject, every test subject
   seen in training). That gives v2's P3 conclusion with no identity model and no permutations.
 
-*Uncertainty:* subjects are the sampling unit for cross-subject and cross-session claims.
+`check_predictions` also runs `check_split`, so a leaky split shows up next to the score. `y_true` (optional) verifies that
+predictions and rows are in the same order; without it, order is listed as `not_checked`.
+
+*Uncertainty:* subjects are the sampling unit for every claim.
 - 6 or more test subjects: subject bootstrap interval, plus an exact sign-flip p for `compare()` up to 16 subjects.
+- `compare()` estimates the mean over subjects of the difference in balanced accuracy, so each person counts once and the
+  p-value and interval describe the same number.
+- Percentile bootstrap intervals are too narrow when subjects are few; near the minimum of 6 read them as optimistic.
 - Fewer than 6: **no interval and no p-value.** It prints per-subject scores and "n test subjects cannot support a
   population claim". Six is not a tuned threshold: 2/2⁶ = 0.031 is the first value below 0.05.
 
@@ -263,7 +270,7 @@ Run NullCheck on evaluations that people really use: OpenEEGBench's default spli
 | Swap of EOG channels the model never receives | Drop is exactly 0 |
 | ds004504, v1 naive folds | `group` floor = 1.0 |
 
-**Stage A: splits (metadata only, no GPU).** For each default dataset we may access: `check_split`, number of test
+**Stage A: splits (metadata only, no GPU).** Public OpenEEGBench datasets only (owner decision, 2026-12-24). For each: `check_split`, number of test
 subjects, and the three floors.
 
 **Stage B: trained models (one GPU).** One pretrained backbone; `frozen`, `lora` and `full_finetune`; 3 seeds; on
@@ -280,7 +287,10 @@ the predictions. Two questions:
 | V2 | On `bcic2a`, at least one strategy ranking changes from one test subject to another | The ranking is the same for all 3 |
 | V3 | On `physionet`, reliance on at least one nuisance differs between `frozen` and `full_finetune` | Every interval includes 0 |
 
-For V1, `seed_v` is the main candidate, because I recall its clip order being fixed within a session `[UNVERIFIED]`.
+For V1, `bcic2020_3` (split by `run`) is the only public default dataset whose configured split is not by subject. V1 therefore
+rests on that one dataset, and `docs/V3_PREREG.md` must say so. Stage A's primary proof is therefore the test-set size
+finding across all accessible datasets: how many test subjects each split has and what a subject-level comparison can resolve
+(owner decision, 2026-12-24).
 
 **Kill rule.** If V1, V2 and V3 all fail, publish that, ship M1–M2 as a small utility and stop promoting the rest.
 
@@ -296,7 +306,7 @@ maintainers first, as a constructive issue plus a small PR that returns predicti
 |---|---|---|
 | Overlap check misses or invents pairs | Exact interval sweep | Equals brute force on real metadata, including mixed window lengths and touching windows |
 | Wrong recording key hides overlap | `recording` is mandatory; adapters build it | Two real runs with identical sample numbers give no overlap; one run with two recording labels is listed as `not_checked` (it can be legitimate, e.g. two tasks) |
-| Predictions misaligned with rows | Length and label checks against `w.y[test]` | Permuted rows raise; a real `Subset` round-trips |
+| Predictions misaligned with rows | Length and label checks against `w.y[test]` | Reordered rows raise when `y_true` is given; a real `Subset` round-trips |
 | Floors leak test labels | Floors receive training labels only | Changing every test label leaves floor predictions identical |
 | A high floor is read as misconduct | Fixed wording; never an error | Text snapshot test |
 | Intervals too narrow because windows are correlated | Resample subjects, never windows | Duplicating every window leaves the interval unchanged |
@@ -356,17 +366,16 @@ CLAUDE.md and the allowlist are owner-edited; I will not change them.
 
 ### `[UNVERIFIED]`
 
-1. SEED-V's fixed clip order (from memory).
-2. Filtering of the hosted OpenEEGBench windows. Every sidecar sampled says `SoftwareFilters: "n/a"`. The owner reports a
+1. Filtering of the hosted OpenEEGBench windows. Every sidecar sampled says `SoftwareFilters: "n/a"`. The owner reports a
    0.1 Hz high-pass (0.5 Hz for windows of 2 s or less) from the EUSIPCO 2026 paper; the hosted files do not confirm it.
-3. GPU time and cost of Stage B. Not measured.
-4. Tools still marked "not read" in `docs/PRIOR_ART.md`.
+2. GPU time and cost of Stage B. Not measured.
+3. Tools still marked "not read" in `docs/PRIOR_ART.md`.
 
 ### Resolved on 2026-12-24
 
 - **Hosted data.** On Hugging Face, `braindecode/` `physionet`, `faced`, `bcic2a`, `chbmit`, `isruc-sleep`, `bcic2020-3`,
   `arithmetic_zyma2019` and `mdd_mumtaz2016` are public and not gated. `seed-v`, `seed-vig`, `tuab` and `tuev` refuse
-  anonymous access under those names, so **V1's main candidate (`seed_v`) is not available to Stage A as things stand**.
+  anonymous access under those names, so Stage A leaves them out.
 - **Metadata without EEG.** Each recording has `*_events.tsv`, `*_channels.tsv` and `*_eeg.json` beside `dataset.zarr/`, plus
   one `participants.tsv`. Stage A needs no large download.
 - **Sampling rate.** 200 Hz in all 12 sidecars sampled from each of `physionet`, `bcic2a`, `faced`, `chbmit` and
