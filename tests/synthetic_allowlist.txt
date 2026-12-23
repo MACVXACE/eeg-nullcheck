@@ -3,5 +3,7 @@
 # PROPOSED at Gate 1 (Day 2). Read each call site in src/eeg_nullcheck/core/stats.py, then
 # uncomment. Until then tests/test_no_synthetic.py fails with exactly these three R2 findings.
 src/eeg_nullcheck/core/stats.py::permute_labels_by_subject::permutation
+# Owner-approved for NC-V3-001 M3: the next call site may also be given row indices, so that src/eeg_nullcheck/reliance.py
+# can pair each test window with a real donor window of the same run. No new call site is approved.
 src/eeg_nullcheck/core/stats.py::permute_labels_within_run::permutation
 src/eeg_nullcheck/core/stats.py::subject_bootstrap::integers

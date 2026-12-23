@@ -17,6 +17,7 @@ NullCheck audits other people's decoding results for shortcuts. It must hold its
   - **R3:** an identifier containing `synthetic`, `simulat`, `dummy`, `fake` or `mock`;
   - **R4:** importing `unittest.mock` / `mock`;
   - **R5:** a continuous-data processing call (`.filter`, `.notch_filter`, `.resample`, `.apply_hilbert`, `filter_data`) not in the allowlist. NullCheck processes epoch-local samples only (SPEC §2.3, §3.3).
+- **Component swaps (ticket `NC-V3-001`, M3).** Only `src/eeg_nullcheck/reliance.py` may recombine real windows: it may replace one component (a frequency band or a channel group) of a real test window with the same component of another real test window of the same run. The donor order comes only from `core/stats.py::permute_labels_within_run` applied to row indices. Swapped windows are only passed to the user's `predict`: never saved, never used for fitting, and never described as recordings.
 - **The allowlist is owner-maintained.** The Gate-1 proposed entries (commented until the owner approves) are `core/stats.py::permute_labels_by_subject::permutation`, `core/stats.py::permute_labels_within_run::permutation` and `core/stats.py::subject_bootstrap::integers`. If your code needs a new RNG draw or an exception to R5, **do not edit the allowlist**. Write the exact `path::qualname::method` triple in `BLOCKED.md` and stop.
 
 ## 2. The oracle is locked
