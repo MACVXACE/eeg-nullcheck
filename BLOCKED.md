@@ -136,7 +136,7 @@ index 3dccec5..3ca0af6 100644
 - **For M5.** This was seen before `docs/V3_PREREG.md` exists. If M5 reports it, the pre-registration must list it as already
   known, not as a prediction, and the numbers must come from a committed script.
 
-## 2026-12-24 — NC-V3-001 M5: Stage A stopped by a registered stop rule on `faced` (BLOCKING, owner decision needed)
+## 2026-12-24 — NC-V3-001 M5: Stage A stopped by a registered stop rule on `faced` (resolved)
 
 - **What.** The registered run (`scripts/v3_proof.py stage-a results/v3/stage_a.json` at commit `087a227`) stopped in its input
   checks with `[NC-E019] faced: 8 classes in the files, 9 configured`. No floor was computed for any dataset and no result file was
@@ -158,3 +158,4 @@ index 3dccec5..3ca0af6 100644
   2. Drop P3 as not scorable, and print the `faced` floors as description only.
 - **To go on:** the owner's choice as a dated addendum to `docs/V3_PREREG.md`, the matching change in `check_input`, one new
   registered run. This stopped attempt stays logged.
+- **Resolved 2026-12-24.** The owner approved option 1: `docs/V3_PREREG.md`, Addendum 1.

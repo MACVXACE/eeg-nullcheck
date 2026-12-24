@@ -53,8 +53,8 @@ def read(folder: Path) -> pd.DataFrame:
     return pd.concat(parts, ignore_index=True)
 
 
-def check_input(name: str, table: pd.DataFrame, split: dict[str, Any], n_classes: int) -> None:
-    """§7: counts as in the committed facts, times that agree, every class in the test rows."""
+def check_input(name: str, table: pd.DataFrame, split: dict[str, Any]) -> None:
+    """§7 and Addendum 1: counts as in the committed facts, times that agree, usable labels."""
     test, facts = table.iloc[split["test"]], json.loads(FACTS.read_text())[name]
     found = {"windows": len(table), "recordings": table["recording"].nunique(), "subjects": table["subject"].nunique(),
              "test_subjects": test["subject"].nunique(), "test_windows": len(test)}
@@ -63,9 +63,12 @@ def check_input(name: str, table: pd.DataFrame, split: dict[str, Any], n_classes
         raise WindowsInvalid(f"{name}: counts differ from {FACTS.name} (found, expected): {differs}")
     if ((table["onset"] * SFREQ).round() != table["sample"]).any():
         raise WindowsInvalid(f"{name}: sample and onset x {SFREQ} disagree")
-    if table["value"].nunique() != n_classes:
-        raise WindowsInvalid(f"{name}: {table['value'].nunique()} classes in the files, {n_classes} configured")
-    if name in {dataset for dataset, _, _ in REGISTERED.values()} and test["value"].nunique() != n_classes:
+    if table["value"].isna().any() or table["value"].nunique() < 2:
+        raise WindowsInvalid(f"{name}: missing labels, or fewer than two classes")
+    if not test["value"].isin(table.iloc[split["train"]]["value"]).all():
+        raise WindowsInvalid(f"{name}: the test rows have a label that the training rows do not")
+    registered = {dataset for dataset, _, _ in REGISTERED.values()}
+    if name in registered and test["value"].nunique() != table["value"].nunique():
         raise WindowsInvalid(f"{name}: a class is absent from the test rows")
 
 
@@ -101,15 +104,16 @@ def repeated(windows: nc.Windows, split: dict[str, Any]) -> dict[str, int]:
     return {"test_recordings": len(tested), "also_in_train": sum(s in known for s in tested)}
 
 
-def audit(table: pd.DataFrame, split: dict[str, Any], claim: str, n_classes: int) -> dict[str, Any]:
+def audit(table: pd.DataFrame, split: dict[str, Any], claim: str) -> dict[str, Any]:
+    chance = 1 / table["value"].nunique()  # Addendum 1: the labels present in the files
     start = table["sample"].to_numpy()
     windows = nc.Windows.from_columns(
         y=table["value"], subject=table["subject"], recording=table["recording"], session=table["session"],
         run=table["run"], start=start, stop=start + (table["duration"] * SFREQ).round().to_numpy(), sfreq=SFREQ)
     checked = nc.check_split(windows, split, claim=claim)
     n = int(table.iloc[split["test"]]["subject"].nunique())
-    return {"claim": claim, "chance": 1 / n_classes, "rows": {k: len(v) for k, v in split.items()}, "test_subjects": n,
-            "check_split": json.loads(checked.to_json()), "floors": floors(windows, split, claim, 1 / n_classes),
+    return {"claim": claim, "chance": chance, "rows": {k: len(v) for k, v in split.items()}, "test_subjects": n,
+            "check_split": json.loads(checked.to_json()), "floors": floors(windows, split, claim, chance),
             "resolution": resolution(n), "repeated_label_order": repeated(windows, split)}
 
 
@@ -148,15 +152,21 @@ def stage_a(out: Path, names: list[str]) -> int:
         key = table[{"subject": "subject", "run": "run"}[splitter.metadata_key]]
         split = {side: np.flatnonzero(key.isin([str(v) for v in values])) for side, values in
                  (("train", splitter.train_values), ("val", splitter.val_values), ("test", splitter.test_values))}
-        check_input(name, table, split, config.n_classes)
+        check_input(name, table, split)
         inputs[name] = (table, split, f"cross-{splitter.metadata_key}", config)
     datasets, stopped = {}, []
     for name, (table, split, claim, config) in inputs.items():
         datasets[name] = {"hf_id": config.hf_id, "revision": config.revision, "already_observed": name == "bcic2a",
-                          **audit(table, split, claim, config.n_classes)}
+                          "classes_configured": config.n_classes,
+                          "labels_present": sorted(set(table["value"].tolist())),
+                          **audit(table, split, claim)}
         stopped += stops(name, datasets[name])
         print(name, json.dumps({k: datasets[name][k] for k in ("test_subjects", "floors")}), flush=True)
-    result = {"provenance": provenance(), "margin": MARGIN, "datasets": datasets, "stop_rules_fired": stopped}
+    mismatch = {k: {"configured": d["classes_configured"], "present": len(d["labels_present"])}
+                for k, d in datasets.items() if d["classes_configured"] != len(d["labels_present"])}
+    print("classes configured and present differ:", mismatch or "nowhere")
+    result = {"provenance": provenance(), "margin": MARGIN, "datasets": datasets, "stop_rules_fired": stopped,
+              "class_count_mismatches": mismatch}
     if names == public:
         result["registered"] = judge(datasets)
     out.write_text(json.dumps(result, indent=2) + "\n")
