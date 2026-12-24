@@ -997,3 +997,10 @@
 ## 2026-12-24 — NC-V3-001 M5: owner confirmation, branch pushed for CI
 - The owner confirmed the Correction to Addendum 2 (`docs/V3_PREREG.md`) and approved pushing `v3-product-pivot` to run CI. No merge,
   tag or version change.
+
+## 2026-12-24 — NC-V3-001 M5: CI job for the `[v2]` extra
+- CI run 51599050214 on `d155087`: `lean` (3.12, 3.15) and `checks` passed.
+- **New `v2-extra` job** (Python 3.12): `pip install ".[v2]"` without the lock file, help texts, import of the v2 entry points, and a
+  re-render of `results/demo/bnci2014_001/ts-lr/nullcheck-report.json` into a temporary folder. The same steps pass locally in a fresh
+  environment. No new Python dependency.
+- **Actions in `ci.yml`:** `actions/checkout` v4 to v7 and `actions/setup-python` v5 to v7 (both Node.js 24). `publish.yml` is unchanged.

@@ -17,8 +17,8 @@ jobs:
       matrix:
         python-version: ["3.12", "3.15"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install the package with its core dependencies only
@@ -34,11 +34,37 @@ jobs:
           if eeg-nullcheck demo 2> message.txt; then echo "demo ran without the extra"; exit 1; fi
           grep -F 'pip install "eeg-nullcheck[v2]"' message.txt
 
+  v2-extra:
+    # what `pip install "eeg-nullcheck[v2]"` gives: versions resolved by pip today, not requirements.lock.txt
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install the package with the v2 extra
+        run: python -m pip install ".[v2]"
+      - name: Command line help
+        run: |
+          eeg-nullcheck --version
+          eeg-nullcheck --help
+          eeg-nullcheck run --help
+          eeg-nullcheck report --help
+      - name: Import the v2 audit entry points
+        run: >
+          python -c "from eeg_nullcheck import AuditDataset, AuditResult, audit, build_bids, build_moabb, from_arrays,
+          from_epochs, load_report, render_html, save_figures, write_json;
+          import eeg_nullcheck.builders, eeg_nullcheck.pipelines, eeg_nullcheck.probes.audit"
+      - name: Re-render a committed v2 report (the help texts above do not need the extra, this does)
+        run: |
+          eeg-nullcheck report results/demo/bnci2014_001/ts-lr/nullcheck-report.json --out rendered
+          test -s rendered/nullcheck-report.html
+
   checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.15"   # the interpreter requirements.lock.txt was resolved with
       - name: Install HDF5 system headers (h5py sdist on Python 3.15)
