@@ -219,7 +219,7 @@ stay out of the README headline. The predictions and their scoring are unchanged
 
 ## Correction to Addendum 2, 2026-12-24
 
-Written by Claude Code; to be confirmed by the owner at the M5 gate. Addendum 2 has the two durations the wrong way round. By the task
+Written by Claude Code; confirmed by the owner, Varun Bajpai, 2026-12-24. Addendum 2 has the two durations the wrong way round. By the task
 names in the file names, all 32 **mental arithmetic** recordings of the training and test subjects last 60 s and their 32 **rest**
 recordings last 170 to 185 s (`results/v3/exploratory.json`). The mistake was Claude Code's: it took label 0 for rest without
 checking. The floor of 0.833, its cause (recording length gives the label away) and the conditions for citing it are unchanged.

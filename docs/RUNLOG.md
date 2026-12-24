@@ -993,3 +993,7 @@
   tasks of `arithmetic_zyma2019` were swapped in earlier text; corrected in `docs/V3_PREREG.md` and `BLOCKED.md`.
 - **Registered results:** not rerun and not edited. After the fixes `bcic2a` still gives identical values (scratch).
 - **README:** rewritten; `tests/unit/test_readme.py` rebuilds every cited number from `results/v3/` and fails on any number left over.
+
+## 2026-12-24 — NC-V3-001 M5: owner confirmation, branch pushed for CI
+- The owner confirmed the Correction to Addendum 2 (`docs/V3_PREREG.md`) and approved pushing `v3-product-pivot` to run CI. No merge,
+  tag or version change.
