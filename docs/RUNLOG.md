@@ -960,3 +960,16 @@
   stopped after 3 s in the input checks: `faced` has 8 classes in the hosted files, 9 configured. No floor computed, no file written
   (`BLOCKED.md`, 2026-12-24). Not rerun. The reliance runs were not started.
 - **Tests before each commit:** 376 unit, lock and AST tests pass; `ruff check` and `mypy --strict src/` clean.
+
+## 2026-12-24 — NC-V3-001 M5: Stage A and reliance runs complete (stopped for owner review)
+- **Before the run:** `docs/V3_PREREG.md` Addendum 1 and the matching check in `scripts/v3_proof.py` (`ec39e10`). On `bcic2a` the
+  results did not change, and each input rule fired on copies with labels removed or changed (scratch).
+- **Runs, one after another, all at `ec39e10`:** Stage A (attempt 2, the registered run) -> `results/v3/stage_a.json`; then
+  `reliance ... braindecode` and `reliance ... openeegbench` -> `results/v3/reliance.json`. All exit 0. No `dataset.zarr/` file fetched.
+- **Predictions:** V1 wrong; P1, P2, P3 and P4 right (`results/v3/stage_a.json`, `registered`). No stop rule fired. By §8 no floor on
+  the unseen registered splits is above chance, so floors are not the headline feature. P1 holds, so its stop does not apply.
+- **Class counts:** `faced` has 8 labels where 9 are configured; the other seven agree (`class_count_mismatches`).
+- **Surprising results, checked:** `BLOCKED.md`, 2026-12-24.
+- **Version recorded in the two result files:** `eeg-nullcheck` 2.0.1, from stale install metadata in `.venv-torch`. The code that ran
+  was commit `ec39e10`, `3.0.0.dev0`. The files are not edited or rerun. The metadata is refreshed after the results are committed.
+- **Approved by the owner 2026-12-24:** the results as they stand, and Addendum 2 (citing `arithmetic_zyma2019` as exploratory).

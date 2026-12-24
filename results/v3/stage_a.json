@@ -1,0 +1,914 @@
+{
+  "provenance": {
+    "commit": "ec39e10",
+    "eeg-nullcheck": "2.0.1",
+    "open-eeg-bench": "0.6.0",
+    "braindecode": "2.1.0",
+    "torch": "2.16.0",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1"
+  },
+  "margin": 0.02,
+  "datasets": {
+    "arithmetic_zyma2019": {
+      "hf_id": "braindecode/arithmetic_zyma2019",
+      "revision": "8359206e7e1b3d1f068033348e291d6677be1920",
+      "already_observed": false,
+      "classes_configured": 2,
+      "labels_present": [
+        0,
+        1
+      ],
+      "claim": "cross-subject",
+      "chance": 0.5,
+      "rows": {
+        "train": 1343,
+        "val": 172,
+        "test": 192
+      },
+      "test_subjects": 4,
+      "check_split": {
+        "claim": "cross-subject",
+        "findings": [],
+        "not_checked": [
+          "S1 and S4 across recordings: 36 run(s) have more than one recording label, e.g. ('00', 'none', 'none'). If they are pieces of one recording, give them one label"
+        ]
+      },
+      "floors": {
+        "group": {
+          "score": 0.5,
+          "lo": null,
+          "hi": null,
+          "per_subject": {
+            "32": 0.5,
+            "33": 0.5,
+            "34": 0.5,
+            "35": 0.5
+          },
+          "margin": 0.0,
+          "above_chance": null,
+          "known": 0.0
+        },
+        "position": {
+          "score": 0.8333333333333333,
+          "lo": null,
+          "hi": null,
+          "per_subject": {
+            "32": 0.8333333333333333,
+            "33": 0.8333333333333333,
+            "34": 0.8333333333333333,
+            "35": 0.8333333333333333
+          },
+          "margin": 0.33333333333333326,
+          "above_chance": null,
+          "known": 1.0
+        },
+        "neighbour": {
+          "score": 0.5,
+          "lo": null,
+          "hi": null,
+          "per_subject": {
+            "32": 0.5,
+            "33": 0.5,
+            "34": 0.5,
+            "35": 0.5
+          },
+          "margin": 0.0,
+          "above_chance": null,
+          "known": 0.0
+        }
+      },
+      "resolution": {
+        "smallest_sign_flip_p": 0.125,
+        "detectable_effect_sd": 2.1279493432578005
+      },
+      "repeated_label_order": {
+        "test_recordings": 8,
+        "also_in_train": 8
+      }
+    },
+    "bcic2a": {
+      "hf_id": "braindecode/bcic2a",
+      "revision": "3585206f74463e787688a0f4afd12605c9be700c",
+      "already_observed": true,
+      "classes_configured": 4,
+      "labels_present": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "claim": "cross-subject",
+      "chance": 0.25,
+      "rows": {
+        "train": 1728,
+        "val": 1728,
+        "test": 1728
+      },
+      "test_subjects": 3,
+      "check_split": {
+        "claim": "cross-subject",
+        "findings": [],
+        "not_checked": []
+      },
+      "floors": {
+        "group": {
+          "score": 0.25,
+          "lo": null,
+          "hi": null,
+          "per_subject": {
+            "7": 0.25,
+            "8": 0.25,
+            "9": 0.25
+          },
+          "margin": 0.0,
+          "above_chance": null,
+          "known": 0.0
+        },
+        "position": {
+          "score": 0.35532407407407407,
+          "lo": null,
+          "hi": null,
+          "per_subject": {
+            "7": 0.3784722222222222,
+            "8": 0.3784722222222222,
+            "9": 0.3090277777777778
+          },
+          "margin": 0.10532407407407407,
+          "above_chance": null,
+          "known": 1.0
+        },
+        "neighbour": {
+          "score": 0.25,
+          "lo": null,
+          "hi": null,
+          "per_subject": {
+            "7": 0.25,
+            "8": 0.25,
+            "9": 0.25
+          },
+          "margin": 0.0,
+          "above_chance": null,
+          "known": 0.0
+        }
+      },
+      "resolution": {
+        "smallest_sign_flip_p": 0.25,
+        "detectable_effect_sd": 3.2640435496995743
+      },
+      "repeated_label_order": {
+        "test_recordings": 36,
+        "also_in_train": 30
+      }
+    },
+    "bcic2020_3": {
+      "hf_id": "braindecode/bcic2020-3",
+      "revision": "8e2addefed44280be79b0c29bb09cc4c723cf18d",
+      "already_observed": false,
+      "classes_configured": 5,
+      "labels_present": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "claim": "cross-run",
+      "chance": 0.2,
+      "rows": {
+        "train": 4500,
+        "val": 750,
+        "test": 750
+      },
+      "test_subjects": 15,
+      "check_split": {
+        "claim": "cross-run",
+        "findings": [],
+        "not_checked": []
+      },
+      "floors": {
+        "group": {
+          "score": 0.2,
+          "lo": 0.2,
+          "hi": 0.2,
+          "per_subject": {
+            "01": 0.2,
+            "02": 0.2,
+            "03": 0.2,
+            "04": 0.2,
+            "05": 0.2,
+            "06": 0.2,
+            "07": 0.2,
+            "08": 0.2,
+            "09": 0.2,
+            "10": 0.2,
+            "11": 0.2,
+            "12": 0.2,
+            "13": 0.2,
+            "14": 0.2,
+            "15": 0.2
+          },
+          "margin": 0.0,
+          "above_chance": false,
+          "known": 1.0
+        },
+        "position": {
+          "score": 0.2,
+          "lo": 0.2,
+          "hi": 0.2,
+          "per_subject": {
+            "01": 0.2,
+            "02": 0.2,
+            "03": 0.2,
+            "04": 0.2,
+            "05": 0.2,
+            "06": 0.2,
+            "07": 0.2,
+            "08": 0.2,
+            "09": 0.2,
+            "10": 0.2,
+            "11": 0.2,
+            "12": 0.2,
+            "13": 0.2,
+            "14": 0.2,
+            "15": 0.2
+          },
+          "margin": 0.0,
+          "above_chance": false,
+          "known": 1.0
+        },
+        "neighbour": {
+          "score": 0.2,
+          "lo": 0.2,
+          "hi": 0.2,
+          "per_subject": {
+            "01": 0.2,
+            "02": 0.2,
+            "03": 0.2,
+            "04": 0.2,
+            "05": 0.2,
+            "06": 0.2,
+            "07": 0.2,
+            "08": 0.2,
+            "09": 0.2,
+            "10": 0.2,
+            "11": 0.2,
+            "12": 0.2,
+            "13": 0.2,
+            "14": 0.2,
+            "15": 0.2
+          },
+          "margin": 0.0,
+          "above_chance": false,
+          "known": 0.0
+        }
+      },
+      "resolution": {
+        "smallest_sign_flip_p": 6.103515625e-05,
+        "detectable_effect_sd": 0.7780225697856626
+      },
+      "repeated_label_order": {
+        "test_recordings": 15,
+        "also_in_train": 0
+      }
+    },
+    "physionet": {
+      "hf_id": "braindecode/physionet",
+      "revision": "3c9cf8b242ca49550a43028bde3c6db3f1353b51",
+      "already_observed": false,
+      "classes_configured": 4,
+      "labels_present": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "claim": "cross-subject",
+      "chance": 0.25,
+      "rows": {
+        "train": 6213,
+        "val": 1708,
+        "test": 1767
+      },
+      "test_subjects": 20,
+      "check_split": {
+        "claim": "cross-subject",
+        "findings": [],
+        "not_checked": []
+      },
+      "floors": {
+        "group": {
+          "score": 0.25,
+          "lo": 0.25,
+          "hi": 0.25,
+          "per_subject": {
+            "100": 0.25,
+            "101": 0.25,
+            "102": 0.25,
+            "103": 0.25,
+            "104": 0.25,
+            "105": 0.25,
+            "106": 0.25,
+            "107": 0.25,
+            "108": 0.25,
+            "109": 0.25,
+            "90": 0.25,
+            "91": 0.25,
+            "92": 0.25,
+            "93": 0.25,
+            "94": 0.25,
+            "95": 0.25,
+            "96": 0.25,
+            "97": 0.25,
+            "98": 0.25,
+            "99": 0.25
+          },
+          "margin": 0.0,
+          "above_chance": false,
+          "known": 0.0
+        },
+        "position": {
+          "score": 0.24608567163625306,
+          "lo": 0.23036277506821348,
+          "hi": 0.2614016069416501,
+          "per_subject": {
+            "100": 0.19444444444444445,
+            "101": 0.19047619047619047,
+            "102": 0.20701581027667984,
+            "103": 0.2885822510822511,
+            "104": 0.237012987012987,
+            "105": 0.22628458498023718,
+            "106": 0.2710812356979405,
+            "107": 0.2829545454545454,
+            "108": 0.20701581027667984,
+            "109": 0.2929841897233202,
+            "90": 0.22924901185770752,
+            "91": 0.20701581027667984,
+            "92": 0.21759259259259262,
+            "93": 0.2929841897233202,
+            "94": 0.25148221343873517,
+            "95": 0.29886363636363633,
+            "96": 0.2826086956521739,
+            "97": 0.2707509881422925,
+            "98": 0.24851778656126483,
+            "99": 0.22924901185770752
+          },
+          "margin": -0.003914328363746944,
+          "above_chance": false,
+          "known": 1.0
+        },
+        "neighbour": {
+          "score": 0.25,
+          "lo": 0.25,
+          "hi": 0.25,
+          "per_subject": {
+            "100": 0.25,
+            "101": 0.25,
+            "102": 0.25,
+            "103": 0.25,
+            "104": 0.25,
+            "105": 0.25,
+            "106": 0.25,
+            "107": 0.25,
+            "108": 0.25,
+            "109": 0.25,
+            "90": 0.25,
+            "91": 0.25,
+            "92": 0.25,
+            "93": 0.25,
+            "94": 0.25,
+            "95": 0.25,
+            "96": 0.25,
+            "97": 0.25,
+            "98": 0.25,
+            "99": 0.25
+          },
+          "margin": 0.0,
+          "above_chance": false,
+          "known": 0.0
+        }
+      },
+      "resolution": {
+        "smallest_sign_flip_p": 1.9073486328125e-06,
+        "detectable_effect_sd": 0.6604416546230263
+      },
+      "repeated_label_order": {
+        "test_recordings": 120,
+        "also_in_train": 35
+      }
+    },
+    "chbmit": {
+      "hf_id": "braindecode/chbmit",
+      "revision": "3c7fc5537fb22686b2aafa8eb1a30d292c4464ab",
+      "already_observed": false,
+      "classes_configured": 2,
+      "labels_present": [
+        0,
+        1
+      ],
+      "claim": "cross-subject",
+      "chance": 0.5,
+      "rows": {
+        "train": 31737,
+        "val": 2308,
+        "test": 2140
+      },
+      "test_subjects": 2,
+      "check_split": {
+        "claim": "cross-subject",
+        "findings": [],
+        "not_checked": []
+      },
+      "floors": {
+        "group": {
+          "score": 0.5,
+          "lo": null,
+          "hi": null,
+          "per_subject": {
+            "chb22": 0.5,
+            "chb23": 1.0
+          },
+          "margin": 0.0,
+          "above_chance": null,
+          "known": 0.0
+        },
+        "position": {
+          "score": 0.689565627950897,
+          "lo": null,
+          "hi": null,
+          "per_subject": {
+            "chb22": 0.5543006081668115,
+            "chb23": 0.7011375387797312
+          },
+          "margin": 0.18956562795089704,
+          "above_chance": null,
+          "known": 1.0
+        },
+        "neighbour": {
+          "score": 0.5,
+          "lo": null,
+          "hi": null,
+          "per_subject": {
+            "chb22": 0.5,
+            "chb23": 1.0
+          },
+          "margin": 0.0,
+          "above_chance": null,
+          "known": 0.0
+        }
+      },
+      "resolution": {
+        "smallest_sign_flip_p": 0.5,
+        "detectable_effect_sd": 11.549888435882362
+      },
+      "repeated_label_order": {
+        "test_recordings": 40,
+        "also_in_train": 31
+      }
+    },
+    "faced": {
+      "hf_id": "braindecode/faced",
+      "revision": "18c73355fc71c055e92828384da85bb49bc6e3c0",
+      "already_observed": false,
+      "classes_configured": 9,
+      "labels_present": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8
+      ],
+      "claim": "cross-subject",
+      "chance": 0.125,
+      "rows": {
+        "train": 12509,
+        "val": 3120,
+        "test": 3588
+      },
+      "test_subjects": 23,
+      "check_split": {
+        "claim": "cross-subject",
+        "findings": [],
+        "not_checked": []
+      },
+      "floors": {
+        "group": {
+          "score": 0.125,
+          "lo": 0.125,
+          "hi": 0.125,
+          "per_subject": {
+            "100": 0.125,
+            "101": 0.125,
+            "102": 0.125,
+            "103": 0.125,
+            "104": 0.125,
+            "105": 0.125,
+            "106": 0.125,
+            "107": 0.125,
+            "108": 0.125,
+            "109": 0.125,
+            "110": 0.125,
+            "111": 0.125,
+            "112": 0.125,
+            "113": 0.125,
+            "114": 0.125,
+            "115": 0.125,
+            "116": 0.125,
+            "117": 0.125,
+            "118": 0.125,
+            "119": 0.125,
+            "120": 0.125,
+            "121": 0.125,
+            "122": 0.125
+          },
+          "margin": 0.0,
+          "above_chance": false,
+          "known": 0.0
+        },
+        "position": {
+          "score": 0.13847067787285178,
+          "lo": 0.1301155479484284,
+          "hi": 0.1478900741468676,
+          "per_subject": {
+            "100": 0.1610576923076923,
+            "101": 0.125,
+            "102": 0.10119047619047619,
+            "103": 0.12980769230769232,
+            "104": 0.125,
+            "105": 0.12472943722943722,
+            "106": 0.125,
+            "107": 0.1610576923076923,
+            "108": 0.1488095238095238,
+            "109": 0.13942307692307693,
+            "110": 0.15625,
+            "111": 0.18990384615384615,
+            "112": 0.125,
+            "113": 0.13942307692307693,
+            "114": 0.125,
+            "115": 0.125,
+            "116": 0.125,
+            "117": 0.125,
+            "118": 0.125,
+            "119": 0.15384615384615385,
+            "120": 0.13942307692307693,
+            "121": 0.125,
+            "122": 0.18990384615384615
+          },
+          "margin": 0.013470677872851777,
+          "above_chance": false,
+          "known": 1.0
+        },
+        "neighbour": {
+          "score": 0.125,
+          "lo": 0.125,
+          "hi": 0.125,
+          "per_subject": {
+            "100": 0.125,
+            "101": 0.125,
+            "102": 0.125,
+            "103": 0.125,
+            "104": 0.125,
+            "105": 0.125,
+            "106": 0.125,
+            "107": 0.125,
+            "108": 0.125,
+            "109": 0.125,
+            "110": 0.125,
+            "111": 0.125,
+            "112": 0.125,
+            "113": 0.125,
+            "114": 0.125,
+            "115": 0.125,
+            "116": 0.125,
+            "117": 0.125,
+            "118": 0.125,
+            "119": 0.125,
+            "120": 0.125,
+            "121": 0.125,
+            "122": 0.125
+          },
+          "margin": 0.0,
+          "above_chance": false,
+          "known": 0.0
+        }
+      },
+      "resolution": {
+        "smallest_sign_flip_p": 2.384185791015625e-07,
+        "detectable_effect_sd": 0.6112763746034986
+      },
+      "repeated_label_order": {
+        "test_recordings": 23,
+        "also_in_train": 0
+      }
+    },
+    "isruc_sleep": {
+      "hf_id": "braindecode/isruc-sleep",
+      "revision": "beda68130bc3a84c8e6abf11c527d7c5ff941616",
+      "already_observed": false,
+      "classes_configured": 5,
+      "labels_present": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "claim": "cross-subject",
+      "chance": 0.2,
+      "rows": {
+        "train": 55458,
+        "val": 9431,
+        "test": 8803
+      },
+      "test_subjects": 10,
+      "check_split": {
+        "claim": "cross-subject",
+        "findings": [],
+        "not_checked": []
+      },
+      "floors": {
+        "group": {
+          "score": 0.2,
+          "lo": 0.2,
+          "hi": 0.2,
+          "per_subject": {
+            "I091": 0.2,
+            "I092": 0.2,
+            "I093": 0.2,
+            "I094": 0.2,
+            "I095": 0.2,
+            "I096": 0.2,
+            "I097": 0.2,
+            "I098": 0.2,
+            "I099": 0.2,
+            "I100": 0.2
+          },
+          "margin": 0.0,
+          "above_chance": false,
+          "known": 0.0
+        },
+        "position": {
+          "score": 0.3289013495854693,
+          "lo": 0.29582681201386496,
+          "hi": 0.3643684011099283,
+          "per_subject": {
+            "I091": 0.29206726059775157,
+            "I092": 0.3423970510079908,
+            "I093": 0.3091278974190367,
+            "I094": 0.25223373070158295,
+            "I095": 0.41848684210526316,
+            "I096": 0.2738391879908285,
+            "I097": 0.3027470820574269,
+            "I098": 0.42930776146239136,
+            "I099": 0.391260217220916,
+            "I100": 0.3479648445804736
+          },
+          "margin": 0.12890134958546928,
+          "above_chance": true,
+          "known": 1.0
+        },
+        "neighbour": {
+          "score": 0.2,
+          "lo": 0.2,
+          "hi": 0.2,
+          "per_subject": {
+            "I091": 0.2,
+            "I092": 0.2,
+            "I093": 0.2,
+            "I094": 0.2,
+            "I095": 0.2,
+            "I096": 0.2,
+            "I097": 0.2,
+            "I098": 0.2,
+            "I099": 0.2,
+            "I100": 0.2
+          },
+          "margin": 0.0,
+          "above_chance": false,
+          "known": 0.0
+        }
+      },
+      "resolution": {
+        "smallest_sign_flip_p": 0.001953125,
+        "detectable_effect_sd": 0.9960013714551542
+      },
+      "repeated_label_order": {
+        "test_recordings": 10,
+        "also_in_train": 0
+      }
+    },
+    "mdd_mumtaz2016": {
+      "hf_id": "braindecode/mdd_mumtaz2016",
+      "revision": "53cd9de1af5f09209d8a0f4fe20aa325c6a5fedb",
+      "already_observed": false,
+      "classes_configured": 2,
+      "labels_present": [
+        0,
+        1
+      ],
+      "claim": "cross-subject",
+      "chance": 0.5,
+      "rows": {
+        "train": 6638,
+        "val": 1662,
+        "test": 6443
+      },
+      "test_subjects": 28,
+      "check_split": {
+        "claim": "cross-subject",
+        "findings": [],
+        "not_checked": [
+          "S1 and S4 across recordings: 63 run(s) have more than one recording label, e.g. ('HS1', 'none', 'none'). If they are pieces of one recording, give them one label"
+        ]
+      },
+      "floors": {
+        "group": {
+          "score": 0.5,
+          "lo": 0.5,
+          "hi": 0.5,
+          "per_subject": {
+            "HS26": 1.0,
+            "HS27": 1.0,
+            "HS28": 1.0,
+            "HS29": 1.0,
+            "HS3": 1.0,
+            "HS30": 1.0,
+            "HS4": 1.0,
+            "HS5": 1.0,
+            "HS6": 1.0,
+            "HS7": 1.0,
+            "HS8": 1.0,
+            "HS9": 1.0,
+            "MDDS26": 0.0,
+            "MDDS27": 0.0,
+            "MDDS28": 0.0,
+            "MDDS29": 0.0,
+            "MDDS3": 0.0,
+            "MDDS30": 0.0,
+            "MDDS31": 0.0,
+            "MDDS32": 0.0,
+            "MDDS33": 0.0,
+            "MDDS34": 0.0,
+            "MDDS4": 0.0,
+            "MDDS5": 0.0,
+            "MDDS6": 0.0,
+            "MDDS7": 0.0,
+            "MDDS8": 0.0,
+            "MDDS9": 0.0
+          },
+          "margin": 0.0,
+          "above_chance": false,
+          "known": 0.0
+        },
+        "position": {
+          "score": 0.511521590628683,
+          "lo": 0.5002048554154322,
+          "hi": 0.5222416630904857,
+          "per_subject": {
+            "HS26": 0.8065843621399177,
+            "HS27": 0.7926829268292683,
+            "HS28": 0.8083333333333333,
+            "HS29": 0.8091286307053942,
+            "HS3": 0.8099173553719008,
+            "HS30": 0.7926829268292683,
+            "HS4": 0.8083333333333333,
+            "HS5": 0.8073770491803278,
+            "HS6": 0.8057851239669421,
+            "HS7": 0.8174603174603174,
+            "HS8": 0.8091286307053942,
+            "HS9": 0.8125,
+            "MDDS26": 0.21052631578947367,
+            "MDDS27": 0.1950207468879668,
+            "MDDS28": 0.2073170731707317,
+            "MDDS29": 0.2073170731707317,
+            "MDDS3": 0.22972972972972974,
+            "MDDS30": 0.2145922746781116,
+            "MDDS31": 0.2073170731707317,
+            "MDDS32": 0.20491803278688525,
+            "MDDS33": 0.2248995983935743,
+            "MDDS34": 0.2248995983935743,
+            "MDDS4": 0.27419354838709675,
+            "MDDS5": 0.19421487603305784,
+            "MDDS6": 0.21052631578947367,
+            "MDDS7": 0.27807486631016043,
+            "MDDS8": 0.38016528925619836,
+            "MDDS9": 0.0
+          },
+          "margin": 0.011521590628682965,
+          "above_chance": false,
+          "known": 1.0
+        },
+        "neighbour": {
+          "score": 0.5,
+          "lo": 0.5,
+          "hi": 0.5,
+          "per_subject": {
+            "HS26": 1.0,
+            "HS27": 1.0,
+            "HS28": 1.0,
+            "HS29": 1.0,
+            "HS3": 1.0,
+            "HS30": 1.0,
+            "HS4": 1.0,
+            "HS5": 1.0,
+            "HS6": 1.0,
+            "HS7": 1.0,
+            "HS8": 1.0,
+            "HS9": 1.0,
+            "MDDS26": 0.0,
+            "MDDS27": 0.0,
+            "MDDS28": 0.0,
+            "MDDS29": 0.0,
+            "MDDS3": 0.0,
+            "MDDS30": 0.0,
+            "MDDS31": 0.0,
+            "MDDS32": 0.0,
+            "MDDS33": 0.0,
+            "MDDS34": 0.0,
+            "MDDS4": 0.0,
+            "MDDS5": 0.0,
+            "MDDS6": 0.0,
+            "MDDS7": 0.0,
+            "MDDS8": 0.0,
+            "MDDS9": 0.0
+          },
+          "margin": 0.0,
+          "above_chance": false,
+          "known": 0.0
+        }
+      },
+      "resolution": {
+        "smallest_sign_flip_p": 7.450580596923828e-09,
+        "detectable_effect_sd": 0.5492393312469357
+      },
+      "repeated_label_order": {
+        "test_recordings": 79,
+        "also_in_train": 70
+      }
+    }
+  },
+  "stop_rules_fired": [],
+  "class_count_mismatches": {
+    "faced": {
+      "configured": 9,
+      "present": 8
+    }
+  },
+  "registered": {
+    "predictions": {
+      "V1": {
+        "dataset": "bcic2020_3",
+        "floors": [
+          "group",
+          "position",
+          "neighbour"
+        ],
+        "predicted_above_chance": true,
+        "above_chance": false,
+        "prediction_correct": false
+      },
+      "P1": {
+        "dataset": "isruc_sleep",
+        "floors": [
+          "position"
+        ],
+        "predicted_above_chance": true,
+        "above_chance": true,
+        "prediction_correct": true
+      },
+      "P2": {
+        "dataset": "physionet",
+        "floors": [
+          "position"
+        ],
+        "predicted_above_chance": false,
+        "above_chance": false,
+        "prediction_correct": true
+      },
+      "P3": {
+        "dataset": "faced",
+        "floors": [
+          "position"
+        ],
+        "predicted_above_chance": false,
+        "above_chance": false,
+        "prediction_correct": true
+      },
+      "P4": {
+        "dataset": "mdd_mumtaz2016",
+        "floors": [
+          "position"
+        ],
+        "predicted_above_chance": false,
+        "above_chance": false,
+        "prediction_correct": true
+      }
+    },
+    "P1_failed_stop_before_release": false,
+    "floors_found_information_outside_eeg": false
+  }
+}

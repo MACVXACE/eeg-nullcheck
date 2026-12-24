@@ -159,3 +159,20 @@ index 3dccec5..3ca0af6 100644
 - **To go on:** the owner's choice as a dated addendum to `docs/V3_PREREG.md`, the matching change in `check_input`, one new
   registered run. This stopped attempt stays logged.
 - **Resolved 2026-12-24.** The owner approved option 1: `docs/V3_PREREG.md`, Addendum 1.
+
+## 2026-12-24 — NC-V3-001 M5: surprising Stage A results, checked (no bug found; not blocking)
+
+Checked with scratch code after the registered run; exploratory, not pre-registered. The results stand as in `results/v3/stage_a.json`.
+
+- **`bcic2020_3`: the position floor is exactly 0.2 with a zero-width interval.** The rule gives every test window the same label. Each
+  test recording covers only the first 152 s after its first window, each training recording 929 s, and the tree's first leaf covers
+  0 to 542 s. So the registered position floor could not find anything within the test period. A tree fitted on the training trials
+  of that period alone reaches 0.208, also not at least 0.02 above chance. V1 is scored wrong as registered.
+- **`arithmetic_zyma2019`: the position floor is 0.833 for each of the four test subjects.** Every recording has one label. Rest
+  recordings have 12 windows; arithmetic recordings have 36 in the test set. Any window after the length of a rest recording must be
+  arithmetic. So the length of a recording gives the label away. Seen for the first time in this run, no prediction was made, and
+  with four subjects there is no interval.
+- **`faced` and `mdd_mumtaz2016`: the interval is above chance, but the floor is less than 0.02 above it.** P3 and P4 count as right
+  because of the registered margin, not because the floor equals chance.
+- **Package version 2.0.1 in the provenance.** The install metadata of `.venv-torch` is stale. The code that ran is this repository at
+  the recorded commit (`eeg_nullcheck.__version__` 3.0.0.dev0).

@@ -1,0 +1,353 @@
+{
+  "braindecode": {
+    "provenance": {
+      "commit": "ec39e10",
+      "eeg-nullcheck": "2.0.1",
+      "open-eeg-bench": "0.6.0",
+      "braindecode": "2.1.0",
+      "torch": "2.16.0",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1"
+    },
+    "reports": [
+      {
+        "claim": "cross-subject",
+        "findings": [],
+        "not_checked": []
+      },
+      {
+        "claim": "cross-subject",
+        "findings": [
+          {
+            "code": "E1",
+            "level": "info",
+            "message": "balanced accuracy 0.458 [0.403, 0.509] on 1728 windows from 6 test subjects",
+            "fold": null,
+            "rows": [],
+            "units": [],
+            "values": {
+              "score": 0.4577546296296296,
+              "lo": 0.4027633101851852,
+              "hi": 0.5086950231481481,
+              "per_subject": {
+                "4": 0.4131944444444445,
+                "5": 0.4618055555555556,
+                "6": 0.34375,
+                "7": 0.4722222222222222,
+                "8": 0.5555555555555556,
+                "9": 0.5
+              }
+            }
+          },
+          {
+            "code": "F1",
+            "level": "info",
+            "message": "group floor: this split lets a model reach 0.250 without EEG (the most common training label of the window's recording, else of its subject; applies to 0% of test windows). Score minus floor: +0.208 [+0.153, +0.259]",
+            "fold": null,
+            "rows": [],
+            "units": [],
+            "values": {
+              "floor": 0.25,
+              "known": 0.0,
+              "difference": 0.2077546296296296,
+              "lo": 0.15276331018518519,
+              "hi": 0.2586950231481481
+            }
+          },
+          {
+            "code": "F2",
+            "level": "info",
+            "message": "position floor: this split lets a model reach 0.374 without EEG (a depth-3 tree on the time since the first window of the recording). Score minus floor: +0.084 [+0.030, +0.133]",
+            "fold": null,
+            "rows": [],
+            "units": [],
+            "values": {
+              "floor": 0.37384259259259256,
+              "known": 1.0,
+              "difference": 0.08391203703703703,
+              "lo": 0.03009259259259256,
+              "hi": 0.13310185185185186
+            }
+          },
+          {
+            "code": "F3",
+            "level": "info",
+            "message": "neighbour floor: this split lets a model reach 0.250 without EEG (the label of the nearest training window in the same recording; applies to 0% of test windows). Score minus floor: +0.208 [+0.153, +0.259]",
+            "fold": null,
+            "rows": [],
+            "units": [],
+            "values": {
+              "floor": 0.25,
+              "known": 0.0,
+              "difference": 0.2077546296296296,
+              "lo": 0.15276331018518519,
+              "hi": 0.2586950231481481
+            }
+          }
+        ],
+        "not_checked": []
+      },
+      {
+        "claim": "cross-subject",
+        "findings": [
+          {
+            "code": "C1",
+            "level": "info",
+            "message": "A minus B: -0.060 [-0.128, +0.008] in mean per-subject balanced accuracy, 6 test subjects, exact sign-flip p = 0.25",
+            "fold": null,
+            "rows": [],
+            "units": [],
+            "values": {
+              "difference": -0.060185185185185196,
+              "lo": -0.12789351851851855,
+              "hi": 0.008116319444444365,
+              "p": 0.25,
+              "per_subject": {
+                "4": -0.06944444444444448,
+                "5": 0.024305555555555525,
+                "6": -0.17708333333333337,
+                "7": -0.18055555555555558,
+                "8": 0.01388888888888895,
+                "9": 0.02777777777777779
+              }
+            }
+          }
+        ],
+        "not_checked": [
+          "the split: compare() reads test rows only; use check_split or check_predictions"
+        ]
+      },
+      {
+        "claim": null,
+        "findings": [
+          {
+            "code": "W1",
+            "level": "info",
+            "message": "whole-window swap: balanced accuracy falls from 0.458 by +0.209 [+0.152, +0.263] on 1728 windows from 6 test subjects. This is the scale for the components",
+            "fold": null,
+            "rows": [],
+            "units": [],
+            "values": {
+              "score": 0.4577546296296296,
+              "drop": 0.20856481481481481,
+              "lo": 0.15210358796296294,
+              "hi": 0.2627025462962963
+            }
+          },
+          {
+            "code": "R1",
+            "level": "info",
+            "message": "8-30 Hz swapped: balanced accuracy falls by +0.136 [+0.069, +0.205]: the model loses accuracy without it, 65% of the whole-window drop",
+            "fold": null,
+            "rows": [],
+            "units": [],
+            "values": {
+              "component": "8-30 Hz",
+              "drop": 0.13622685185185174,
+              "lo": 0.0685763888888889,
+              "hi": 0.2045428240740741,
+              "share": 0.6531631520532736,
+              "detected": true,
+              "collateral": 0.021536355456538897
+            }
+          },
+          {
+            "code": "R1",
+            "level": "info",
+            "message": "55-95 Hz swapped: balanced accuracy falls by -0.000 [-0.003, +0.002]: no drop detected. This does not show that the model ignores it, because other components may carry the same information",
+            "fold": null,
+            "rows": [],
+            "units": [],
+            "values": {
+              "component": "55-95 Hz",
+              "drop": -0.0003761574074074292,
+              "lo": -0.0025752314814815325,
+              "hi": 0.0017650462962962576,
+              "share": -0.001803551609323079,
+              "detected": false,
+              "collateral": 0.010549147810353154
+            }
+          }
+        ],
+        "not_checked": []
+      }
+    ]
+  },
+  "openeegbench": {
+    "provenance": {
+      "commit": "ec39e10",
+      "eeg-nullcheck": "2.0.1",
+      "open-eeg-bench": "0.6.0",
+      "braindecode": "2.1.0",
+      "torch": "2.16.0",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1"
+    },
+    "own_score": 0.48900462962962965,
+    "reports": [
+      {
+        "claim": "cross-subject",
+        "findings": [],
+        "not_checked": []
+      },
+      {
+        "claim": "cross-subject",
+        "findings": [
+          {
+            "code": "E1",
+            "level": "info",
+            "message": "balanced accuracy 0.489 on 1728 windows from 3 test subjects. Per subject: 7: 0.451, 8: 0.503, 9: 0.512",
+            "fold": null,
+            "rows": [],
+            "units": [],
+            "values": {
+              "score": 0.48900462962962965,
+              "lo": null,
+              "hi": null,
+              "per_subject": {
+                "7": 0.4513888888888889,
+                "8": 0.5034722222222222,
+                "9": 0.5121527777777778
+              }
+            }
+          },
+          {
+            "code": "F1",
+            "level": "info",
+            "message": "group floor: this split lets a model reach 0.250 without EEG (the most common training label of the window's recording, else of its subject; applies to 0% of test windows). Score minus floor: +0.239",
+            "fold": null,
+            "rows": [],
+            "units": [],
+            "values": {
+              "floor": 0.25,
+              "known": 0.0,
+              "difference": 0.23900462962962965,
+              "lo": null,
+              "hi": null
+            }
+          },
+          {
+            "code": "F2",
+            "level": "info",
+            "message": "position floor: this split lets a model reach 0.355 without EEG (a depth-3 tree on the time since the first window of the recording). Score minus floor: +0.134",
+            "fold": null,
+            "rows": [],
+            "units": [],
+            "values": {
+              "floor": 0.35532407407407407,
+              "known": 1.0,
+              "difference": 0.13368055555555558,
+              "lo": null,
+              "hi": null
+            }
+          },
+          {
+            "code": "F3",
+            "level": "info",
+            "message": "neighbour floor: this split lets a model reach 0.250 without EEG (the label of the nearest training window in the same recording; applies to 0% of test windows). Score minus floor: +0.239",
+            "fold": null,
+            "rows": [],
+            "units": [],
+            "values": {
+              "floor": 0.25,
+              "known": 0.0,
+              "difference": 0.23900462962962965,
+              "lo": null,
+              "hi": null
+            }
+          }
+        ],
+        "not_checked": [
+          "intervals and p-values: 3 test subjects cannot support a population claim (at least 6 are needed)"
+        ]
+      },
+      {
+        "claim": null,
+        "findings": [
+          {
+            "code": "W1",
+            "level": "info",
+            "message": "whole-window swap: balanced accuracy falls from 0.489 by +0.238 on 1728 windows from 3 test subjects. This is the scale for the components",
+            "fold": null,
+            "rows": [],
+            "units": [],
+            "values": {
+              "score": 0.48900462962962965,
+              "drop": 0.2381944444444445,
+              "lo": null,
+              "hi": null
+            }
+          },
+          {
+            "code": "R1",
+            "level": "info",
+            "message": "8-30 Hz swapped: balanced accuracy falls by +0.178, 75% of the whole-window drop",
+            "fold": null,
+            "rows": [],
+            "units": [],
+            "values": {
+              "component": "8-30 Hz",
+              "drop": 0.17800925925925926,
+              "lo": null,
+              "hi": null,
+              "share": 0.7473275024295432,
+              "detected": null,
+              "collateral": 0.0237993882943303
+            }
+          },
+          {
+            "code": "R1",
+            "level": "info",
+            "message": "55-95 Hz swapped: balanced accuracy falls by -0.001, -1% of the whole-window drop",
+            "fold": null,
+            "rows": [],
+            "units": [],
+            "values": {
+              "component": "55-95 Hz",
+              "drop": -0.0012152777777777457,
+              "lo": null,
+              "hi": null,
+              "share": -0.005102040816326395,
+              "detected": null,
+              "collateral": 0.015147429566278152
+            }
+          }
+        ],
+        "not_checked": [
+          "intervals and p-values: 3 test subjects cannot support a population claim (at least 6 are needed)"
+        ]
+      },
+      {
+        "claim": "cross-subject",
+        "findings": [
+          {
+            "code": "C1",
+            "level": "info",
+            "message": "A minus B: +0.053 in mean per-subject balanced accuracy, 3 test subjects. Per subject: 7: -0.061, 8: +0.104, 9: +0.115",
+            "fold": null,
+            "rows": [],
+            "units": [],
+            "values": {
+              "difference": 0.052662037037037035,
+              "lo": null,
+              "hi": null,
+              "p": null,
+              "per_subject": {
+                "7": -0.060763888888888895,
+                "8": 0.10416666666666663,
+                "9": 0.11458333333333337
+              }
+            }
+          }
+        ],
+        "not_checked": [
+          "the split: compare() reads test rows only; use check_split or check_predictions",
+          "the order of the predictions: pass y_true, the labels your evaluation loop saw, to verify it",
+          "intervals and p-values: 3 test subjects cannot support a population claim (at least 6 are needed)"
+        ]
+      }
+    ]
+  }
+}
