@@ -951,3 +951,12 @@
   The first gate run was stopped by the system for low memory after group 5; groups 6 and 7 ran afterwards, and group 1 was
   repeated. `ruff check`, `mypy --strict src/`, clean install and pin diff pass.
 - The examples print their results; they store none, so no score is quoted here.
+
+## 2026-12-24 — NC-V3-001 M5: pre-registration signed; Stage A stopped before any result
+- **Signed and committed first:** `docs/V3_PREREG.md` (`765177e`), then `scripts/v3_proof.py` (`087a227`), developed on `bcic2a` only.
+- **Development checks, `bcic2a` only (scratch):** the position floor, its interval and the repeated label orders match separate
+  code; the detectable effects match numerical integration. SciPy's noncentral t gave NaN, so the noncentral F is used.
+- **Registered run, attempt 1:** `HF_HOME=<scratch cache> .venv-torch/bin/python scripts/v3_proof.py stage-a results/v3/stage_a.json`
+  stopped after 3 s in the input checks: `faced` has 8 classes in the hosted files, 9 configured. No floor computed, no file written
+  (`BLOCKED.md`, 2026-12-24). Not rerun. The reliance runs were not started.
+- **Tests before each commit:** 376 unit, lock and AST tests pass; `ruff check` and `mypy --strict src/` clean.

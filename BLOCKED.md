@@ -135,3 +135,26 @@ index 3dccec5..3ca0af6 100644
   does not show that any EEG model uses this; a single-window model is not given the trial time.
 - **For M5.** This was seen before `docs/V3_PREREG.md` exists. If M5 reports it, the pre-registration must list it as already
   known, not as a prediction, and the numbers must come from a committed script.
+
+## 2026-12-24 — NC-V3-001 M5: Stage A stopped by a registered stop rule on `faced` (BLOCKING, owner decision needed)
+
+- **What.** The registered run (`scripts/v3_proof.py stage-a results/v3/stage_a.json` at commit `087a227`) stopped in its input
+  checks with `[NC-E019] faced: 8 classes in the files, 9 configured`. No floor was computed for any dataset and no result file was
+  written. `docs/V3_PREREG.md` §7 says to stop when a class is absent from the test rows of a §3 dataset.
+- **Cause: the hosted data, not the reader.** Read as raw text, the 123 `events.tsv` files of `braindecode/faced` at the pinned
+  revision hold the labels 0, 1, 2, 3, 5, 6, 7 and 8 in 19217 rows. No row has label 4 and none is empty. `open-eeg-bench` 0.6.0
+  configures `n_classes=9`. Why label 4 is absent is not known; the dataset's README does not say.
+- **Seen while diagnosing:** the total number of windows per label over all `faced` files. No label-by-time table, no order of labels,
+  no count by subject or by split. P3 is still blind to its result.
+- **State of the other inputs.** `arithmetic_zyma2019`, `bcic2a`, `bcic2020_3`, `physionet` and `chbmit` passed the input checks.
+  `isruc_sleep` and `mdd_mumtaz2016` come after `faced` and were not reached. The reliance runs were not started.
+- **Why it needs a decision.** §3 defines chance as 1/K with K "the number of classes", and here the two readings differ. Balanced
+  accuracy averages over the classes that occur, so with eight a constant guess scores 1/8, not 1/9. With K = 9 every constant guess
+  on `faced` would look 0.014 above chance and fire the group-floor stop rule.
+- **Options.**
+  1. *Proposed.* K is the number of distinct labels in the pinned files: 8 for `faced`, as configured elsewhere unless the files
+     differ. The prediction, the 0.02 margin and the interval rule stay. The bar for the `faced` floor rises from 0.131 to 0.145.
+     The mismatch is reported as a fact, and the stop rule still fires if one of the K labels is absent from the test rows.
+  2. Drop P3 as not scorable, and print the `faced` floors as description only.
+- **To go on:** the owner's choice as a dated addendum to `docs/V3_PREREG.md`, the matching change in `check_input`, one new
+  registered run. This stopped attempt stays logged.
