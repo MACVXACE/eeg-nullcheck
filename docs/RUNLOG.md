@@ -973,3 +973,23 @@
 - **Version recorded in the two result files:** `eeg-nullcheck` 2.0.1, from stale install metadata in `.venv-torch`. The code that ran
   was commit `ec39e10`, `3.0.0.dev0`. The files are not edited or rerun. The metadata is refreshed after the results are committed.
 - **Approved by the owner 2026-12-24:** the results as they stand, and Addendum 2 (citing `arithmetic_zyma2019` as exploratory).
+
+## 2026-12-24 — NC-V3-001 M5 part 2: adversarial audit, README, verification (stopped for owner review)
+- **Environment:** `.venv-torch` install metadata refreshed to `3.0.0.dev0`, without `--no-build-isolation` because `hatchling` is not
+  installed there. No package added.
+- **Fixed in `src/`, each with a test that failed first:** ids mixing text and numbers (person 1 in training and "1" in test passed as
+  two people), missing ids turned into the text "nan", empty ids, infinite sample positions; a refused `check_reliance` printed "No
+  errors found"; the evaluated share of windows is now on every reliance line; `E2` names classes missing from the test or training
+  rows; `compare` names subjects that lack a class; the two score weightings are stated; reports display as text in notebooks; integer
+  `X_test` for band swaps, duplicate `ch_names` and lists are refused; `predict` always gets a contiguous array; logits and lists of
+  batches get an actionable message; memory of the collateral check is bounded; `--version`, and no traceback for a missing extra.
+- **Tests:** 505 tests in eight groups, one after another, all pass (402, 4, 1, 25, 49, 11, 6, 7); `tests_torch`: 11 passed. `ruff
+  check` and `mypy --strict src/` clean. 28 deliberate bugs in the changed lines: 25 caught at first, all 28 after two tests were
+  tightened and one was run in `.venv-torch`, where it belongs.
+- **Installs:** the wheel with core dependencies only passes the v3 unit tests and the README quickstart on Python 3.12 and 3.15, and
+  on 3.12 with numpy 2.0.0, scipy 1.14.0, pandas 2.2.2, scikit-learn 1.5.0 and pyyaml 6.0.1.
+- **CI:** new `lean` job (Python 3.12 and 3.15, no extra). The steps of both jobs pass locally on macOS; not yet run on GitHub.
+- **New exploratory numbers:** `results/v3/exploratory.json` (`scripts/v3_explore.py`, commit `cc452e9`). They showed that the two
+  tasks of `arithmetic_zyma2019` were swapped in earlier text; corrected in `docs/V3_PREREG.md` and `BLOCKED.md`.
+- **Registered results:** not rerun and not edited. After the fixes `bcic2a` still gives identical values (scratch).
+- **README:** rewritten; `tests/unit/test_readme.py` rebuilds every cited number from `results/v3/` and fails on any number left over.

@@ -1,0 +1,109 @@
+{
+  "note": "Exploratory, after the registered run. Not pre-registered.",
+  "provenance": {
+    "commit": "cc452e9",
+    "eeg-nullcheck": "3.0.0.dev0",
+    "open-eeg-bench": "0.6.0",
+    "braindecode": "2.1.0",
+    "torch": "2.16.0",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1"
+  },
+  "bcic2020_3": {
+    "last_window_start_s": {
+      "train": 928.535,
+      "test": 152.17
+    },
+    "train_windows_used": 750,
+    "position_floor_fitted_on_the_test_period": {
+      "score": 0.20800000000000002,
+      "lo": 0.18533333333333332,
+      "hi": 0.22799999999999998,
+      "per_subject": {
+        "01": 0.22000000000000003,
+        "02": 0.26,
+        "03": 0.26,
+        "04": 0.13999999999999999,
+        "05": 0.2,
+        "06": 0.22000000000000003,
+        "07": 0.22000000000000003,
+        "08": 0.1,
+        "09": 0.22000000000000003,
+        "10": 0.22000000000000003,
+        "11": 0.26,
+        "12": 0.2,
+        "13": 0.22000000000000003,
+        "14": 0.18,
+        "15": 0.2
+      },
+      "margin": 0.008000000000000007,
+      "above_chance": false,
+      "known": 1.0
+    }
+  },
+  "arithmetic_zyma2019": {
+    "recording_length_by_task": {
+      "train": {
+        "mentalArithmetic": {
+          "recordings": 28,
+          "labels": [
+            0
+          ],
+          "windows": [
+            12,
+            12
+          ],
+          "seconds": [
+            60.0,
+            60.0
+          ]
+        },
+        "rest": {
+          "recordings": 28,
+          "labels": [
+            1
+          ],
+          "windows": [
+            34,
+            37
+          ],
+          "seconds": [
+            170.0,
+            185.0
+          ]
+        }
+      },
+      "test": {
+        "mentalArithmetic": {
+          "recordings": 4,
+          "labels": [
+            0
+          ],
+          "windows": [
+            12,
+            12
+          ],
+          "seconds": [
+            60.0,
+            60.0
+          ]
+        },
+        "rest": {
+          "recordings": 4,
+          "labels": [
+            1
+          ],
+          "windows": [
+            36,
+            36
+          ],
+          "seconds": [
+            180.0,
+            180.0
+          ]
+        }
+      }
+    }
+  }
+}

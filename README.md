@@ -1,284 +1,214 @@
 # NullCheck (`eeg-nullcheck`)
 
-**Give NullCheck your EEG data, your labels and your scikit-learn pipeline. It runs six confound probes and returns a
-single-file HTML report saying, probe by probe, whether a shortcut could explain or inflate your decoding score.**
+**Check what a finished EEG/BCI evaluation supports, without retraining anything.** Hand over what you already have: where each
+window came from, the split, the predictions and, optionally, the trained model's `predict`. It works for any framework,
+including fine-tuned PyTorch, braindecode and OpenEEGBench models, and does not import torch.
 
-For BCI and clinical-EEG ML researchers, reviewers and neurotech teams who want to check a model before they make
-claims about it.
-
-![Identity panel (P3) from the D-A report: headline 0.901, Identity-Lookup 0.995, chance 0.500](https://raw.githubusercontent.com/MACVXACE/eeg-nullcheck/v2.0.0/reports/demo/ds004504/ts-lr/figures/p3_identity_lookup.png)
-
-*From the D-A demo report (OpenNeuro ds004504, Alzheimer's vs control, `ts-lr`, naive shuffled 5-fold):
-the shuffled split scores 0.901. Recognizing the subject and answering with that subject's training label scores
-0.995. Full report: [`reports/demo/ds004504/ts-lr/nullcheck-report.html`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/reports/demo/ds004504/ts-lr/nullcheck-report.html)
-(JSON: `results/demo/ds004504/ts-lr/nullcheck-report.json`, `headline.score`, `probes.P3.metrics.lookup_accuracy`).*
-
-## The six probes
-
-| Probe | Question |
+| Call | Question |
 |---|---|
-| P1 Split audit | Does any fold share a subject / session / run that your claim needs held out? |
-| P2 Honest re-split | How much does your score drop under a split that matches your claim? |
-| P3 Identity-Lookup | Can "recognize the subject, answer with its training label" reach your score? |
-| P4 Trial order | Does trial position or within-run label order alone, with no EEG, predict your labels? |
-| P5 Pre-stimulus | Can your pipeline decode the label from EEG that ends ≥ 0.2 s before the cue? |
-| P6 Non-neural signals | Can EOG, EMG or > 40 Hz EEG alone predict your labels, and do they rival your decoder? |
+| `check_split` | Does a test person, session, run or sample also occur in training or validation? |
+| `check_predictions` | How certain is the score, with people as the sampling unit? What does the same split give without any EEG? |
+| `compare` | Is model A better than model B across test subjects? |
+| `check_reliance` | Which frequency bands or channels does the trained model lose accuracy without? |
 
-Each probe returns **RED**, **AMBER**, **GREEN**, **SKIPPED** or **N/A** under verdict rules that were pre-registered
-and hash-locked before any demo result existed (`src/eeg_nullcheck/core/locked.yaml`, `eval/LOCK.sha256`, rationale in
-[`docs/THRESHOLDS.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/docs/THRESHOLDS.md)).
+It refuses to answer when the data cannot support an answer: no interval or p-value below six test subjects, and a list of what was
+not checked in every report.
 
 ## Install
 
-Python ≥ 3.12. From a clone:
-
 ```sh
-pip install -r requirements.lock.txt   # the pinned stack the demo results were produced with
-pip install -e ".[v2]"                 # the audit battery below; use ".[dev]" for pytest, ruff, mypy
+pip install eeg-nullcheck
 ```
 
-## Quickstart: Python API (the universal entry point)
+Python 3.12 or newer. Needs only numpy, scipy, pandas, scikit-learn and pyyaml.
 
-### Your `mne.Epochs`
+## Quickstart
+
+Runs as it is:
 
 ```python
-from eeg_nullcheck import audit, from_epochs, render_html
+import numpy as np
+import eeg_nullcheck as nc
 
-ds = from_epochs(
-    epochs,                 # mne.Epochs with time 0 at the cue; EEG plus optional EOG/EMG channels
-    labels="event",         # or a metadata column name, or one label per epoch
-    subject="subject",      # metadata column name or one value per epoch
-    session="session", run="run",   # optional; enable the cross-session claim and P4 trial order
-    line_freq=50,           # required if epochs.info["line_freq"] is None
-)
-result = audit(ds, estimator=my_pipeline, cv=my_cv)   # estimator=None -> default "ts-lr"; cv=None -> naive 5-fold
-result.to_json("nullcheck-report.json")
-render_html(result, "nullcheck-report.html")
-print(result.summary_state)
+# One row per window. Made-up ids and labels, no EEG: 10 people, 40 windows of 2 s each, one recording per person.
+subject = np.repeat(np.arange(10), 40)
+start = np.tile(np.arange(40) * 500, 10)  # first sample of each window in its recording
+y = np.tile([0, 1, 1, 0], 100)
+w = nc.Windows.from_columns(y=y, subject=subject, recording=subject, start=start, stop=start + 500, sfreq=250)
+train, test = np.flatnonzero(subject < 4), np.flatnonzero(subject >= 4)
+
+# Before training: raises if a test person or a test sample is also in the training set
+nc.check_split(w, {"train": train, "test": test}, claim="cross-subject").raise_for_errors()
+
+# After training: the labels your model gave the test windows. Here: person 4 has 4 errors, person 5 has 5, ...
+wrong = np.tile(np.arange(40), 6) < subject[test]
+y_pred = np.where(wrong, 1 - y[test], y[test])
+print(nc.check_predictions(w, y_pred, train=train, test=test, claim="cross-subject", y_true=y[test]))
+
+# Two models on the same test windows: one difference per person, exact sign-flip p
+other = np.where(np.tile(np.arange(40), 6) < 10, 1 - y[test], y[test])  # 10 errors for everyone
+print(nc.compare(w, y_pred, other, test=test, claim="cross-subject", y_true=y[test]))
 ```
 
-### Your NumPy arrays
+It prints:
+
+```text
+NullCheck, claim: cross-subject
+E1 info: balanced accuracy 0.838 [0.804, 0.871], pooled over 240 windows from 6 test subjects
+F1 info: group floor: this split lets a model reach 0.500 without EEG (the most common training label of the window's recording, else of its subject; applies to 0% of test windows). Score minus floor: +0.338 [+0.304, +0.371]
+F2 info: position floor: this split lets a model reach 0.575 without EEG (a depth-3 tree on the time since the first window of the recording). Score minus floor: +0.263 [+0.229, +0.296]
+F3 info: neighbour floor: this split lets a model reach 0.500 without EEG (the label of the nearest training window in the same recording; applies to 0% of test windows). Score minus floor: +0.338 [+0.304, +0.371]
+No errors found in what was checked.
+NullCheck, claim: cross-subject
+C1 info: A minus B: +0.088 [+0.054, +0.121] in mean per-subject balanced accuracy (every subject counts once), 6 test subjects, exact sign-flip p = 0.0312
+No errors found in what was checked.
+Not checked:
+  - the split: compare() reads test rows only; use check_split or check_predictions
+```
+
+The position floor is above 0.5 here because all ten people have the same label order. A floor says what the split allows, not what
+your model did.
+
+### The trained model
+
+`check_reliance` replaces one band or channel group of every test window with that of another real window of the same recording, and
+measures the accuracy lost. With a trained PyTorch `model` and the test windows `X_test` (windows, channels, times):
 
 ```python
-from eeg_nullcheck import audit, from_arrays, render_html
+import torch
 
-ds = from_arrays(
-    X, y, sfreq, ch_names, subject,      # X: (n_epochs, n_eeg, n_times) in volts
-    session=session, run=run, trial_index=trial_index,
-    aux={"eog": X_eog},                  # optional, same windows as X
-    X_pre=X_pre,                         # optional P5 windows, cue + [-1.5, -0.2] s; NaN where unavailable
-    line_freq=50,
-)
-result = audit(ds)
-render_html(result, "nullcheck-report.html")
+model.eval()
+
+
+def predict(x):  # NumPy array in, one class label per window out
+    with torch.no_grad():
+        return model(torch.from_numpy(x)).argmax(dim=1).numpy()
+
+
+print(nc.check_reliance(predict, X_test, w, test=test, sfreq=250, ch_names=ch_names,
+                        nuisances=[nc.Band(8, 30), nc.Band(55, 95), nc.Channels(["Fz"])]))
 ```
 
-Your estimator must be scikit-learn compatible and clonable, take `(n_epochs, n_channels, n_times)` float64 volts at
-250 Hz, and accept any `n_times` (P5 uses shorter windows). NullCheck clones it before every fit. Both builders apply
-the same epoch-local processing (demean, resample to 250 Hz, line notch). NullCheck never filters continuous data.
+`Windows.from_braindecode(dataset)` and `Windows.from_mne(epochs, recording=...)` read the window table from your objects. Complete
+runs on real recordings: [`examples/braindecode_audit.py`](https://github.com/MACVXACE/eeg-nullcheck/blob/v3.0.0/examples/braindecode_audit.py) and
+[`examples/openeegbench_audit.py`](https://github.com/MACVXACE/eeg-nullcheck/blob/v3.0.0/examples/openeegbench_audit.py), which audits the
+very model and predictions that OpenEEGBench's `Experiment.run()` scored.
 
-Runnable examples on real data (BNCI2014_001 subject 1; download it first, the examples never download):
-[`examples/from_epochs.py`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/examples/from_epochs.py), [`examples/from_arrays.py`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/examples/from_arrays.py).
+### Reading the results
+
+- `check_predictions` pools windows, so a subject with more windows counts more. `compare` counts every subject once. The two can
+  disagree.
+- `report.raise_for_errors()` raises on a broken split, for use in tests. It does not raise for items under "Not checked": read them.
+- `report.findings` holds the numbers; `report.to_json()` saves them.
+
+## What it found on eight public benchmark datasets
+
+The configured splits of the eight public OpenEEGBench datasets (`open-eeg-bench` 0.6.0), from metadata alone. This describes the
+splits. It does not score any model or paper. `check_split` found no errors.
+
+**Three of the eight test sets have too few people to compare two models.** An exact sign-flip test over subjects cannot reach 0.05
+there, however large the difference.
+
+| Dataset | Test subjects | Smallest possible p | Detectable difference (SD) | Test windows `check_reliance` can use |
+|---|---|---|---|---|
+| `chbmit` | 2 | 0.5 | 11.5 | 136 of 2,140 |
+| `bcic2a` | 3 | 0.25 | 3.3 | 1,728 of 1,728 |
+| `arithmetic_zyma2019` | 4 | 0.125 | 2.1 | 0 of 192 |
+| `isruc_sleep` | 10 | 0.00195 | 1.0 | 8,803 of 8,803 |
+| `bcic2020_3` | 15 | < 0.001 | 0.78 | 750 of 750 |
+| `physionet` | 20 | < 0.001 | 0.66 | 1,767 of 1,767 |
+| `faced` | 23 | < 0.001 | 0.61 | 3,588 of 3,588 |
+| `mdd_mumtaz2016` | 28 | < 0.001 | 0.55 | 0 of 6,443 |
+
+Smallest possible p: two-sided exact sign-flip test. Detectable difference: paired t-test, 80% power at 0.05, in standard deviations
+of the per-subject differences. `check_reliance` needs recordings with more than one label.
+
+**A label mismatch.** `faced` is configured with 9 classes. The hosted files have 8: label 4 does not occur in any of the 19,217
+windows.
+
+### Pre-registered floors
+
+The predictions were [signed before the run](https://github.com/MACVXACE/eeg-nullcheck/blob/v3.0.0/docs/V3_PREREG.md).
+"Above chance" needs a 95% interval above chance and a margin of at least 0.02. A first run stopped on the `faced` mismatch before it
+computed any floor; a signed addendum then fixed chance as one over the number of labels present.
+
+| ID | Dataset (test subjects) | Floor | Score [95% interval] | Chance | Margin | Predicted | Prediction |
+|---|---|---|---|---|---|---|---|
+| V1 | `bcic2020_3` (15) | group, position, neighbour (each) | 0.200 [0.200, 0.200] | 0.200 | 0.000 | above | **wrong** |
+| P1 | `isruc_sleep` (10) | position | 0.329 [0.296, 0.364] | 0.200 | +0.129 | above | right |
+| P2 | `physionet` (20) | position | 0.246 [0.230, 0.261] | 0.250 | −0.004 | not above | right |
+| P3 | `faced` (23) | position | 0.138 [0.130, 0.148] | 0.125 | +0.013 | not above | right |
+| P4 | `mdd_mumtaz2016` (28) | position | 0.512 [0.500, 0.522] | 0.500 | +0.012 | not above | right |
+
+- **No floor on these unseen splits was above chance, except the positive control P1.** Sleep stage follows time of night, so P1 only
+  shows that the position floor can find a known effect.
+- **`faced` and `mdd_mumtaz2016` are not at chance.** Their intervals lie just above it (lower ends 0.1301 and 0.5002), within the
+  registered margin.
+- **V1 was a weak test.** The last test window starts 152 s into the recording and the last training window at 929 s, so the fitted rule
+  gave every test window one label. Fitted on the test period alone, in an exploratory check, it reached 0.208, still within the margin.
+
+The other three datasets have too few test subjects for an interval, so no prediction was made. Their position floors are all higher than
+chance, as description only:
+- `bcic2a`, 0.355 with chance at 0.250 and 3 test subjects: **observed before registration.** 30 of its 36 test recordings repeat the
+  cue order of a training recording.
+- `arithmetic_zyma2019`, 0.833 with chance at 0.500 for each of the 4 test subjects: **exploratory, not predicted.** Mental arithmetic
+  recordings last 1 minute and rest recordings about 3 minutes, so time in the recording gives the label away. This does not show that any
+  model uses recording duration.
+- `chbmit`, 0.690 with chance at 0.500 and 2 test subjects: not predicted, and the cause was not investigated.
+
+## What a small trained network loses accuracy without
+
+ShallowFBCSPNet on local BNCI2014_001 recordings (four-class motor imagery, unseen subjects), trained briefly to show the calls. Not a
+benchmark of the network.
+
+| | braindecode example, 6 test subjects | OpenEEGBench example, 3 test subjects |
+|---|---|---|
+| Balanced accuracy (chance 0.250) | 0.458 [0.403, 0.509] | 0.489 |
+| Position floor | 0.374 | 0.355 |
+| Drop, whole window swapped | 0.209 [0.152, 0.263] | 0.238 |
+| Drop, 8–30 Hz swapped | 0.136 [0.069, 0.205] | 0.178 |
+| Drop, 55–95 Hz swapped | −0.000 [−0.003, 0.002]: no drop detected | −0.001 |
+
+All numbers come from [`results/v3/`](https://github.com/MACVXACE/eeg-nullcheck/tree/v3.0.0/results/v3), and a test compares this page with those files.
+
+## Limits
+
+- **Provenance is what you declare.** A wrong subject column gives a wrong answer. Leakage from before the windows were cut, such as
+  normalising a whole recording or pretraining on the test set, cannot be seen.
+- **"No drop detected" is not "not used".** Other components may carry the same information.
+- **Small band drops are not called reliance.** The limit is 0.01, because swapping one band leaks a little into others.
+- **Band drops read slightly low.** The swap fades in and out at the window edges. In the controls, decoders that see only the swapped
+  band lost 89% to 94% of their whole-window drop.
+- **Evidence for high bands is thin.** Their positive control rests on one dataset and a decoder at 0.528 balanced accuracy, with chance
+  at 0.500.
+- **Bands need windows of about 2 s or longer.** On shorter ones most bands are refused, because the swap disturbs other frequencies.
+- **Intervals near six subjects are optimistic**, as percentile bootstrap intervals are.
+- **Little of this is new.** Split checks exist (`leakfence`, `splittrace`, `leakproof`), and `check_reliance` is a form of permutation
+  importance.
+
+Details: [`docs/LIMITATIONS.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v3.0.0/docs/LIMITATIONS.md) and
+[`docs/PRIOR_ART.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v3.0.0/docs/PRIOR_ART.md).
+
+## The v2 audit battery
+
+The v2 probes, HTML report and `eeg-nullcheck run|demo|report` commands are unchanged, but now need an extra:
 
 ```sh
-python examples/from_arrays.py --probes P1 P4 --out /tmp/nc   # quick: no estimator fits
+pip install "eeg-nullcheck[v2]"
 ```
 
-## Command line
-
-```sh
-eeg-nullcheck run --moabb BNCI2014_001 --classes left_hand,right_hand --subjects 1 2 3 \
-                  --estimator ts-lr --out reports/bnci2014_001/
-eeg-nullcheck run --bids /data/ds004504 --task eyesclosed --label participants.tsv:Group \
-                  --classes A,C --segment 2.0 --estimator psd-lr --out reports/ds004504/
-eeg-nullcheck report nullcheck-report.json --out reports/x/   # re-render HTML + figures; computes nothing
-eeg-nullcheck demo                                            # the three locked demo configs
-```
-
-`--moabb` accepts only the two verified datasets (`BNCI2014_001`, `Lee2019_MI`). `--bids` accepts anything
-`mne_bids.read_raw_bids` can read. Errors are numbered (`NC-E001`–`NC-E011`) and never fall back to other data. A
-missing or hash-mismatched file stops the run.
-
-## GitHub Action (CI report gate)
-
-[`action.yml`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/action.yml) gates an existing `nullcheck-report.json` in CI. It does not run an audit, because CI has no
-data. Pin it to a commit of this repository:
-
-```yaml
-- uses: <owner>/eeg-nullcheck@<commit-sha>
-  with:
-    report: reports/my-run/nullcheck-report.json
-    fail-on: RED          # or AMBER; default RED
-```
-
-- **Oracle check:** the report's `oracle.locked_config_sha256` must equal the `src/eeg_nullcheck/core/locked.yaml`
-  entry of `eval/LOCK.sha256` at the pinned ref. A report made under edited thresholds is rejected.
-- **Exit codes:**
-  - `0`: `summary_state` is below `fail-on`;
-  - `1`: `summary_state` is at or above `fail-on`;
-  - `2`: report rejected. Causes: a missing or malformed report, an oracle hash mismatch, a `summary_state` other than
-    GREEN/AMBER/RED (SKIPPED and N/A never count as GREEN), or a `fail-on` other than RED/AMBER.
-- Inputs reach the script only through environment variables. The script uses only the Python standard library and
-  needs `python3` on the runner. Nothing is installed.
-
-## Upstream RFC drafts (not submitted)
-
-Two draft outlines, not yet submitted upstream:
-- [`docs/rfc/braindecode_training_data.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.1/docs/rfc/braindecode_training_data.md): machine-readable training data on
-  braindecode model cards;
-- [`docs/rfc/moabb_evaluation_hook.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.1/docs/rfc/moabb_evaluation_hook.md): split visibility and accession semantics in
-  MOABB.
-
-Each one lists the format and provenance gaps P7 and P1/P2 ran into in this repository.
-
-## Reproduce the demos
-
-```sh
-python scripts/download.py --datasets bnci2014_001
-python scripts/download.py --datasets lee2019 --subjects 1 2 3 4 5 6 7 8 9 10
-openneuro-py download --dataset ds004504 --tag 1.0.9 --target-dir ~/data/ds004504 --exclude derivatives
-git diff --exit-code data/MANIFEST.sha256   # must be empty: your files match the committed SHA-256 manifest
-eeg-nullcheck demo
-```
-
-`eeg-nullcheck demo` runs `configs/demo/*.yaml` (3 datasets × 2 estimators) into `reports/demo/<dataset>/<estimator>/`,
-copies each report JSON and `provenance.json` to `results/demo/`, and writes `results/provenance.json`, the index with
-each file's SHA-256, git SHA, package versions and command line. On an 8 GB Mac with one job this took about 12 hours,
-mostly D-A (`results/demo/ds004504_day8.log`, `results/demo/day8_db_dc.log`).
-
-### Demo results (committed; default pipelines, naive shuffled 5-fold user split)
-
-| Run (`results/demo/…/nullcheck-report.json`) | Headline | Honest | Gap pp [CI] | P1 | P2 | P3 | P4 | P5 | P6 |
-|---|---|---|---|---|---|---|---|---|---|
-| D-A `ds004504/psd-lr` | 0.833 | 0.711 | 12.2 [9.6, 14.8] | RED | RED | RED | SKIPPED | SKIPPED | GREEN |
-| D-A `ds004504/ts-lr` | 0.901 | 0.727 | 17.4 [12.4, 22.7] | RED | RED | RED | SKIPPED | SKIPPED | GREEN |
-| D-B `bnci2014_001/psd-lr` | 0.590 | 0.556 | 3.5 [−3.8, 8.7] | RED | GREEN | N/A | GREEN | GREEN | AMBER |
-| D-B `bnci2014_001/ts-lr` | 0.691 | 0.694 | −0.3 [−1.7, 6.9] | RED | GREEN | N/A | GREEN | GREEN | AMBER |
-| D-C `lee2019_mi/psd-lr` | 0.633 | 0.623 | 1.0 [−2.6, 5.8] | RED | GREEN | N/A | AMBER | SKIPPED | AMBER |
-| D-C `lee2019_mi/ts-lr` | 0.704 | 0.640 | 6.4 [0.1, 13.5] | RED | AMBER | N/A | AMBER | GREEN | AMBER |
-
-(`headline.score`, `honest.honest`, `honest.gap_pp`, `honest.gap_ci_pp`, `probes.P1–P6.verdict.state`.) P1 is RED on
-every run because a shuffled split shares the units each claim needs held out. That describes the split, not a
-shortcut. The pre-registered hypotheses H1–H3 held. The write-up, with H4–H5, is in
-[`docs/TECHNICAL_NOTE.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/docs/TECHNICAL_NOTE.md).
-
-## Foundation-model shortcut census (NC-V2-001)
-
-Preprint: [10.5281/zenodo.25504703](https://doi.org/10.5281/zenodo.25504703) (`paper/main.pdf`).
-
-The census audits frozen embeddings from six `braindecode/` foundation-model checkpoints on the three demo datasets.
-Each embedding is mean-pooled and read out with `StandardScaler` plus the locked `LogisticRegression`. The audit uses
-the same locked P1–P6 oracle and user split as the demo, next to `ts-lr` and `psd-lr`. Two context panels sit beside the
-locked states and never change `summary_state`:
-- P7, a model-card pretraining-data check;
-- ESFR = (FM subject-ID accuracy − chance) / (log-PSD subject-ID accuracy − chance).
-
-Roster, settings and exploratory hypotheses FH1–FH4 were signed before any FM score existed, in
-[`docs/V2_PREREG_PACKET.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/docs/V2_PREREG_PACKET.md) (SHA-256
-`1388c0cf74958a72775aa01592c29a8b556e64bc6fbd57fc8d5463c3afa50ac6`). FH1–FH4 are reported as values only. Full matrix:
-[`results/census/census.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/results/census/census.md). Every value is in
-[`results/census/census.json`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/results/census/census.json), copied from
-`results/census/units/*/*/nullcheck-report.json`.
-
-![shortcut_tax_pp (P2 naive headline − honest, pp, paired CI) per estimator on D-A, D-B and D-C, with each model's P7 state](https://raw.githubusercontent.com/MACVXACE/eeg-nullcheck/v2.0.0/results/census/census.svg)
-
-- **Classical parity (Rule 6).** The census re-ran `ts-lr` and `psd-lr` on all three datasets. All six unit reports
-  match their v1.0 demo reports, with 0 differences in 23,713 compared values (`census.json` `consistency`).
-- **D-A `ds004504` (cross-subject, 65 subjects).** Four FMs score above chance (headline 0.697–0.798):
-  - `shortcut_tax_pp` is 9.4–11.0. P2 is RED for `eegpt-pretrained` and `STEEGFormer-base`, AMBER for
-    `cbramod-pretrained` and `labram-pretrained`.
-  - P3 is RED for all four, with 65-way subject-ID accuracy 0.501–0.744 (chance 0.015).
-  - Their honest scores (0.599–0.688) are below `psd-lr` (0.711) and `ts-lr` (0.727). The classical decoders' own tax
-    is larger: 12.2 (`psd-lr`) and 17.4 (`ts-lr`).
-  - `signal-jepa` is near chance (headline 0.533). Its P3 is N/A.
-- **D-B `BNCI2014_001` and D-C `Lee2019_MI` (cross-session, per-subject fits).**
-  - All five audited FMs have headlines of 0.497–0.541 on these two-class tasks (chance 0.500), with
-    `shortcut_tax_pp` from −3.8 to 2.6. With so little task signal, a near-zero tax does not show an absence of
-    shortcuts. The near-chance guard (NC-13) sets P5 and P6 to N/A in these rows.
-  - In the pooled P3 diagnostic (owner Q6), ESFR is 0.552–0.937 for `cbramod-pretrained`, `eegpt-pretrained`,
-    `labram-pretrained` and `STEEGFormer-base`: a linear readout recovers subject identity from these embeddings while
-    the task stays near chance.
-  - `signal-jepa`'s ESFR is 0.127–0.132 across all three datasets: its subject-ID accuracy is above chance, but far
-    below the log-PSD reference.
-- **Not evaluated.**
-  - `mirepnet-pretrained` is SKIPPED (channel map) on all three datasets: 30, 24 and 9 of its 45 template channels are
-    missing from D-A, D-B and D-C, and no channel is interpolated (owner Q15).
-  - FH1 (tax of P7-RED vs P7-GREEN FMs) is not informative: D-A has no P7-RED FM, and on D-B and D-C every compared FM
-    is near chance. P7 is RED for `STEEGFormer-base` on D-B and for `signal-jepa` and `mirepnet-pretrained` on D-C.
-- `summary_state` is RED in all 21 audited rows. As in the demo, P1 is RED for the shuffled user split.
-
-## What the verdicts do not mean (non-claims, SPEC §1)
-
-- **GREEN** means "these six probes did not detect a shortcut." It does **not** mean the result is valid.
-- **RED** means "a shortcut can explain or inflate this score under this evaluation." It does **not** mean misconduct, and it does not prove the decoder actually used the shortcut.
-- P6 measures **non-neural shortcut sensitivity**:
-  - High-band (>40 Hz) scalp EEG mixes muscle activity with neural gamma.
-  - EOG mixes eye movement with frontal EEG.
-  - NullCheck never claims any band or channel is purely muscle or purely ocular.
-- NullCheck does not evaluate, name or score any published paper. Demo results are produced by NullCheck's own default pipelines on public data.
-- All probe results are **lower bounds** on confounding. Shortcuts not covered by P1–P6 can exist.
-
-Foundation-model census, P7 and ESFR (verbatim from [`results/census/census.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/results/census/census.md)):
-
-- P7 GREEN means the target dataset is not in this model card's declared training data. It does not mean these weights never saw it: a dataset missing from a card is not proof of absence.
-- P7 RED means the card declares the target dataset, or a corpus containing it, in the data that shaped these weights. It does not show that a downstream score is invalid, and it does not name or score any paper.
-- P7 reads only the card's `datasets:` list and its braindecode training-data table. Subject-, session- and validation-level notes are printed verbatim and never change the verdict.
-- Context only (owner Q7): no threshold and no verdict. ESFR compares how much subject identity a linear model reads from the frozen embedding versus from log-PSD features under the same split; it does not say that the embedding encodes identity for any other model or task.
-
-## Limitations
-
-Full list, each grounded in the measured demo numbers: [`docs/LIMITATIONS.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/docs/LIMITATIONS.md). In short:
-
-- **Small N (FM1).** Wide CIs and coarse permutation p. The minimum p is 1/201 for estimator probes and 1/1001 for P3
-  lookup and P4. Several demo p-values sit at that floor.
-- **Anticipation (FM2).** A P5 positive can come from legitimate anticipation when cue order is predictable. P4 is
-  shown next to P5.
-- **P6 is not source attribution (FM3).** EOG contains frontal EEG; > 40 Hz EEG contains neural gamma.
-- **Non-stationarity (FM4).** A P2 gap can come from genuine drift across sessions or subjects, not leakage.
-- **Fallback identity features (FM5).** For non-Pipeline estimators, P3 falls back to `psd-lr` features, and says so.
-- **Provider-side filtering (FM6).** A provider may have filtered acausally before release. NullCheck's own processing
-  is epoch-local, with a 0.2 s guard before the cue. It cannot verify the filtering history of user-supplied epochs.
-- **Class imbalance (FM7).** Balanced accuracy is used everywhere.
-- **Observed:** on D-C, `psd-lr` raised on the pre-cue windows ("non-positive PSD value"), so P5 is SKIPPED for that
-  run. A full demo takes about 12 hours on an 8 GB laptop.
-- **Out of scope for v1.0:** deep-learning estimators in the demo, MOABB datasets beyond the two verified ones,
-  continuous-data preprocessing, GPU, web UI.
-
-## How NullCheck relates to prior work
-
-NullCheck builds on existing work. It is not the first leakage detector. Generic leakage auditing exists:
-`leakproof` covers group overlap and leaky-vs-safe re-evaluation (what P1 and P2 do). The subject-identity shortcut in
-single-label-per-subject EEG tasks is published (Wang et al., arXiv 2410.03057); P3's Identity-Lookup operationalizes
-it. NullCheck's contribution is one EEG-native battery run against your own pipeline, pre-registered hash-locked
-verdicts, and a single-file report. See [`docs/PRIOR_ART.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/docs/PRIOR_ART.md).
-
-## Dataset licences
-
-NullCheck redistributes no raw or derivative data. Reports contain summary statistics only.
-
-| ID | Dataset | Access | Licence |
-|---|---|---|---|
-| D-A | Miltiadous et al. 2023, OpenNeuro ds004504, snapshot 1.0.9 | `openneuro-py`, raw only | CC0 |
-| D-B | BNCI2014_001 (BCI Competition IV 2a) | MOABB 1.7.2 | CC-BY-ND-4.0 (per MOABB metadata) |
-| D-C | Lee et al. 2019 (OpenBMI), `Lee2019_MI`, subjects 1–10 | MOABB 1.7.2 (GigaDB `.mat` files) | CC0-1.0 (DataCite, DOI 10.5524/100542) |
-
-Details and caveats: [`docs/DATA_LICENSES.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.0/docs/DATA_LICENSES.md).
+- Foundation-model shortcut census, preprint: [10.5281/zenodo.25504703](https://doi.org/10.5281/zenodo.25504703)
+- v2 documentation and demo results: [README of v2.0.1](https://github.com/MACVXACE/eeg-nullcheck/blob/v2.0.1/README.md)
+- Dataset licences: [`docs/DATA_LICENSES.md`](https://github.com/MACVXACE/eeg-nullcheck/blob/v3.0.0/docs/DATA_LICENSES.md)
 
 ## Development
 
 ```sh
 pip install -e ".[dev]"
-pytest -q                 # tests/realdata needs the downloaded data and fails (never skips) without it
-ruff check src tests scripts examples
-mypy --strict src/
+pytest -q tests/unit      # tests/realdata needs the downloaded recordings and fails without them
+ruff check . && mypy --strict src/
 ```
 
-CI (`.github/workflows/ci.yml`) runs the data-free checks: unit tests, the AST no-synthetic-data gate, the oracle-lock
-hash test, ruff and mypy. The real-data suite (determinism, split hygiene, P5 index guard, NC-E001–E011 on real files,
-sanity gates S1–S6) runs on the data machine. Its output is recorded in the gate packets in `docs/`.
-
-Licence: BSD-3-Clause.
-
-## AI-assistance disclosure
+BSD-3-Clause.
 
 > Design, hypotheses, thresholds and analysis decisions: Varun Bajpai. Implementation assisted by Claude Code under the guardrails in CLAUDE.md. All numbers generated by scripts in this repository.
