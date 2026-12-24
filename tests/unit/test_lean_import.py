@@ -24,6 +24,9 @@ def test_core_imports_and_checks_a_split_without_the_extra(tmp_path):
             "nc.check_split(w, {'train': [0], 'test': [1]}, claim='cross-subject').raise_for_errors()\n"
             "nc.check_predictions(w, [1], train=[0], test=[1], claim='cross-subject')\n"
             "nc.compare(w, [1], [0], test=[1], claim='cross-subject')\n"
+            "import numpy as np\n"
+            "nc.check_reliance(lambda x: x[:, 0, 0], np.zeros((1, 2, 9)), w, test=[1], sfreq=9,"
+            " nuisances=[nc.Band(1, 3)])\n"
             "print(nc.__version__)", tmp_path)
     assert p.returncode == 0, p.stderr
 
@@ -76,8 +79,8 @@ def test_declared_dependencies_match_the_split():
 
 
 def test_new_modules_import_only_core_dependencies():
-    allowed = {"numpy", "pandas", "sklearn", "eeg_nullcheck", *sys.stdlib_module_names}
-    for name in ("windows", "split", "findings", "floor", "evaluate"):
+    allowed = {"numpy", "scipy", "pandas", "sklearn", "eeg_nullcheck", *sys.stdlib_module_names}
+    for name in ("windows", "split", "findings", "floor", "evaluate", "reliance"):
         for node in ast.walk(ast.parse((REPO / "src" / "eeg_nullcheck" / f"{name}.py").read_text())):
             names = ([a.name for a in node.names] if isinstance(node, ast.Import)
                      else [node.module or ""] if isinstance(node, ast.ImportFrom) else [])

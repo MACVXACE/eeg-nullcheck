@@ -1,0 +1,134 @@
+{
+  "dataset": "Lee2019_MI",
+  "subjects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "channels": [
+    "FC3",
+    "FC1",
+    "FC2",
+    "FC4",
+    "C5",
+    "C3",
+    "C1",
+    "Cz",
+    "C2",
+    "C4",
+    "C6",
+    "CP3",
+    "CP1",
+    "CPz",
+    "CP2",
+    "CP4",
+    "P1",
+    "Pz",
+    "P2",
+    "POz"
+  ],
+  "n_test": 2000,
+  "eeg_nullcheck_version": "3.0.0.dev0",
+  "taper": 0.2,
+  "max_collateral": 0.12,
+  "swaps": 20,
+  "controls": {
+    "1-40 Hz decoder": {
+      "whole": {
+        "score": 0.6865,
+        "drop": 0.18745,
+        "lo": 0.12474500000000002,
+        "hi": 0.2572050000000001
+      },
+      "bands": {
+        "65-95 Hz": {
+          "component": "65-95 Hz",
+          "drop": -0.0016000000000000458,
+          "lo": -0.003399999999999961,
+          "hi": 5.0000000000105516e-05,
+          "share": -0.008535609495865808,
+          "detected": false,
+          "collateral": 0.07564457388274351
+        }
+      },
+      "not_checked": []
+    },
+    "8-30 Hz decoder": {
+      "whole": {
+        "score": 0.7365,
+        "drop": 0.2391000000000001,
+        "lo": 0.1752887499999999,
+        "hi": 0.3023999999999999
+      },
+      "bands": {
+        "8-30 Hz": {
+          "component": "8-30 Hz",
+          "drop": 0.22404999999999997,
+          "lo": 0.1605656249999999,
+          "hi": 0.286775625,
+          "share": 0.9370556252613964,
+          "detected": true,
+          "collateral": 0.0772502665082912
+        },
+        "65-95 Hz": {
+          "component": "65-95 Hz",
+          "drop": -0.0006999999999999229,
+          "lo": -0.001774999999999971,
+          "hi": 0.0,
+          "share": -0.00292764533667889,
+          "detected": false,
+          "collateral": 0.07564457388274351
+        }
+      },
+      "not_checked": []
+    },
+    "50-95 Hz decoder": {
+      "whole": {
+        "score": 0.528,
+        "drop": 0.026700000000000057,
+        "lo": 0.014248749999999985,
+        "hi": 0.04080125000000016
+      },
+      "bands": {
+        "45-100 Hz": {
+          "component": "45-100 Hz",
+          "drop": 0.023824999999999985,
+          "lo": 0.013124999999999942,
+          "hi": 0.0363,
+          "share": 0.8923220973782747,
+          "detected": true,
+          "collateral": 0.06542209902571244
+        },
+        "8-30 Hz": {
+          "component": "8-30 Hz",
+          "drop": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "share": 0.0,
+          "detected": false,
+          "collateral": 0.0772502665082912
+        }
+      },
+      "not_checked": []
+    }
+  },
+  "window_edge_share_of_predictions_changed": {
+    "shipped": 0.007,
+    "plain FFT": 0.1325
+  },
+  "passed": {
+    "1-40 Hz decoder ignores 65-95 Hz": true,
+    "8-30 Hz decoder falls with 8-30 Hz": true,
+    "8-30 Hz decoder ignores 65-95 Hz": true,
+    "50-95 Hz decoder falls with 45-100 Hz": true,
+    "50-95 Hz decoder ignores 8-30 Hz": true,
+    "plain FFT split changes 3x more predictions": true
+  }
+}

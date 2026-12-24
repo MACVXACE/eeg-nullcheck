@@ -1,7 +1,7 @@
 # V3 architecture: NullCheck as an evaluation-integrity library for EEG decoders
 
 **Status:** 2026-12-24, branch `v3-product-pivot`. Ticket `NC-V3-001` approved for M1–M5 with a stop at each gate (§7).
-M1 and M2 are approved. M3 is in progress.
+M1, M2 and M3 are approved. M4 is in progress.
 
 **Evidence labels**
 - *Read:* checked in this repo, or in the source of the installed package named.
@@ -125,7 +125,7 @@ src/eeg_nullcheck/
 ```
 
 - New files stay out of `core/` and `probes/`, because the lock test fails on any unlisted file there.
-- Target: at most about 700 new source lines. No new CLI command, HTML report, config file or plugin system in v3.0.
+- About 850 new source lines after M3 (first target: 700; the owner chose not to shrink them). No new CLI command, HTML report, config file or plugin system in v3.0.
 
 **Dependencies**
 
@@ -239,10 +239,23 @@ predictions and rows are in the same order; without it, order is listed as `not_
 
 Three things always run with it:
 - **Whole-window swap.** The score should fall to what the model gets from group-level cues alone. That sets the scale,
-  so a drop reads as a share of the usable signal.
-- **Collateral report.** How much the swap disturbed content *outside* the component. Above a limit fixed on control
-  data in M3, the result is `not_checked`.
-- **Applicability test.** If labels are constant within the swap unit, as in resting-state diagnosis, a within-run swap
+  so a drop reads as a share of the usable signal. If this drop is not above 0, no component is judged.
+- **Collateral report.** How much the swap disturbed content *outside* the band: the largest ratio of changed to recorded
+  amplitude over channels and 4 Hz slices, measured without a window so that edges count. Above 0.12 the result is
+  `not_checked`. In practice narrow bands need windows of about 2 s; most bands are refused on 1 s windows.
+- **Resolution.** A band drop below 0.01 is never called reliance, even if its interval excludes 0: a little of any band
+  leaks into the others. Channel swaps leak nothing and have no such floor. The floor was locked at the end of M3 Stage 0,
+  before any M4 or M5 result, and the raw drop and interval are always reported.
+- **Evaluation-mode test.** All windows are predicted twice with different batching. If more than 1% of labels change
+  (dropout, batch statistics), it raises.
+
+The taper (10% of the window at each end) and the limit were chosen on BNCI2014_001 subjects 1–3. The controls use subjects
+4–9 and Lee2019_MI. The taper keeps a little of each trial's own band, so band drops read
+slightly low.
+
+Evidence for high bands is thin: the 50–95 Hz positive control rests on Lee2019_MI alone, with a decoder at 0.528 balanced
+accuracy (`results/v3/stage0/Lee2019_MI.json`). On BNCI2014_001 that decoder had no usable signal.
+- **Applicability test.** The swap unit is the recording. If labels are constant within it, as in resting-state diagnosis, a swap
   cannot change anything. The answer is `not_checked`, never "no reliance".
 
 ### 3.4 Reuse without breaking v2
@@ -266,7 +279,7 @@ Run NullCheck on evaluations that people really use: OpenEEGBench's default spli
 |---|---|
 | Overlapping windows cut from real D-B recordings, shuffled split | `S1` equals a brute-force pairwise comparison |
 | 1–40 Hz decoder, high-band swap | No reliance |
-| Decoder fed only the high band, same swap | Falls to the whole-window level |
+| Decoder fed only one band, same swap | Falls to the whole-window level (at least 80% of that drop) |
 | Swap of EOG channels the model never receives | Drop is exactly 0 |
 | ds004504, v1 naive folds | `group` floor = 1.0 |
 
@@ -311,7 +324,7 @@ maintainers first, as a constructive issue plus a small PR that returns predicti
 | A high floor is read as misconduct | Fixed wording; never an error | Text snapshot test |
 | Intervals too narrow because windows are correlated | Resample subjects, never windows | Duplicating every window leaves the interval unchanged |
 | Confident output from 2–4 subjects | No interval or p below 6 | Real 3-subject `bcic2a` split returns per-subject scores only |
-| **Band swap creates false reliance** | Remove edge jump, taper, collateral limit | 1–40 Hz decoder control must show none; the plain-FFT version must *fail* the same test |
+| **Band swap creates false reliance** | Remove edge jump, taper, collateral limit, 0.01 resolution | 1–40 Hz decoder control must show none; the plain-FFT version must *fail* the same test |
 | Swapped windows are off-distribution, so the drop overstates reliance | Same-run real donors; whole-window scale; wording "loses accuracy without" | High-band-only decoder control; documented limit |
 | Redundant components hide reliance (drop near 0, still usable) | Wording: "no drop detected", never "not used" | Text snapshot test |
 | Reliance is meaningless for subject-level labels | Applicability test | ds004504 returns `not_checked` |

@@ -26,15 +26,17 @@ if TYPE_CHECKING:
     )
     from eeg_nullcheck.evaluate import check_predictions, compare
     from eeg_nullcheck.findings import Finding, Report
+    from eeg_nullcheck.reliance import Band, Channels, check_reliance
     from eeg_nullcheck.split import check_split
     from eeg_nullcheck.windows import Windows
 
-__all__ = ["AuditDataset", "AuditResult", "Finding", "Report", "Windows", "__version__", "audit", "build_bids",
-           "build_moabb", "check_predictions", "check_split", "compare", "from_arrays", "from_epochs", "load_report",
-           "render_html", "save_figures", "write_json"]
+__all__ = ["AuditDataset", "AuditResult", "Band", "Channels", "Finding", "Report", "Windows", "__version__", "audit",
+           "build_bids", "build_moabb", "check_predictions", "check_reliance", "check_split", "compare", "from_arrays",
+           "from_epochs", "load_report", "render_html", "save_figures", "write_json"]
 
 _CORE = {"Finding": "findings", "Report": "findings", "Windows": "windows", "check_split": "split",
-         "check_predictions": "evaluate", "compare": "evaluate"}
+         "check_predictions": "evaluate", "compare": "evaluate",
+         "Band": "reliance", "Channels": "reliance", "check_reliance": "reliance"}
 _V2_PACKAGES = ("mne", "mne_bids", "moabb", "pyriemann", "matplotlib")
 
 

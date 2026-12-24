@@ -26,7 +26,7 @@ class Finding:
 
 @dataclass(frozen=True)
 class Report:
-    claim: str
+    claim: str | None  # None: the check does not depend on a claim
     findings: tuple[Finding, ...]
     not_checked: tuple[str, ...]
 
@@ -43,7 +43,8 @@ class Report:
         return json.dumps(asdict(self), indent=2, default=_plain)
 
     def __str__(self) -> str:
-        lines = [f"NullCheck, claim: {self.claim}", *(str(f) for f in self.findings)]
+        title = "NullCheck" if self.claim is None else f"NullCheck, claim: {self.claim}"
+        lines = [title, *(str(f) for f in self.findings)]
         if not self.errors:
             lines.append("No errors found in what was checked.")
         if self.not_checked:

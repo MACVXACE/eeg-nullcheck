@@ -916,3 +916,21 @@
 - **Clean install:** wheel plus core dependencies; `check_predictions` and `compare` run and load none of the `[v2]` packages.
 - **M5 note (owner decision):** Stage A covers public OpenEEGBench datasets only. `bcic2020_3` is the only one of them not split by
   subject, so hypothesis V1 rests on it alone.
+
+## 2026-12-24 — NC-V3-001 M3: check_reliance (awaiting gate review; Stage 0 controls pass, kill rule not triggered)
+- **Added:** `src/eeg_nullcheck/reliance.py` (`check_reliance`, `Band`, `Channels`) and `scripts/v3_stage0.py`. No new dependency.
+  Donor rows come only from the allowlisted `permute_labels_within_run`; no swapped window is saved or used for fitting.
+- **Choices fixed on BNCI2014_001 subjects 1-3:** taper 0.2, collateral limit 0.12. The 0.01 band resolution was added after the
+  BNCI2014_001 numbers for subjects 4-9 were seen (an unrelated band had an interval starting at 0). It equals the tolerance the
+  controls already used and changes no stored verdict.
+- **Stage 0 numbers:** `results/v3/stage0/BNCI2014_001.json` (subjects 4-9) and `results/v3/stage0/Lee2019_MI.json` (subjects 1-10,
+  used for no choice). All controls pass. On BNCI2014_001 the 50-95 Hz decoder has no usable signal, so its two controls are not
+  informative there; both pass on Lee2019_MI. Both files were written before the 0.01 rule; their verdicts agree with it.
+- **Tests:** all 479 collected tests pass in seven pytest processes run one after another: 376 in 20.63 s, 5 in 184.63 s, 25 in
+  194.55 s, 49 in 331.38 s, 11 in 81.36 s, 6 in 224.20 s, 7 in 92.56 s. `tests_torch`: 3 passed. `ruff check` and `mypy --strict`
+  clean. 14 deliberate bugs in copies of `reliance.py` were all caught, four only after tests were tightened. Clean install passes.
+- **Cost:** a ds004504-sized input (26888 x 19 x 500, float32, memory-mapped) took 86 s for one band and 20 swaps with a cheap
+  decoder, at 1386 MB maximum resident size.
+- **Size:** the v3 modules now total about 850 lines, above the blueprint's target of about 700.
+- **Approved by the owner 2026-12-24.** The 0.01 floor and the short-window refusal stay; the code is not shrunk to 700 lines. The
+  three caveats are in the module docstring, `docs/LIMITATIONS.md` R1-R4 and the blueprint.

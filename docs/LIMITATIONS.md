@@ -197,3 +197,28 @@ A full `eeg-nullcheck demo` therefore takes about 12 hours on that machine.
 The following are out of scope for v1.0 (SPEC §10): deep-learning estimators in the demo, MOABB datasets beyond
 `BNCI2014_001` and `Lee2019_MI`, BIDS input beyond `mne_bids.read_raw_bids`, continuous-data preprocessing, and any
 evaluation of third-party papers.
+
+## v3 `check_reliance` (NC-V3-001 M3)
+
+### R1 — The 0.01 floor
+
+A band drop below 0.01 balanced accuracy is never called reliance, even when its interval excludes 0, because swapping one band
+leaks a little into the others. The floor was locked at the end of the M3 Stage 0 controls, before any M4 or M5 result. The raw
+drop and its interval are always reported, so a reader can apply another rule.
+
+### R2 — Band drops read slightly low
+
+The swapped band is faded in and out over 10% of the window at each end, so some of each trial's own band remains. In the Stage 0
+controls a decoder that uses only the swapped band lost 89% to 94% of its whole-window drop
+(`results/v3/stage0/*.json`, `controls.*.bands.*.share`).
+
+### R3 — High-band evidence is thin
+
+The positive control for high bands (50–95 Hz decoder) rests on one dataset, Lee2019_MI, where that decoder reaches only 0.528
+balanced accuracy (`results/v3/stage0/Lee2019_MI.json`, `controls.50-95 Hz decoder.whole.score`). On BNCI2014_001 it had no usable
+signal, so the control was not informative there.
+
+### R4 — Short windows
+
+Most bands tried on 1 s windows disturb other frequencies by more than the limit and are reported as not checked. Use windows of
+about 2 s or longer.
