@@ -222,3 +222,22 @@ signal, so the control was not informative there.
 
 Most bands tried on 1 s windows disturb other frequencies by more than the limit and are reported as not checked. Use windows of
 about 2 s or longer.
+
+## v3 `check_predictions` and `compare` (NC-V3-001 M2)
+
+### E1 — The position floor is one simple rule
+
+It is a depth-3 tree on the time since the first window of the recording. It can miss a pattern, and it wastes its few splits when
+training recordings are longer than test recordings. On `bcic2020_3` the last test window starts at 152 s and the last training window
+at 929 s, and the registered floor gave every test window the same label. Fitted on the test period alone it reached 0.208, with
+chance at 0.200 (`results/v3/exploratory.json`). A floor at chance does not show that a split is free of shortcuts.
+
+### E2 — Intervals near six subjects are optimistic
+
+They are percentile bootstrap intervals over subjects, which are too narrow for few subjects. If each subject has a single label, some
+resamples hold one class only and are scored on that class alone: with three subjects per class, 2 in 64.
+
+### E3 — Two scores, two weightings
+
+`check_predictions` pools windows, so a subject with more windows counts more. `compare` averages per-subject scores, so everyone
+counts once. The two can point in different directions. A subject without windows of some class is scored on the classes it has.

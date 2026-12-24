@@ -1,7 +1,8 @@
 # V3 architecture: NullCheck as an evaluation-integrity library for EEG decoders
 
 **Status:** 2026-12-24, branch `v3-product-pivot`. Ticket `NC-V3-001` approved for M1–M5 with a stop at each gate (§7).
-M1 to M4 are approved. M5 is in progress: Stage A only, see `docs/V3_PREREG.md`.
+M1 to M4 are approved. M5: Stage A has run as registered in `docs/V3_PREREG.md`, which replaces the hypotheses, Stage B and the kill
+rule of §4. Results: `results/v3/`.
 
 **Evidence labels**
 - *Read:* checked in this repo, or in the source of the installed package named.
@@ -60,15 +61,15 @@ fine-tune, an EEGNet or an sklearn pipeline, because it never needs to know what
   `test_balanced_accuracy` (or `test_r2`) and drops the predictions. No subject-level uncertainty is returned.
 - **Four of its 12 default test splits hold at most 4 subjects:** `chbmit` 2, `bcic2a` 3, `arithmetic_zyma2019` 4,
   `seed_vig` 4. A two-sided exact sign-flip test over n subjects cannot go below 2/2ⁿ, which is 0.5, 0.25, 0.125 and
-  0.125. So no distribution-free, subject-level comparison of two models can reach 0.05 there, however large the gap.
+  0.125. So that test cannot reach 0.05 there, however large the gap between two models.
   More seeds do not help: they vary the head, not the people. Four more splits (`bcic2020_3`, `seed_v`, `tuab`, `tuev`)
   do not state subject counts in the config.
-- **NeuralBench hit the group-prior problem and patched it by hand.** `metric_configs.py` adds a per-recording metric
-  because "pooled over groups, recognizing the group beats chance without decoding anything". A serious team needed this
-  and had no library to use.
+- **NeuralBench handles the group-prior problem with an extra metric.** `metric_configs.py` adds a per-recording metric
+  because "pooled over groups, recognizing the group beats chance without decoding anything".
 - **MOABB** scores inside `_evaluate_fold` and returns scores and counts, not predictions or indices.
 
-These projects own running benchmarks. None of them owns *checking what a finished evaluation supports*.
+These projects own running benchmarks. None of the three takes a finished evaluation and checks
+what it supports.
 
 ---
 
@@ -125,7 +126,7 @@ src/eeg_nullcheck/
 ```
 
 - New files stay out of `core/` and `probes/`, because the lock test fails on any unlisted file there.
-- About 850 new source lines after M3 (first target: 700; the owner chose not to shrink them). No new CLI command, HTML report, config file or plugin system in v3.0.
+- About 930 source lines in the six new modules after the M5 audit (first target: 700). No new CLI command, HTML report, config file or plugin system in v3.0.
 
 **Dependencies**
 
@@ -223,6 +224,9 @@ train or val row for every affected test row, not every pair. A row used on both
 `check_predictions` also runs `check_split`, so a leaky split shows up next to the score. `y_true` (optional) verifies that
 predictions and rows are in the same order; without it, order is listed as `not_checked`.
 
+If a class is missing from the test windows, or a test class from the training windows, an `E2` finding says so: with one class in the
+test set a constant answer scores 1.0.
+
 *Uncertainty:* subjects are the sampling unit for every claim.
 - 6 or more test subjects: subject bootstrap interval, plus an exact sign-flip p for `compare()` up to 16 subjects.
 - `compare()` estimates the mean over subjects of the difference in balanced accuracy, so each person counts once and the
@@ -285,13 +289,13 @@ Run NullCheck on evaluations that people really use: OpenEEGBench's default spli
 **Stage A: splits (metadata only, no GPU).** Public OpenEEGBench datasets only (owner decision, 2026-12-24). For each: `check_split`, number of test
 subjects, and the three floors.
 
-**Stage B: trained models (one GPU).** One pretrained backbone; `frozen`, `lora` and `full_finetune`; 3 seeds; on
+**Stage B: trained models (one GPU). Deferred by the owner on 2026-12-24; not part of v3.0.** One pretrained backbone; `frozen`, `lora` and `full_finetune`; 3 seeds; on
 `physionet` (20 test subjects) and `bcic2a` (3 test subjects). Uses OpenEEGBench's own build and training steps, keeping
 the predictions. Two questions:
 1. Does the ranking of strategies hold across *subjects*, or only across seeds?
 2. Does fine-tuning change what the model relies on, compared with the frozen probe?
 
-**Pre-registered before any Stage A or B score exists**
+**First draft of the hypotheses. V2 and V3 were dropped with Stage B; the registered ones are in `docs/V3_PREREG.md` §3**
 
 | ID | Hypothesis | Fails if |
 |---|---|---|
@@ -316,7 +320,7 @@ finding across all accessible datasets: how many test subjects each split has an
 - *Stage B needs an owner decision.* It needs the signals in `dataset.zarr/`, which CLAUDE.md §9 forbids, plus pretrained weights
   and a GPU. Without that, reliance can only be shown on local recordings.
 
-**Kill rule.** If V1, V2 and V3 all fail, publish that, ship M1–M2 as a small utility and stop promoting the rest.
+**Kill rule (first draft, replaced by `docs/V3_PREREG.md` §8).** If V1, V2 and V3 all fail, publish that, ship M1–M2 as a small utility and stop promoting the rest.
 
 **Why anyone would care.** Choosing LoRA or full fine-tuning costs labs real GPU time. "This benchmark can or cannot
 tell them apart, and here is the test set that would" is useful to its maintainers and its users. Results go to the
@@ -362,7 +366,7 @@ the real-data gate shown. Stop at each gate for owner review.
 | **M2** | Floors, subject-level uncertainty, `compare` | `floor.py`, `evaluate.py` + tests | `group` floor = 1.0 on ds004504 naive folds. The 3-subject split refuses an interval |
 | **M3** | Reliance | `reliance.py` + tests | All Stage 0 controls pass. **If they do not after an honest attempt, cut `reliance.py`** |
 | **M4** | PyTorch, end to end | `examples/braindecode_audit.py`, `examples/openeegbench_audit.py` | A real braindecode network trained on local BNCI2014_001 goes through all four calls |
-| **M5** | Proof and release | `docs/V3_PREREG.md` first, then `scripts/v3_proof.py`, `results/v3/`, README rewrite | Stages A and B run as registered. All README numbers come from `results/v3/` |
+| **M5** | Proof and release | `docs/V3_PREREG.md` first, then `scripts/v3_proof.py`, `results/v3/`, README rewrite | Stage A runs as registered. All README numbers come from `results/v3/` |
 
 - `tests_torch/` sits outside `tests/` and runs in a separate `.venv-torch`. `.venv` stays torch-free, as
   `test_fm_embeddings.py` requires. A `torch` 2.16.0 wheel exists for this Mac and Python 3.15 (pip dry run).

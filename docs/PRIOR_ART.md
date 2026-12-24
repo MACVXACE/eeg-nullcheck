@@ -37,13 +37,25 @@ The README and outreach must state "builds on leakproof / Wang et al. / Brookshi
 
 **Not new, and never to be claimed as new:** checking an existing split for shared subjects or overlapping windows
 (`leakproof`, `leakfence`, `splittrace`); reporting unknown instead of clean; testing reliance instead of decodability
-(PhysioTRACE); resampling subjects instead of windows.
+(PhysioTRACE); resampling subjects instead of windows; exact sign-flip tests; baselines that ignore the input
+(scikit-learn's `DummyClassifier`).
+
+**`check_reliance` is a form of permutation importance.** scikit-learn's `permutation_importance` permutes one feature column and
+reports the drop in the metric (docstring read Dec 24, version 1.10.0). v3 permutes a frequency band or a channel group between
+windows of one recording. Studies that perturb the spectrum of a trained EEG network's input exist as well; they have not been read for
+this project `[UNVERIFIED]`, so no statement about being first may be made.
 
 **What v3 may claim, once each part is built and passes its gate:**
 1. M1: the same split facts read directly from braindecode and MNE objects, with val/test leakage included. This is
    convenience, not novelty.
 2. M2: no-EEG baselines scored on the user's own finished split, and a refusal to give intervals when there are too few test
-   subjects. No tool read so far does both on supplied predictions.
-3. M3: input-level reliance of an arbitrary trained model, with controls that catch the method's own artefacts.
+   subjects. None of `leakfence`, `splittrace` and EEGauge does both on supplied predictions; `leakproof` is known from its README only.
+3. M3: permutation importance for bands and channel groups of an arbitrary trained model, with controls that catch the method's own
+   artefacts (window edges, dropout, single-label recordings).
+
+**Checked again on Dec 24 before the README was written** (local copies): `leakfence` 0.5.0 source (its permutation tests are about how
+the split was built, not about predictions), `splittrace` 0.1.0 source (states that its pair scan is quadratic), EEGauge README,
+PhysioTRACE v2 full text (no match for "frequency band", "channel swap", "channel permut" or "input-level"), and the evaluation code
+of `open-eeg-bench` 0.6.0 and `moabb` 1.7.2 (both return scores, not predictions).
 
 Tools marked "Not read" above must be read before any "no other tool" statement leaves this repository.

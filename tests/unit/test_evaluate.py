@@ -127,7 +127,9 @@ def test_folds_equal_one_pooled_evaluation_of_all_test_rows():
 
 @pytest.mark.parametrize("change, match", [
     (lambda p: p[:-1], "47 predictions for 48 test windows"),
-    (lambda p: np.stack([p, p], 1), "one label per test window"),
+    (lambda p: np.stack([p, p], 1), "one label per test window.*argmax"),
+    (lambda p: np.stack([p, p], 1).tolist(), "y_pred.*one array per fold.*concatenate"),
+    (lambda p: [p[:24], p[24:]], "y_pred.*one array per fold.*concatenate"),
     (lambda p: p.astype(str), "labels that are not in y"),
     (lambda p: np.where(np.arange(len(p)) == 0, np.nan, p), "labels that are not in y"),
 ])
@@ -145,6 +147,34 @@ def test_y_true_catches_predictions_in_another_order():
     with pytest.raises(WindowsInvalid, match="different order"):
         check_predictions(w, pred[::-1], y_true=w.y[test][::-1], **kw)
     assert any("order" in line for line in check_predictions(w, pred, **kw).not_checked)
+
+
+def test_y_true_of_folds_must_be_given_per_fold():
+    w, train, test, pred = data(6)
+    kw = {"train": [train, train], "test": [test[:24], test[24:]], "claim": "cross-subject"}
+    preds = [pred[:24], pred[24:]]
+    r = check_predictions(w, preds, y_true=[w.y[test[:24]], w.y[test[24:]]], **kw)
+    assert not any("order" in line for line in r.not_checked)
+    with pytest.raises(WindowsInvalid, match="2 test folds but 1 for y_true"):
+        check_predictions(w, preds, y_true=w.y[test], **kw)
+
+
+def test_a_test_set_without_every_class_says_what_a_constant_answer_scores():
+    w, train, test, _ = data(6)
+    ones = test[w.y[test] == 1]
+    r = check_predictions(w, np.ones(len(ones), int), train=train, test=ones, claim="cross-subject")
+    assert get(r, "E1").values["score"] == 1.0
+    assert "only 1 of 2 classes" in get(r, "E2").message and "scores 1.000" in get(r, "E2").message
+    full = check_predictions(w, w.y[test], train=train, test=test, claim="cross-subject")
+    assert "E2" not in {f.code for f in full.findings}
+
+
+def test_test_classes_that_the_training_rows_lack_are_named_per_fold():
+    w, train, test, pred = data(6)
+    zeros = train[w.y[train] == 0]
+    r = check_predictions(w, [pred[:24], pred[24:]], train=[train, zeros], test=[test[:24], test[24:]],
+                          claim="cross-subject")
+    assert "test windows of class 1 in fold 1" in get(r, "E2").message and "no training window" in get(r, "E2").message
 
 
 def test_continuous_targets_are_refused():
@@ -196,3 +226,27 @@ def test_reports_are_reproducible_and_valid_json():
     a, b = (check_predictions(w, pred, train=train, test=test, claim="cross-subject").to_json() for _ in range(2))
     assert a == b
     json.loads(a, parse_constant=lambda c: pytest.fail(f"{c} in JSON"))
+
+
+def test_pooled_score_and_subject_mean_weight_subjects_differently_and_say_so():
+    """One subject with 100 windows, five with 4: the pooled scores and the subject means disagree on the winner."""
+    subject = np.repeat(np.arange(8), [4, 4, 100, 4, 4, 4, 4, 4])
+    y = np.arange(len(subject)) % 2
+    w = Windows.from_columns(y=y, subject=subject, recording=subject)
+    test, big = np.flatnonzero(subject > 1), subject[subject > 1] == 2
+    a, b = np.where(big, y[test], 0), np.where(big, 0, y[test])  # a is right on the large subject, b on the small ones
+    e1 = [get(check_predictions(w, p, train=[0, 1], test=test, claim="cross-subject"), "E1") for p in (a, b)]
+    c1 = get(compare(w, a, b, test=test, claim="cross-subject"), "C1")
+    assert e1[0].values["score"] == pytest.approx(110 / 120) and e1[1].values["score"] == pytest.approx(70 / 120)
+    assert c1.values["difference"] == pytest.approx((0.5 - 5 * 0.5) / 6)
+    assert "pooled over 120 windows" in e1[0].message and "every subject counts once" in c1.message
+
+
+def test_compare_names_subjects_that_lack_a_class():
+    w, _, test, pred = data(7)
+    keep = np.flatnonzero((w.table["subject"].to_numpy()[test] != 4) | (w.y[test] == 1))
+    r = compare(w, w.y[test[keep]], pred[keep], test=test[keep], claim="cross-subject")
+    assert "1 of 7 test subjects have no window of some class" in get(r, "C1").message
+    ones = test[w.y[test] == 1]  # a class that no test subject has is not a gap of single subjects
+    for rows, p in ((test, pred), (ones, w.y[ones])):
+        assert "no window of some class" not in str(compare(w, w.y[rows], p, test=rows, claim="cross-subject"))

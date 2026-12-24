@@ -58,3 +58,24 @@ def test_table_cannot_be_changed_through_the_input_arrays():
     w = Windows.from_columns(y=y, subject=COLS["subject"], recording=COLS["recording"])
     y[0] = "b"
     assert w.y[0] == "a"
+
+
+@pytest.mark.parametrize("change, match", [
+    ({"subject": [1, 1, "1", "1"]}, "subject mixes text and numbers"),
+    ({"subject": pd.Series([1, 1, "1", "1"], dtype=object)}, "subject mixes text and numbers"),
+    ({"y": ["0", "1", 0, 1]}, "y mixes text and numbers"),
+    ({"subject": ["a", "a", float("nan"), float("nan")]}, "subject has missing values, first at row 2"),
+    ({"subject": ["a", "a", "", ""]}, "subject has empty text, first at row 2"),
+    ({"session": ["1", "1", " ", " "]}, "session has empty text, first at row 2"),
+    ({"start": [0, 1, 2, 3], "stop": [4, 5, 6, np.inf]}, "stop must hold whole sample numbers"),
+])
+def test_ids_that_would_hide_a_shared_subject_raise(change, match):
+    """A person stored as 1 in one table and "1" in another would count as two people and pass every check."""
+    with pytest.raises(WindowsInvalid, match=match):
+        Windows.from_columns(**{**COLS, **change})
+
+
+def test_text_ids_of_any_container_are_accepted():
+    for wrap in (list, np.array, pd.Series, pd.Categorical, lambda v: np.array(v, dtype=object)):
+        w = Windows.from_columns(y=[0, 1, 0, 1], subject=wrap(["a", "a", "b", "b"]), recording=wrap(list("rrss")))
+        assert list(w.table["subject"]) == ["a", "a", "b", "b"]

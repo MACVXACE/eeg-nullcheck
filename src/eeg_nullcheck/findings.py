@@ -9,7 +9,7 @@ from typing import Any, Literal
 from eeg_nullcheck.errors import EvaluationInvalid
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, repr=False)
 class Finding:
     code: str
     level: Literal["error", "info"]
@@ -23,8 +23,10 @@ class Finding:
         where = "" if self.fold is None else f" fold {self.fold}"
         return f"{self.code} {self.level}{where}: {self.message}"
 
+    __repr__ = __str__  # notebooks show repr(); the fields stay available as attributes
 
-@dataclass(frozen=True)
+
+@dataclass(frozen=True, repr=False)
 class Report:
     claim: str | None  # None: the check does not depend on a claim
     findings: tuple[Finding, ...]
@@ -45,11 +47,15 @@ class Report:
     def __str__(self) -> str:
         title = "NullCheck" if self.claim is None else f"NullCheck, claim: {self.claim}"
         lines = [title, *(str(f) for f in self.findings)]
-        if not self.errors:
+        if self.claim is None and not self.findings:  # check_reliance refused; it never looks for errors
+            lines.append("Nothing was evaluated.")
+        elif self.claim is not None and not self.errors:
             lines.append("No errors found in what was checked.")
         if self.not_checked:
             lines += ["Not checked:", *(f"  - {item}" for item in self.not_checked)]
         return "\n".join(lines)
+
+    __repr__ = __str__
 
 
 def _plain(value: Any) -> Any:

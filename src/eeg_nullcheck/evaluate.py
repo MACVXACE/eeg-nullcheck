@@ -23,6 +23,7 @@ Array = np.ndarray[Any, Any]
 MIN_SUBJECTS = 6
 MAX_EXACT = 16
 RESAMPLES = 2000
+ARGMAX = "Turn logits or probabilities into labels first, e.g. classes[scores.argmax(axis=1)]"
 
 
 def check_predictions(windows: Windows, y_pred: Any, *, train: Any, test: Any, claim: str,
@@ -32,6 +33,9 @@ def check_predictions(windows: Windows, y_pred: Any, *, train: Any, test: Any, c
     `y_pred` holds one class label per test window, in the order of `test`. For cross-validation pass lists of folds
     for `y_pred`, `train` and `test`; the folds are pooled. Pass `y_true`, the labels your evaluation loop saw, to
     verify that the order is right.
+
+    The score pools all test windows, so a subject with more windows counts more. `compare` counts every subject once:
+    its difference can differ from the difference of two pooled scores, even in sign.
     """
     tests = _folds(test)
     trains = _folds(train, len(tests), "train")
@@ -49,8 +53,11 @@ def check_predictions(windows: Windows, y_pred: Any, *, train: Any, test: Any, c
     detail = "" if n >= MIN_SUBJECTS else ". Per subject: " + ", ".join(f"{k}: {v:.3f}" for k, v in per.items())
     findings = [*split.findings, Finding(
         "E1", "info",
-        f"balanced accuracy {value:.3f}{_range(lo, hi)} on {len(order)} windows from {_subjects(n)}{detail}",
+        f"balanced accuracy {value:.3f}{_range(lo, hi)}, pooled over {len(order)} windows from {_subjects(n)}{detail}",
         values={"score": value, "lo": lo, "hi": hi, "per_subject": per})]
+    gaps = _class_gaps(windows, rows, order)
+    if gaps:
+        findings.append(Finding("E2", "info", "; ".join(gaps)))
 
     table = windows.table.drop(columns="y")
     fitted = [floor_predictions(table, windows.y[r["train"]], r["train"], r["test"]) for r in rows]
@@ -86,8 +93,12 @@ def compare(windows: Windows, y_pred_a: Any, y_pred_b: Any, *, test: Any, claim:
     detail = "" if p is None else f", exact sign-flip p = {p:.3g}"
     if n < MIN_SUBJECTS:
         detail = ". Per subject: " + ", ".join(f"{k}: {v:+.3f}" for k, v in per.items())
+    partial = int((a.total[:, a.total.sum(axis=0) > 0] == 0).any(axis=1).sum())
+    if partial:
+        detail += (f". {partial} of {_subjects(n)} have no window of some class; their score covers only the classes "
+                   "they have")
     finding = Finding("C1", "info", f"A minus B: {diff.mean():+.3f}{_range(lo, hi, '+')} in mean per-subject balanced "
-                      f"accuracy, {_subjects(n)}{detail}",
+                      f"accuracy (every subject counts once), {_subjects(n)}{detail}",
                       values={"difference": float(diff.mean()), "lo": lo, "hi": hi, "p": p, "per_subject": per})
     not_checked = ["the split: compare() reads test rows only; use check_split or check_predictions",
                    *_check_order(windows, y_true, test, order), *_too_few(n)]
@@ -101,6 +112,22 @@ def sign_flip_p(diff: Array) -> float:
     n = len(diff)
     signs = 1 - 2 * ((np.arange(2**n)[:, None] >> np.arange(n)) & 1)
     return float(np.mean(np.abs(signs @ diff) >= abs(diff.sum()) - 1e-12))  # 1e-12: rounding must not break ties
+
+
+def _class_gaps(windows: Windows, rows: list[dict[str, Any]], order: Array) -> list[str]:
+    """What makes a balanced accuracy easy to misread: classes missing from the test or the training windows."""
+    out = []
+    classes, present = np.unique(windows.y), np.unique(windows.y[order])
+    if len(present) < len(classes):
+        out.append(f"only {len(present)} of {len(classes)} classes occur in the test windows, so always answering with "
+                   f"one of them scores {1 / len(present):.3f}")
+    for k, r in enumerate(rows):
+        unseen = np.setdiff1d(windows.y[r["test"]], windows.y[r["train"]])
+        if len(unseen):
+            fold = f" in fold {k}" if len(rows) > 1 else ""
+            names = ", ".join(map(str, unseen))
+            out.append(f"test windows of class {names}{fold} have no training window of that class")
+    return out
 
 
 def _floor_finding(code: str, name: str, model: CountTable, floor: CountTable, known: float) -> Finding:
@@ -141,7 +168,7 @@ def _labels(windows: Windows, given: Any, rows: list[dict[str, Any]], name: str)
     folds = [np.asarray(p) for p in (_folds(given, len(rows), name) if len(rows) > 1 or _is_folds(given) else [given])]
     for p, r in zip(folds, rows, strict=True):
         if p.ndim != 1:
-            raise WindowsInvalid(f"{name} must hold one label per test window, got shape {p.shape}")
+            raise WindowsInvalid(f"{name} must hold one label per test window, got shape {p.shape}. {ARGMAX}")
         if len(p) != len(r["test"]):
             raise WindowsInvalid(f"{name} has {len(p)} predictions for {len(r['test'])} test windows")
         unknown = set(p.tolist()) - set(classes.tolist())
@@ -154,7 +181,7 @@ def _labels(windows: Windows, given: Any, rows: list[dict[str, Any]], name: str)
 def _check_order(windows: Windows, y_true: Any, test: Any, order: Array) -> list[str]:
     if y_true is None:
         return ["the order of the predictions: pass y_true, the labels your evaluation loop saw, to verify it"]
-    seen = np.concatenate([np.asarray(y) for y in y_true]) if _is_folds(test) else np.asarray(y_true)
+    seen = np.concatenate([np.asarray(y) for y in _folds(y_true, len(_folds(test)), "y_true")])
     if seen.tolist() != windows.y[order].tolist():
         raise WindowsInvalid("y_true differs from the labels of the test rows: the predictions are in a different "
                              "order (a shuffling DataLoader?) or belong to other windows")
@@ -175,7 +202,8 @@ def _is_folds(value: Any) -> bool:
 def _folds(value: Any, n: int | None = None, name: str = "test") -> Sequence[Any]:
     folds = value if _is_folds(value) else [value]
     if n is not None and len(folds) != n:
-        raise WindowsInvalid(f"{n} test folds but {len(folds)} for {name}")
+        raise WindowsInvalid(f"{n} test fold{'s' if n != 1 else ''} but {len(folds)} for {name}. A list of arrays is "
+                             "read as one array per fold; join the batches of one fold with np.concatenate")
     return folds
 
 

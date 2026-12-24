@@ -1,6 +1,8 @@
 """check_reliance bookkeeping on index-coded arrays (NC-V3-001 M3): X[i, c, :] = i, so a "model" can read which window
 each channel came from. Sinusoids verify the band split. Whether it works on EEG is decided in tests/realdata."""
 
+import tracemalloc
+
 import numpy as np
 import pytest
 
@@ -78,6 +80,8 @@ def test_labels_constant_in_every_recording_are_not_checked_and_nothing_is_predi
                              recording=np.repeat(np.arange(8), 5))
     r = run(w, np.arange(40), np.zeros((40, 2, T)), lambda x: pytest.fail("predict was called"), [Channels([0])])
     assert r.findings == ()
+    assert "NOT evaluated on any of the 40 test windows" in str(r)
+    assert "Nothing was evaluated" in str(r) and "No errors found" not in str(r)
     assert any("every recording has a single label" in line for line in r.not_checked)
     assert "no drop" not in str(r)
 
@@ -89,7 +93,10 @@ def test_recordings_with_one_label_are_left_out_and_counted():
     w = Windows.from_columns(y=y, subject=w.table["subject"], recording=w.table["recording"])
     r = run(w, test, X, lambda x: y[x[:, 0, 0].astype(int)], [Channels([0])])
     [whole], [f] = get(r, "W1"), get(r, "R1")
-    assert "72 windows from 6 test subjects" in whole.message
+    for finding in (whole, f):
+        assert "on 72 of 84 test windows (86%)" in finding.message
+        assert (finding.values["windows"], finding.values["test_windows"]) == (72, 84)
+    assert "from 6 test subjects" in whole.message
     assert whole.values["score"] == 1.0 and f.values["drop"] == whole.values["drop"] > 0  # rows stay aligned
     assert any("12 of 84 test windows" in line for line in r.not_checked)
 
@@ -114,6 +121,7 @@ def test_wording_never_claims_that_a_component_is_unused():
     [f] = get(run(w, test, X, model, [Channels([1])]), "R1")
     assert "does not show that the model ignores it" in f.message
     assert "not used" not in f.message and "unused" not in f.message
+    assert "No errors found" not in str(run(w, test, X, model, [Channels([1])]))  # it never looks for errors
 
 
 def test_a_model_that_is_not_in_evaluation_mode_raises():
@@ -153,7 +161,7 @@ def test_unclean_split_is_not_checked(monkeypatch):
     assert "collateral" in get(ok, "R1")[0].values
     monkeypatch.setattr(reliance, "MAX_COLLATERAL", -1.0)
     r = run(w, test, X, lambda x: model(np.round(x)), [Band(10, 20)])
-    assert get(r, "R1") == [] and any("disturbs other frequencies" in line for line in r.not_checked)
+    assert get(r, "R1") == [] and any("NOT evaluated" in line and "disturbs other" in line for line in r.not_checked)
 
 
 # ---------------------------------------------------------------------------------------------------------- inputs
@@ -182,8 +190,41 @@ def test_bad_arrays_raise():
         run(w, test, X[1:], model, [Channels([0])])
     with pytest.raises(WindowsInvalid, match="NaN"):
         run(w, test, np.where(X == test[3], np.nan, X), lambda x: np.zeros(len(x), int), [Channels([0])])
-    with pytest.raises(WindowsInvalid, match="one label per"):
+    with pytest.raises(WindowsInvalid, match=r"one label per window.*argmax"):
         run(w, test, X, lambda x: np.zeros((len(x), 2)), [Channels([0])])
+    with pytest.raises(WindowsInvalid, match="must be an array"):
+        run(w, test, list(X), model, [Channels([0])])
+    with pytest.raises(WindowsInvalid, match="floating-point"):  # a swapped band cast back to integers is not the band
+        run(w, test, X.astype("int16"), model, [Band(10, 20)])
+    with pytest.raises(WindowsInvalid, match="ch_names has 'a' twice"):
+        run(w, test, X, model, [Channels(["a"])], ch_names=["a", "a", "b"])
+
+
+def test_predict_may_return_a_list_change_its_input_and_needs_no_special_memory_layout():
+    w, test, X, model = data()
+    want = run(w, test, X, model, [Channels([0]), Band(10, 20)]).to_json()
+    seen = []
+
+    def rough(x):
+        seen.append((x.flags.c_contiguous, x.flags.writeable, x.dtype))
+        labels = model(x).tolist()
+        x[:] = 0
+        return labels
+
+    given = np.asfortranarray(X)
+    assert run(w, test, given, rough, [Channels([0]), Band(10, 20)]).to_json() == want
+    assert np.array_equal(given, X) and set(seen) == {(True, True, np.dtype("float32"))}
+
+
+def test_collateral_of_large_windows_is_computed_in_small_pieces():
+    x = np.sin(np.arange(32 * 64 * 4000, dtype="float32") * 0.7).reshape(32, 64, 4000)
+    rows, donor = np.arange(32), np.arange(32)[::-1]
+    tracemalloc.start()
+    whole = reliance._collateral(x, rows, donor, Band(8, 30), 250, 32)
+    peak = tracemalloc.get_traced_memory()[1]
+    tracemalloc.stop()
+    assert peak < 150e6  # one batch of 32 at once needs more than 500 MB
+    assert whole == pytest.approx(reliance._collateral(x, rows, donor, Band(8, 30), 250, 1))
 
 
 def test_a_band_drop_below_the_resolution_is_never_called_reliance():

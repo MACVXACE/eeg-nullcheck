@@ -10,7 +10,7 @@
 Every run writes DIR/nullcheck-report.json, DIR/nullcheck-report.html, DIR/figures/ and DIR/provenance.json.
 `demo` writes each run to reports/demo/<config>/<estimator>/, copies its JSON and provenance.json to
 results/demo/<config>/<estimator>/, and writes the index results/provenance.json (SPEC §9 item 1).
-NullCheck errors are not caught: a missing or hash-mismatched file stops the run with its numbered message.
+Errors of a run are not caught: a missing or hash-mismatched file stops the run with its numbered message.
 """
 
 from __future__ import annotations
@@ -30,9 +30,9 @@ from typing import Any
 
 import yaml
 
-from eeg_nullcheck import require_v2
+from eeg_nullcheck import __version__, require_v2
 from eeg_nullcheck.config import locked
-from eeg_nullcheck.errors import MissingDataError
+from eeg_nullcheck.errors import MissingDataError, MissingExtra
 
 PACKAGES = ("numpy", "scipy", "scikit-learn", "pyriemann", "mne", "mne-bids", "moabb", "matplotlib")
 REPORT_JSON, REPORT_HTML = "nullcheck-report.json", "nullcheck-report.html"
@@ -73,7 +73,12 @@ def _label_column(text: str) -> str:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    ap = argparse.ArgumentParser(prog="eeg-nullcheck", description="Shortcut and leakage probes for EEG decoding.")
+    ap = argparse.ArgumentParser(
+        prog="eeg-nullcheck",
+        description="The v2 audit battery. Every command needs: pip install \"eeg-nullcheck[v2]\"",
+        epilog="The v3 checks have no command: check_split, check_predictions, compare and check_reliance are Python "
+               "functions and need no extra.")
+    ap.add_argument("--version", action="version", version=f"eeg-nullcheck {__version__}")
     sub = ap.add_subparsers(dest="command", required=True)
 
     run = sub.add_parser("run", help="audit one dataset with a default estimator and write the report")
@@ -146,8 +151,6 @@ def collect_demo(plan: Sequence[RunSpec], config_dir: Path, results_root: Path, 
     """Copy each demo run's report JSON and provenance.json to results_root/<config>/<estimator>/, then write the
     index `index`: the configs' and copies' SHA-256 plus each run's provenance. Reads run outputs; computes nothing.
     A missing run output raises (FileNotFoundError): a run is never skipped silently."""
-    from eeg_nullcheck import __version__
-
     written: list[Path] = []
     runs: list[dict[str, Any]] = []
     for spec in plan:
@@ -243,7 +246,10 @@ def _all_subjects(name: str) -> list[int]:
 def main(argv: Sequence[str] | None = None) -> int:
     args_in = list(sys.argv[1:] if argv is None else argv)
     a = build_parser().parse_args(args_in)
-    require_v2(f"eeg-nullcheck {a.command}")
+    try:
+        require_v2(f"eeg-nullcheck {a.command}")
+    except MissingExtra as e:  # nothing has run yet; a traceback would bury the install command
+        raise SystemExit(str(e)) from None
     if a.command == "run":
         written = execute(spec_from_args(a, args_in), args_in)
     elif a.command == "demo":

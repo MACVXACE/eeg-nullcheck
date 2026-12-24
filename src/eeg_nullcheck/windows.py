@@ -36,7 +36,7 @@ class Windows:
                      session: Any = None, run: Any = None, sfreq: float | None = None) -> Windows:
         """One value per window in each column. Leave out a column you do not have: checks that need it say so."""
         given = dict(zip(COLUMNS, (y, subject, recording, start, stop, session, run), strict=True))
-        columns = {name: np.array(values) for name, values in given.items() if values is not None}
+        columns = {name: np.array(np.asarray(values)) for name, values in given.items() if values is not None}
         n = len(columns["y"])
         if n == 0:
             raise WindowsInvalid("no windows")
@@ -45,7 +45,9 @@ class Windows:
                 raise WindowsInvalid(f"{name} must have one value per window, got shape {values.shape}")
             if len(values) != n:
                 raise WindowsInvalid(f"{name} has {len(values)} rows, y has {n}")
-            if pd.isna(values).any():
+            if values.dtype.kind in "OU":
+                _check_text(np.array(given[name], dtype=object), name)
+            elif pd.isna(values).any():
                 raise WindowsInvalid(f"{name} has missing values, first at row {int(pd.isna(values).argmax())}")
         if ("start" in columns) != ("stop" in columns):
             raise WindowsInvalid("start and stop must be given together")
@@ -106,8 +108,21 @@ class Windows:
                                 session=_optional(md, session, "session"), run=_optional(md, run, "run"), sfreq=sfreq)
 
 
+def _check_text(values: np.ndarray[Any, Any], name: str) -> None:
+    """`values` before NumPy turns a mixed list into text: 1 and "1" would be two people, and nan a person "nan"."""
+    if pd.isna(values).any():
+        raise WindowsInvalid(f"{name} has missing values, first at row {int(pd.isna(values).argmax())}")
+    text = np.array([isinstance(v, str) for v in values])
+    if text.any() and not text.all():
+        raise WindowsInvalid(f"{name} mixes text and numbers: {values[text][0]!r} at row {text.argmax()}, "
+                             f"{values[~text][0]!r} at row {text.argmin()}. Use one type, so that equal ids are equal")
+    empty = np.array([isinstance(v, str) and not v.strip() for v in values])
+    if empty.any():
+        raise WindowsInvalid(f"{name} has empty text, first at row {empty.argmax()}")
+
+
 def _whole(values: np.ndarray[Any, Any], name: str) -> np.ndarray[Any, np.dtype[np.int64]]:
-    if values.dtype.kind not in "iuf" or (values != np.floor(values)).any():
+    if values.dtype.kind not in "iuf" or not np.isfinite(values).all() or (values != np.floor(values)).any():
         raise WindowsInvalid(f"{name} must hold whole sample numbers")
     return values.astype(np.int64)
 

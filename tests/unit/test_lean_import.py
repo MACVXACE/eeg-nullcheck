@@ -51,12 +51,25 @@ def test_v2_commands_without_the_extra_name_the_install_command(argv, tmp_path):
     p = run(f"from eeg_nullcheck.cli import main\nmain({argv!r})", tmp_path)
     assert p.returncode != 0
     assert HINT in p.stderr and f"eeg-nullcheck {argv[0]}" in p.stderr
+    assert "Traceback" not in p.stderr
     assert list(tmp_path.iterdir()) == []
 
 
 def test_cli_help_works_without_the_extra(tmp_path):
     p = run("from eeg_nullcheck.cli import main\nmain(['--help'])", tmp_path)
     assert p.returncode == 0, p.stderr
+    assert HINT in " ".join(p.stdout.split()) and "check_split" in p.stdout  # says what needs the extra and what not
+
+
+def test_cli_version_works_without_the_extra(tmp_path):
+    import eeg_nullcheck as nc
+    p = run("from eeg_nullcheck.cli import main\nmain(['--version'])", tmp_path)
+    assert p.returncode == 0 and p.stdout.strip() == f"eeg-nullcheck {nc.__version__}", p.stderr
+
+
+def test_package_version_has_one_value():
+    import eeg_nullcheck as nc
+    assert tomllib.loads((REPO / "pyproject.toml").read_text())["project"]["version"] == nc.__version__
 
 
 def test_unknown_attribute_is_an_attribute_error():

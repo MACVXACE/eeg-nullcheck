@@ -168,9 +168,9 @@ Checked with scratch code after the registered run; exploratory, not pre-registe
   test recording covers only the first 152 s after its first window, each training recording 929 s, and the tree's first leaf covers
   0 to 542 s. So the registered position floor could not find anything within the test period. A tree fitted on the training trials
   of that period alone reaches 0.208, also not at least 0.02 above chance. V1 is scored wrong as registered.
-- **`arithmetic_zyma2019`: the position floor is 0.833 for each of the four test subjects.** Every recording has one label. Rest
-  recordings have 12 windows; arithmetic recordings have 36 in the test set. Any window after the length of a rest recording must be
-  arithmetic. So the length of a recording gives the label away. Seen for the first time in this run, no prediction was made, and
+- **`arithmetic_zyma2019`: the position floor is 0.833 for each of the four test subjects.** Every recording has one label. Mental
+  arithmetic recordings have 12 windows; rest recordings have 36 in the test set. Any window after the length of an arithmetic
+  recording must be rest. (Corrected 2026-12-24: this entry first had the two tasks swapped.) So the length of a recording gives the label away. Seen for the first time in this run, no prediction was made, and
   with four subjects there is no interval.
 - **`faced` and `mdd_mumtaz2016`: the interval is above chance, but the floor is less than 0.02 above it.** P3 and P4 count as right
   because of the registered margin, not because the floor equals chance.

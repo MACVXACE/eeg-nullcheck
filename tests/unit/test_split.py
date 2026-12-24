@@ -179,3 +179,26 @@ def test_numpy_values_survive_json():
     w = Windows.from_columns(y=np.zeros(2), subject=np.array([3, 3]), recording=np.array(["a", "b"]))
     r = check_split(w, {"train": [0], "test": [1]}, claim="cross-subject")
     assert json.loads(r.to_json())["findings"][0]["units"] == [3]
+
+
+def test_row_order_and_negative_positions_do_not_change_the_answer():
+    start = np.array([-300, -200, -50, 0, 90, 400])
+    shift = np.array([3, 0, 5, 1, 4, 2])
+    a = check_split(windows(start, start + 100), {"train": [0, 2, 4], "test": [1, 3, 5]}, claim="within-session")
+    b = check_split(windows(start[shift], (start + 100)[shift]),
+                    {"train": np.flatnonzero(np.isin(shift, [0, 2, 4])), "test": np.flatnonzero(shift % 2)},
+                    claim="within-session")
+    assert {i for i, _ in a.errors[0].rows} == {3}
+    assert {shift[i] for i, _ in b.errors[0].rows} == {3}
+
+
+def test_a_window_listed_twice_is_found_across_the_split():
+    r = check_split(windows([0, 0, 500], [100, 100, 600]), {"train": [0], "test": [1, 2]}, claim="within-session")
+    assert r.errors[0].rows == ((1, 0),)
+
+
+def test_the_displayed_object_is_the_printed_report():
+    """In a notebook the last expression is shown with repr()."""
+    r = check_split(windows([0, 50, 500], [100, 150, 600]), {"train": [0], "test": [1, 2]}, claim="within-session")
+    assert repr(r) == str(r) and "Finding(" not in repr(r)
+    assert repr(r.findings[0]) == str(r.findings[0])
