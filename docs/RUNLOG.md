@@ -1017,3 +1017,14 @@
 - The owner approved the release. On `f1cfb71`, CI run 51619221443 (four jobs) and the `publish.yml` dry run 51619220679 passed.
 - **Version `3.0.0.dev0` to `3.0.0`** in `pyproject.toml` and `src/eeg_nullcheck/__init__.py`. Older entries and committed result files
   keep the version they were produced with. Install metadata of `.venv` and `.venv-torch` refreshed; no other package changed.
+
+## 2026-12-24 — NC-V3-001: v3.0.0 released
+- **Release commit:** `c607636798e1e54831663b3a970cfc3ad0635897` (tag `v3.0.0`; `master` was fast-forwarded to it). This entry was added after the tag.
+- **GitHub release:** https://github.com/MACVXACE/eeg-nullcheck/releases/tag/v3.0.0
+- **PyPI:** https://pypi.org/project/eeg-nullcheck/3.0.0/, uploaded by `publish.yml` run 51622209159 (Trusted Publishing; tag and version check
+  passed).
+- **CI before the tag:** run 51620790194 on the branch and run 51621470874 on `master`, four jobs each, all passed.
+- **Live check:** `eeg-nullcheck==3.0.0` from PyPI in a fresh Python 3.12 environment outside the repository. The README quickstart prints
+  exactly what the README shows and loads none of `mne`, `moabb`, `matplotlib`, `pyriemann`, `torch`; all seven `v3.0.0` links in the
+  README return HTTP 200.
+- NC-V3-001 is closed.
