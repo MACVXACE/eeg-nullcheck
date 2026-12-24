@@ -1,7 +1,7 @@
 # V3 architecture: NullCheck as an evaluation-integrity library for EEG decoders
 
 **Status:** 2026-12-24, branch `v3-product-pivot`. Ticket `NC-V3-001` approved for M1–M5 with a stop at each gate (§7).
-M1, M2 and M3 are approved. M4 is in progress.
+M1 to M4 are approved. M5 is in progress: Stage A only, see `docs/V3_PREREG.md`.
 
 **Evidence labels**
 - *Read:* checked in this repo, or in the source of the installed package named.
@@ -246,17 +246,16 @@ Three things always run with it:
 - **Resolution.** A band drop below 0.01 is never called reliance, even if its interval excludes 0: a little of any band
   leaks into the others. Channel swaps leak nothing and have no such floor. The floor was locked at the end of M3 Stage 0,
   before any M4 or M5 result, and the raw drop and interval are always reported.
+- **Applicability test.** The swap unit is the recording. If labels are constant within it, as in resting-state diagnosis, a swap
+  cannot change anything. The answer is `not_checked`, never "no reliance".
 - **Evaluation-mode test.** All windows are predicted twice with different batching. If more than 1% of labels change
   (dropout, batch statistics), it raises.
 
 The taper (10% of the window at each end) and the limit were chosen on BNCI2014_001 subjects 1–3. The controls use subjects
-4–9 and Lee2019_MI. The taper keeps a little of each trial's own band, so band drops read
-slightly low.
+4–9 and Lee2019_MI. The taper keeps a little of each trial's own band, so band drops read slightly low.
 
 Evidence for high bands is thin: the 50–95 Hz positive control rests on Lee2019_MI alone, with a decoder at 0.528 balanced
 accuracy (`results/v3/stage0/Lee2019_MI.json`). On BNCI2014_001 that decoder had no usable signal.
-- **Applicability test.** The swap unit is the recording. If labels are constant within it, as in resting-state diagnosis, a swap
-  cannot change anything. The answer is `not_checked`, never "no reliance".
 
 ### 3.4 Reuse without breaking v2
 
@@ -304,6 +303,18 @@ For V1, `bcic2020_3` (split by `run`) is the only public default dataset whose c
 rests on that one dataset, and `docs/V3_PREREG.md` must say so. Stage A's primary proof is therefore the test-set size
 finding across all accessible datasets: how many test subjects each split has and what a subject-level comparison can resolve
 (owner decision, 2026-12-24).
+
+**What M4 found that `docs/V3_PREREG.md` must settle**
+- *Window length is no obstacle.* All eight public datasets have windows of 3 s or more
+  (`results/v3/openeegbench_windows.json`). `tuab`, `tuev`, `seed-v` and `seed-vig` are not public.
+- *Labels are, for some.* `check_reliance` does not apply to `arithmetic_zyma2019` and `mdd_mumtaz2016`, where every test
+  recording has one label. On `chbmit` it covers only 136 of 2140 test windows, from one subject.
+- *Test subjects.* `bcic2a` (3), `arithmetic_zyma2019` (4) and `chbmit` (2) have fewer than the 6 an interval needs. The other
+  five have 10 to 28.
+- *Shared cue order.* On `bcic2a` most subjects saw the same cues at the same times, so the position floor is above chance across
+  subjects (`BLOCKED.md`, 2026-12-24). It is known already, so it cannot be registered as a prediction.
+- *Stage B needs an owner decision.* It needs the signals in `dataset.zarr/`, which CLAUDE.md §9 forbids, plus pretrained weights
+  and a GPU. Without that, reliance can only be shown on local recordings.
 
 **Kill rule.** If V1, V2 and V3 all fail, publish that, ship M1–M2 as a small utility and stop promoting the rest.
 

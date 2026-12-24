@@ -1,0 +1,150 @@
+{
+  "arithmetic_zyma2019": {
+    "hf_id": "braindecode/arithmetic_zyma2019",
+    "revision": "8359206e7e1b3d1f068033348e291d6677be1920",
+    "public": true,
+    "split_by": "subject",
+    "window_seconds": [
+      5.0
+    ],
+    "windows": 1707,
+    "recordings": 72,
+    "subjects": 36,
+    "test_subjects": 4,
+    "test_windows": 192,
+    "test_windows_in_recordings_with_several_labels": 0,
+    "test_subjects_in_recordings_with_several_labels": 0
+  },
+  "bcic2a": {
+    "hf_id": "braindecode/bcic2a",
+    "revision": "3585206f74463e787688a0f4afd12605c9be700c",
+    "public": true,
+    "split_by": "subject",
+    "window_seconds": [
+      4.0
+    ],
+    "windows": 5184,
+    "recordings": 108,
+    "subjects": 9,
+    "test_subjects": 3,
+    "test_windows": 1728,
+    "test_windows_in_recordings_with_several_labels": 1728,
+    "test_subjects_in_recordings_with_several_labels": 3
+  },
+  "bcic2020_3": {
+    "hf_id": "braindecode/bcic2020-3",
+    "revision": "8e2addefed44280be79b0c29bb09cc4c723cf18d",
+    "public": true,
+    "split_by": "run",
+    "window_seconds": [
+      3.0
+    ],
+    "windows": 6000,
+    "recordings": 45,
+    "subjects": 15,
+    "test_subjects": 15,
+    "test_windows": 750,
+    "test_windows_in_recordings_with_several_labels": 750,
+    "test_subjects_in_recordings_with_several_labels": 15
+  },
+  "physionet": {
+    "hf_id": "braindecode/physionet",
+    "revision": "3c9cf8b242ca49550a43028bde3c6db3f1353b51",
+    "public": true,
+    "split_by": "subject",
+    "window_seconds": [
+      3.0
+    ],
+    "windows": 9688,
+    "recordings": 654,
+    "subjects": 109,
+    "test_subjects": 20,
+    "test_windows": 1767,
+    "test_windows_in_recordings_with_several_labels": 1767,
+    "test_subjects_in_recordings_with_several_labels": 20
+  },
+  "chbmit": {
+    "hf_id": "braindecode/chbmit",
+    "revision": "3c7fc5537fb22686b2aafa8eb1a30d292c4464ab",
+    "public": true,
+    "split_by": "subject",
+    "window_seconds": [
+      10.0
+    ],
+    "windows": 37046,
+    "recordings": 683,
+    "subjects": 24,
+    "test_subjects": 2,
+    "test_windows": 2140,
+    "test_windows_in_recordings_with_several_labels": 136,
+    "test_subjects_in_recordings_with_several_labels": 1
+  },
+  "faced": {
+    "hf_id": "braindecode/faced",
+    "revision": "18c73355fc71c055e92828384da85bb49bc6e3c0",
+    "public": true,
+    "split_by": "subject",
+    "window_seconds": [
+      10.0
+    ],
+    "windows": 19217,
+    "recordings": 123,
+    "subjects": 123,
+    "test_subjects": 23,
+    "test_windows": 3588,
+    "test_windows_in_recordings_with_several_labels": 3588,
+    "test_subjects_in_recordings_with_several_labels": 23
+  },
+  "isruc_sleep": {
+    "hf_id": "braindecode/isruc-sleep",
+    "revision": "beda68130bc3a84c8e6abf11c527d7c5ff941616",
+    "public": true,
+    "split_by": "subject",
+    "window_seconds": [
+      30.0
+    ],
+    "windows": 86086,
+    "recordings": 96,
+    "subjects": 90,
+    "test_subjects": 10,
+    "test_windows": 8803,
+    "test_windows_in_recordings_with_several_labels": 8803,
+    "test_subjects_in_recordings_with_several_labels": 10
+  },
+  "mdd_mumtaz2016": {
+    "hf_id": "braindecode/mdd_mumtaz2016",
+    "revision": "53cd9de1af5f09209d8a0f4fe20aa325c6a5fedb",
+    "public": true,
+    "split_by": "subject",
+    "window_seconds": [
+      5.0
+    ],
+    "windows": 14743,
+    "recordings": 181,
+    "subjects": 64,
+    "test_subjects": 28,
+    "test_windows": 6443,
+    "test_windows_in_recordings_with_several_labels": 0,
+    "test_subjects_in_recordings_with_several_labels": 0
+  },
+  "seed_v": {
+    "hf_id": "braindecode/seed-v",
+    "revision": "b3498f4b045ade3093ecc646e2162057309479d3",
+    "public": false
+  },
+  "seed_vig": {
+    "hf_id": "braindecode/seed-vig",
+    "revision": "896f1ad81375dc1aaf53f6e73d9d0c829be7bb40",
+    "public": false
+  },
+  "tuab": {
+    "hf_id": "braindecode/tuab",
+    "revision": "7afcc5a00b50cac0f7e6e7f36928f7ccd8b91744",
+    "public": false
+  },
+  "tuev": {
+    "hf_id": "braindecode/tuev",
+    "revision": "a16d2dcaf354a4c1fa1d31e1e591294802939868",
+    "public": false
+  }
+}

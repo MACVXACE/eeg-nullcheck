@@ -122,3 +122,16 @@ index 3dccec5..3ca0af6 100644
 ```
 
 - **Resolved 2026-12-24.** The owner applied and committed the diff in `79fc431`.
+
+## 2026-12-24 — NC-V3-001 M4: surprising result, position floor above chance on BNCI2014_001 (cleared; not blocking)
+
+- **What.** In `examples/braindecode_audit.py` the position floor (F2) is well above 0.25 on four-class motor imagery with a
+  cross-subject split. CLAUDE.md §6 presumes a NullCheck bug.
+- **Check (scratch, labels and trial times only).** Not a bug. Trials start at the same samples in every subject, and the cue
+  order is shared: in session `1test` eight of nine subjects (all but 4) have identical cue order in all six runs; in `0train`
+  subjects 2, 3, 5, 7 and 8 share one order, and 6 and 9 another. The `events.tsv` files of `braindecode/bcic2a` on the Hub, at
+  the revision OpenEEGBench pins, agree on every trial. The EEG of the subjects compared (1, 2, 3) is not duplicated.
+- **Meaning.** Holding out subjects does not hold out the cue order here, so trial time predicts some labels of a new subject. It
+  does not show that any EEG model uses this; a single-window model is not given the trial time.
+- **For M5.** This was seen before `docs/V3_PREREG.md` exists. If M5 reports it, the pre-registration must list it as already
+  known, not as a prediction, and the numbers must come from a committed script.

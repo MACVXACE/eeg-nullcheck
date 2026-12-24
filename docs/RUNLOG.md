@@ -934,3 +934,20 @@
 - **Size:** the v3 modules now total about 850 lines, above the blueprint's target of about 700.
 - **Approved by the owner 2026-12-24.** The 0.01 floor and the short-window refusal stay; the code is not shrunk to 700 lines. The
   three caveats are in the module docstring, `docs/LIMITATIONS.md` R1-R4 and the blueprint.
+
+## 2026-12-24 — NC-V3-001 M4: PyTorch examples (approved by the owner 2026-12-24)
+- **Added:** `examples/braindecode_audit.py`, `examples/openeegbench_audit.py`, `tests_torch/test_examples_torch.py`,
+  `scripts/v3_oeb_windows.py`. No change in `src/`.
+- **New dependency, `.venv-torch` only:** `open-eeg-bench==0.6.0` and what it requires (34 packages; torch and braindecode
+  versions unchanged), to run OpenEEGBench's own code. `.venv`, `pyproject.toml` and the package are unaffected.
+- **OpenEEGBench path:** its own `Experiment.run()` with its bcic2a split. A `Training` subclass keeps the learner, because `run()`
+  returns only the score. A test asserts that the audited predictions reproduce the score `run()` returned. The windows come from
+  local MOABB recordings (4 s at 250 Hz). Loading the Hub's `dataset.zarr/` is not allowed here and was not tested.
+- **Bug found by the tests and fixed:** the first version of the loader cut windows 2 s too late (it added the cue offset, but
+  MOABB's annotations already start at the cue).
+- **Windows of the public OpenEEGBench datasets:** `results/v3/openeegbench_windows.json`. All eight have windows of 3 s or more.
+- **Surprising result, cleared:** shared cue order in BNCI2014_001 (`BLOCKED.md`, 2026-12-24).
+- **Tests:** 479 tests in seven groups, one after another, all pass (376, 5, 25, 49, 11, 6, 7); `tests_torch`: 6 passed in 337.54 s.
+  The first gate run was stopped by the system for low memory after group 5; groups 6 and 7 ran afterwards, and group 1 was
+  repeated. `ruff check`, `mypy --strict src/`, clean install and pin diff pass.
+- The examples print their results; they store none, so no score is quoted here.
