@@ -5,6 +5,8 @@ name: publish
 # repository eeg-nullcheck, workflow publish.yml, environment pypi.
 # A published GitHub release builds and uploads. A manual run (workflow_dispatch) only builds and checks the
 # distributions (a dry run); it never uploads.
+# The build stops if the versions in pyproject.toml, __init__.py, the wheel and the sdist differ or, for a release, if
+# the tag is not v<version>. The publish job needs the build job, so nothing is uploaded then.
 
 on:
   release:
@@ -18,10 +20,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install pinned build tools
@@ -40,7 +42,31 @@ jobs:
           fi
           python -m zipfile -l dist/*.whl > wheel.txt
           grep -Eq 'dist-info/licenses/LICENSE' wheel.txt || { echo "LICENSE missing from the wheel"; exit 1; }
-      - uses: actions/upload-artifact@v4
+      - name: Check that all versions agree, and match the tag of a release
+        run: |
+          python - <<'EOF'
+          import ast, email, glob, os, sys, tarfile, tomllib, zipfile
+
+          [wheel], [sdist] = glob.glob("dist/*.whl"), glob.glob("dist/*.tar.gz")
+          with zipfile.ZipFile(wheel) as z:
+              [name] = [n for n in z.namelist() if n.endswith(".dist-info/METADATA")]
+              wheel_version = email.message_from_bytes(z.read(name))["Version"]
+          with tarfile.open(sdist) as t:
+              [name] = [n for n in t.getnames() if n.count("/") == 1 and n.endswith("/PKG-INFO")]
+              sdist_version = email.message_from_bytes(t.extractfile(name).read())["Version"]
+          with open("pyproject.toml", "rb") as f:
+              version = tomllib.load(f)["project"]["version"]
+          [init_version] = [ast.literal_eval(node.value) for node in ast.parse(open("src/eeg_nullcheck/__init__.py").read()).body
+                            if isinstance(node, ast.Assign) and node.targets[0].id == "__version__"]
+          found = {"pyproject.toml": version, "__init__.py": init_version, "wheel": wheel_version, "sdist": sdist_version}
+          event, ref = os.environ["GITHUB_EVENT_NAME"], os.environ["GITHUB_REF_NAME"]
+          print(f"event {event}, ref {ref}, versions {found}")
+          if set(found.values()) != {version}:
+              sys.exit("::error::the versions differ")
+          if event == "release" and ref != f"v{version}":
+              sys.exit(f"::error::the release tag is {ref}, but the package is version {version}")
+          EOF
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/
@@ -56,7 +82,7 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist/

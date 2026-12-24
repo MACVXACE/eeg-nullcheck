@@ -1004,3 +1004,11 @@
   re-render of `results/demo/bnci2014_001/ts-lr/nullcheck-report.json` into a temporary folder. The same steps pass locally in a fresh
   environment. No new Python dependency.
 - **Actions in `ci.yml`:** `actions/checkout` v4 to v7 and `actions/setup-python` v5 to v7 (both Node.js 24). `publish.yml` is unchanged.
+
+## 2026-12-24 — NC-V3-001 M5: `publish.yml` hardened, no release
+- CI run 51604173952 on `c871da3`: all four jobs passed.
+- **Version check in the build job:** `pyproject.toml`, `__init__.py`, wheel and sdist must have the same version and, for a release, the
+  tag must be `v<version>`. The publish job needs the build job, so a mismatch stops the upload. Tested locally on real builds: 2 matching
+  cases pass; 6 mismatches (version not bumped, tag without `v`, wrong tag, one file not bumped (release and dry run), stale wheel) fail.
+- **Actions on Node.js 24:** `checkout` v7, `setup-python` v7, `upload-artifact` v4 to v7, `download-artifact` v4 to v8. The download step
+  only runs in a real release, so a dry run does not exercise it.
