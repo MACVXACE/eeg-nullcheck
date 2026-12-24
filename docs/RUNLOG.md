@@ -1012,3 +1012,8 @@
   cases pass; 6 mismatches (version not bumped, tag without `v`, wrong tag, one file not bumped (release and dry run), stale wheel) fail.
 - **Actions on Node.js 24:** `checkout` v7, `setup-python` v7, `upload-artifact` v4 to v7, `download-artifact` v4 to v8. The download step
   only runs in a real release, so a dry run does not exercise it.
+
+## 2026-12-24 — NC-V3-001 M5: version 3.0.0
+- The owner approved the release. On `f1cfb71`, CI run 51619221443 (four jobs) and the `publish.yml` dry run 51619220679 passed.
+- **Version `3.0.0.dev0` to `3.0.0`** in `pyproject.toml` and `src/eeg_nullcheck/__init__.py`. Older entries and committed result files
+  keep the version they were produced with. Install metadata of `.venv` and `.venv-torch` refreshed; no other package changed.

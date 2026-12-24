@@ -8,7 +8,7 @@ from importlib import import_module
 from importlib.util import find_spec
 from typing import TYPE_CHECKING, Any
 
-__version__ = "3.0.0.dev0"
+__version__ = "3.0.0"
 
 if TYPE_CHECKING:
     from eeg_nullcheck.api import (
