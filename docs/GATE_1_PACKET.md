@@ -154,14 +154,14 @@
 =============================== warnings summary ===============================
 tests/realdata/test_container_real.py: 18 warnings
 tests/realdata/test_determinism_build.py: 18 warnings
-  /Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  <repo>/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
     montage = make_standard_montage("standard_1005")
 
 tests/realdata/test_container_real.py::test_lee_s1
 tests/realdata/test_container_real.py::test_lee_s1
 tests/realdata/test_container_real.py::test_lee_s1
 tests/realdata/test_container_real.py::test_lee_s1
-  /Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/Lee2019.py:168: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  <repo>/.venv/lib/python3.15/site-packages/moabb/datasets/Lee2019.py:168: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
     montage = make_standard_montage("standard_1005")
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html

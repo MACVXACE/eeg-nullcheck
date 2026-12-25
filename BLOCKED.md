@@ -54,7 +54,7 @@
 
 ## 2026-12-21 — NC-V2-001 census stopped: Rule 6 classical consistency failure (bnci2014_001/ts-lr)
 
-- **First differing path:** `provenance.manifest` (exact): census `'/Users/macvxace/eeg-nullcheck/data/MANIFEST.sha256'`, v1.0 `'data/MANIFEST.sha256'`.
+- **First differing path:** `provenance.manifest` (exact): census `'<repo>/data/MANIFEST.sha256'`, v1.0 `'data/MANIFEST.sha256'`.
 - 1 difference(s) in 3049 compared values; the first 50 are in `units/bnci2014_001/ts-lr/unit.json`.
 - Census report SHA-256 `ff214d214b08f3012081e9ad290f80d87619bc12e80e54b179b1dd6117a75537`; v1.0 `results/demo/bnci2014_001/ts-lr/nullcheck-report.json` SHA-256 `1a91e1fa4d3be129f0961a8e99bd33ac1403f40d110094adbeaaa9c539257753`.
 - Presumed NullCheck bug (packet §6 rule 6). No tolerance is widened. The census stopped; this unit has no done.json.

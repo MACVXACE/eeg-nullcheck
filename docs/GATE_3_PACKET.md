@@ -87,7 +87,7 @@ the demo JSONs:
    `record_fits`) is still pending.
 5. sklearn 1.10 warns that `LogisticRegression(C=...)` is removed in 1.14. The locked default estimators use
    `C=1.0`, so `requirements.lock.txt` must keep sklearn < 1.14 (pinned at 1.10.0).
-6. Committed reports and `provenance.json` files contain the local path `/Users/macvxace/data/ds004504` (D-A header
+6. Committed reports and `provenance.json` files contain the local path `<data>/ds004504` (D-A header
    and argv). That matters only if the repo is made public.
 
 ## Command output

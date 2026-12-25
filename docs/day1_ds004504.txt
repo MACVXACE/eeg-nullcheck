@@ -15,10 +15,10 @@ Overall ━━━━━━━━━━━━━━━━━━━━━━━━
 /opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/contextlib.py:116: RuntimeWarning: Did not find any events.tsv associated with sub-001_task-eyesclosed.
 
 The search strings were:
-/Users/macvxace/data/ds004504/sub-001/sub-001*events.tsv
-/Users/macvxace/data/ds004504/sub-001/eeg/sub-001*events.tsv
-/Users/macvxace/data/ds004504/sub-001/ses-*/sub-001_ses-**events.tsv
-/Users/macvxace/data/ds004504/sub-001/ses-*/eeg/sub-001_ses-**events.tsv
+<data>/ds004504/sub-001/sub-001*events.tsv
+<data>/ds004504/sub-001/eeg/sub-001*events.tsv
+<data>/ds004504/sub-001/ses-*/sub-001_ses-**events.tsv
+<data>/ds004504/sub-001/ses-*/eeg/sub-001_ses-**events.tsv
   return func(*args, **kwds)
 /opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/contextlib.py:116: RuntimeWarning: Unable to map the following column(s) to MNE:
 Gender: F
@@ -29,7 +29,7 @@ MMSE: 16
 snapshot id: ds004504:1.0.9   files: 359   total: 5.78 GB   (raw ≈ 2.83 GB, derivatives ≈ 2.95 GB)
 task names in *_eeg.set files: ['eyesclosed']
 
-$ openneuro-py download --dataset ds004504 --tag 1.0.9 --target-dir /Users/macvxace/data/ds004504 --include participants.tsv --include dataset_description.json --include participants.json --include sub-001
+$ openneuro-py download --dataset ds004504 --tag 1.0.9 --target-dir <data>/ds004504 --include participants.tsv --include dataset_description.json --include participants.json --include sub-001
 
 participants.tsv columns: ['participant_id', 'Gender', 'Age', 'Group', 'MMSE']
   participant_id Gender  Age Group  MMSE

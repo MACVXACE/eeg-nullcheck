@@ -122,18 +122,18 @@
 tests/realdata/test_audit_real.py: 18 warnings
 tests/realdata/test_determinism_build.py: 18 warnings
 tests/realdata/test_engine_equivalence.py: 160 warnings
-  /Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  <repo>/.venv/lib/python3.15/site-packages/moabb/datasets/bnci/base.py:456: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
     montage = make_standard_montage("standard_1005")
 
 tests/realdata/test_container_real.py::test_lee_s1
 tests/realdata/test_container_real.py::test_lee_s1
 tests/realdata/test_container_real.py::test_lee_s1
 tests/realdata/test_container_real.py::test_lee_s1
-  /Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/moabb/datasets/Lee2019.py:168: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
+  <repo>/.venv/lib/python3.15/site-packages/moabb/datasets/Lee2019.py:168: FutureWarning: Montage name 'standard_1005' is deprecated and will be removed in MNE 1.14. Use 'colin27_1005' instead.
     montage = make_standard_montage("standard_1005")
 
 tests/realdata/test_engine_equivalence.py: 36 warnings
-  /Users/macvxace/eeg-nullcheck/.venv/lib/python3.15/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  <repo>/.venv/lib/python3.15/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
     warnings.warn(depr_msg, FutureWarning)
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
