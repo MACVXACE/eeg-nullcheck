@@ -1,0 +1,1159 @@
+{
+ "source": "results/census/census.json @ v3.0.0 (commit b8fccbd)",
+ "source_sha256": "35e3b6f54bd2de986102729b862f49a1e7f05c6111f08bdb6f3561a5b5a4ccc5",
+ "schema": "nullcheck-census/1",
+ "ticket": "NC-V2-001",
+ "n_units": 36,
+ "n_rows": 24,
+ "rows": [
+  {
+   "unit": "ds004504/ts-lr",
+   "tag": "D-A",
+   "dataset": "ds004504",
+   "model": "ts-lr",
+   "kind": "classical",
+   "claim": "cross-subject",
+   "n_subjects": 65,
+   "n_epochs": 26888,
+   "status": "AUDITED",
+   "skip_reason": null,
+   "chance": 0.5,
+   "headline": 0.9005240052852528,
+   "headline_ci": [
+    0.880142093495965,
+    0.9194133082608229
+   ],
+   "honest": 0.7268003238507525,
+   "honest_ci": [
+    0.660008655643371,
+    0.7885649392788
+   ],
+   "honest_split": "cross-subject (5 folds)",
+   "tax_pp": 17.372368143450025,
+   "tax_ci": [
+    12.439117016916736,
+    22.687521973000926
+   ],
+   "tax_state": "RED",
+   "p3_lookup": 0.9948841969278999,
+   "p3_subject_id": 0.9899583457304374,
+   "p3_subject_id_chance": 0.015384615384615385,
+   "p3_state": "RED",
+   "probes": {
+    "P1": "RED",
+    "P2": "RED",
+    "P3": "RED",
+    "P4": "SKIPPED",
+    "P5": "SKIPPED",
+    "P6": "GREEN"
+   },
+   "p7": "N/A",
+   "esfr": null,
+   "esfr_ci": null,
+   "esfr_pooled": null,
+   "esfr_pooled_ci": null,
+   "summary_state": "RED"
+  },
+  {
+   "unit": "ds004504/psd-lr",
+   "tag": "D-A",
+   "dataset": "ds004504",
+   "model": "psd-lr",
+   "kind": "classical",
+   "claim": "cross-subject",
+   "n_subjects": 65,
+   "n_epochs": 26888,
+   "status": "AUDITED",
+   "skip_reason": null,
+   "chance": 0.5,
+   "headline": 0.8326259365775015,
+   "headline_ci": [
+    0.8006929091999228,
+    0.8629450139265253
+   ],
+   "honest": 0.7110573867247798,
+   "honest_ci": [
+    0.6584675676487031,
+    0.7624018890357956
+   ],
+   "honest_split": "cross-subject (5 folds)",
+   "tax_pp": 12.156854985272169,
+   "tax_ci": [
+    9.623876737142293,
+    14.77919640279152
+   ],
+   "tax_state": "RED",
+   "p3_lookup": 0.9336271244112058,
+   "p3_subject_id": 0.8315605474561143,
+   "p3_subject_id_chance": 0.015384615384615385,
+   "p3_state": "RED",
+   "probes": {
+    "P1": "RED",
+    "P2": "RED",
+    "P3": "RED",
+    "P4": "SKIPPED",
+    "P5": "SKIPPED",
+    "P6": "GREEN"
+   },
+   "p7": "N/A",
+   "esfr": null,
+   "esfr_ci": null,
+   "esfr_pooled": null,
+   "esfr_pooled_ci": null,
+   "summary_state": "RED"
+  },
+  {
+   "unit": "ds004504/fm_cbramod-pretrained@f97752d78686",
+   "tag": "D-A",
+   "dataset": "ds004504",
+   "model": "braindecode/cbramod-pretrained",
+   "kind": "fm",
+   "claim": "cross-subject",
+   "n_subjects": 65,
+   "n_epochs": 26888,
+   "status": "AUDITED",
+   "skip_reason": null,
+   "chance": 0.5,
+   "headline": 0.7175093018253836,
+   "headline_ci": [
+    0.6599997387252297,
+    0.7704282396703973
+   ],
+   "honest": 0.623714299923189,
+   "honest_ci": [
+    0.5502651367985318,
+    0.6936555846319569
+   ],
+   "honest_split": "cross-subject (5 folds)",
+   "tax_pp": 9.379500190219458,
+   "tax_ci": [
+    5.254861347852908,
+    14.34310711510366
+   ],
+   "tax_state": "AMBER",
+   "p3_lookup": 0.8331210718967064,
+   "p3_subject_id": 0.6128756322523059,
+   "p3_subject_id_chance": 0.015384615384615385,
+   "p3_state": "RED",
+   "probes": {
+    "P1": "RED",
+    "P2": "AMBER",
+    "P3": "RED",
+    "P4": "SKIPPED",
+    "P5": "SKIPPED",
+    "P6": "GREEN"
+   },
+   "p7": "GREEN",
+   "esfr": 0.7320615487291151,
+   "esfr_ci": [
+    0.680769239818068,
+    0.7877344504400587
+   ],
+   "esfr_pooled": null,
+   "esfr_pooled_ci": null,
+   "summary_state": "RED"
+  },
+  {
+   "unit": "ds004504/fm_eegpt-pretrained@219dd7b2d1e2",
+   "tag": "D-A",
+   "dataset": "ds004504",
+   "model": "braindecode/eegpt-pretrained",
+   "kind": "fm",
+   "claim": "cross-subject",
+   "n_subjects": 65,
+   "n_epochs": 26888,
+   "status": "AUDITED",
+   "skip_reason": null,
+   "chance": 0.5,
+   "headline": 0.7979717766283362,
+   "headline_ci": [
+    0.7491511963113145,
+    0.8415701180278938
+   ],
+   "honest": 0.6880079419861447,
+   "honest_ci": [
+    0.6160222894690552,
+    0.7561770102092427
+   ],
+   "honest_split": "cross-subject (5 folds)",
+   "tax_pp": 10.99638346421915,
+   "tax_ci": [
+    6.673395505714545,
+    15.990545781523984
+   ],
+   "tax_state": "RED",
+   "p3_lookup": 0.8990155752283817,
+   "p3_subject_id": 0.7438262421898244,
+   "p3_subject_id_chance": 0.015384615384615385,
+   "p3_state": "RED",
+   "probes": {
+    "P1": "RED",
+    "P2": "RED",
+    "P3": "RED",
+    "P4": "SKIPPED",
+    "P5": "SKIPPED",
+    "P6": "GREEN"
+   },
+   "p7": "GREEN",
+   "esfr": 0.8925056451448947,
+   "esfr_ci": [
+    0.8520938140442432,
+    0.9354772743898202
+   ],
+   "esfr_pooled": null,
+   "esfr_pooled_ci": null,
+   "summary_state": "RED"
+  },
+  {
+   "unit": "ds004504/fm_labram-pretrained@c644177b77f7",
+   "tag": "D-A",
+   "dataset": "ds004504",
+   "model": "braindecode/labram-pretrained",
+   "kind": "fm",
+   "claim": "cross-subject",
+   "n_subjects": 65,
+   "n_epochs": 26888,
+   "status": "AUDITED",
+   "skip_reason": null,
+   "chance": 0.5,
+   "headline": 0.6966928598998181,
+   "headline_ci": [
+    0.654668143512115,
+    0.7381097642505685
+   ],
+   "honest": 0.5986291364250759,
+   "honest_ci": [
+    0.5472997213074948,
+    0.649590047365714
+   ],
+   "honest_split": "cross-subject (5 folds)",
+   "tax_pp": 9.806372347474223,
+   "tax_ci": [
+    7.613368086178601,
+    12.361953824455115
+   ],
+   "tax_state": "AMBER",
+   "p3_lookup": 0.776294224462178,
+   "p3_subject_id": 0.5014876524843797,
+   "p3_subject_id_chance": 0.015384615384615385,
+   "p3_state": "RED",
+   "probes": {
+    "P1": "RED",
+    "P2": "AMBER",
+    "P3": "RED",
+    "P4": "SKIPPED",
+    "P5": "SKIPPED",
+    "P6": "GREEN"
+   },
+   "p7": "AMBER",
+   "esfr": 0.5955860960834857,
+   "esfr_ci": [
+    0.5484449135081674,
+    0.6468156631297143
+   ],
+   "esfr_pooled": null,
+   "esfr_pooled_ci": null,
+   "summary_state": "RED"
+  },
+  {
+   "unit": "ds004504/fm_STEEGFormer-base@150c4156e07b",
+   "tag": "D-A",
+   "dataset": "ds004504",
+   "model": "braindecode/STEEGFormer-base",
+   "kind": "fm",
+   "claim": "cross-subject",
+   "n_subjects": 65,
+   "n_epochs": 26888,
+   "status": "AUDITED",
+   "skip_reason": null,
+   "chance": 0.5,
+   "headline": 0.748064681045133,
+   "headline_ci": [
+    0.6953218063423627,
+    0.7951990421287835
+   ],
+   "honest": 0.6449117387951542,
+   "honest_ci": [
+    0.5799917636301604,
+    0.7045302510558565
+   ],
+   "honest_split": "cross-subject (5 folds)",
+   "tax_pp": 10.315294224997885,
+   "tax_ci": [
+    6.872548910151963,
+    14.550080565347487
+   ],
+   "tax_state": "RED",
+   "p3_lookup": 0.8622207655545369,
+   "p3_subject_id": 0.6973371020529604,
+   "p3_subject_id_chance": 0.015384615384615385,
+   "p3_state": "RED",
+   "probes": {
+    "P1": "RED",
+    "P2": "RED",
+    "P3": "RED",
+    "P4": "SKIPPED",
+    "P5": "SKIPPED",
+    "P6": "GREEN"
+   },
+   "p7": "AMBER",
+   "esfr": 0.8355459403679211,
+   "esfr_ci": [
+    0.7973321727359939,
+    0.8775942635476326
+   ],
+   "esfr_pooled": null,
+   "esfr_pooled_ci": null,
+   "summary_state": "RED"
+  },
+  {
+   "unit": "ds004504/fm_signal-jepa@d7ce10fd888f",
+   "tag": "D-A",
+   "dataset": "ds004504",
+   "model": "braindecode/signal-jepa",
+   "kind": "fm",
+   "claim": "cross-subject",
+   "n_subjects": 65,
+   "n_epochs": 26888,
+   "status": "AUDITED",
+   "skip_reason": null,
+   "chance": 0.5,
+   "headline": 0.5327453248467151,
+   "headline_ci": [
+    0.4675029617127163,
+    0.5984522866451965
+   ],
+   "honest": 0.4917448057498151,
+   "honest_ci": [
+    0.4304682661670492,
+    0.5524085607664504
+   ],
+   "honest_split": "cross-subject (5 folds)",
+   "tax_pp": 4.10005190969,
+   "tax_ci": [
+    1.298355689995497,
+    6.960914120849745
+   ],
+   "tax_state": "AMBER",
+   "p3_lookup": 0.5608008426798007,
+   "p3_subject_id": 0.12336358226718239,
+   "p3_subject_id_chance": 0.015384615384615385,
+   "p3_state": "N/A",
+   "probes": {
+    "P1": "RED",
+    "P2": "AMBER",
+    "P3": "N/A",
+    "P4": "SKIPPED",
+    "P5": "SKIPPED",
+    "P6": "N/A"
+   },
+   "p7": "GREEN",
+   "esfr": 0.13229864130949132,
+   "esfr_ci": [
+    0.07937575048748205,
+    0.1937481956916368
+   ],
+   "esfr_pooled": null,
+   "esfr_pooled_ci": null,
+   "summary_state": "RED"
+  },
+  {
+   "unit": "ds004504/fm_mirepnet-pretrained@34af751b8acb",
+   "tag": "D-A",
+   "dataset": "ds004504",
+   "model": "braindecode/mirepnet-pretrained",
+   "kind": "skipped",
+   "claim": null,
+   "n_subjects": null,
+   "n_epochs": null,
+   "status": "SKIPPED (channel map)",
+   "skip_reason": "30 of 45 template channels are not in the recording: F5 F1 F2 F6 FT7 FC5 FC3 FC1 FCz FC2 FC4 FC6 FT8 C5 C1 C2 C6 TP7 CP5 CP3 CP1 CPz CP2 CP4 CP6 TP8 P5 P1 P2 P6",
+   "chance": null,
+   "headline": null,
+   "headline_ci": null,
+   "honest": null,
+   "honest_ci": null,
+   "honest_split": null,
+   "tax_pp": null,
+   "tax_ci": null,
+   "tax_state": null,
+   "p3_lookup": null,
+   "p3_subject_id": null,
+   "p3_subject_id_chance": null,
+   "p3_state": null,
+   "probes": {},
+   "p7": "GREEN",
+   "esfr": null,
+   "esfr_ci": null,
+   "esfr_pooled": null,
+   "esfr_pooled_ci": null,
+   "summary_state": "SKIPPED (channel map)"
+  },
+  {
+   "unit": "bnci2014_001/ts-lr",
+   "tag": "D-B",
+   "dataset": "BNCI2014_001",
+   "model": "ts-lr",
+   "kind": "classical",
+   "claim": "cross-session",
+   "n_subjects": 9,
+   "n_epochs": 2592,
+   "status": "AUDITED",
+   "skip_reason": null,
+   "chance": 0.5,
+   "headline": 0.6909722222222222,
+   "headline_ci": [
+    0.5763888888888888,
+    0.9375
+   ],
+   "honest": 0.6944444444444444,
+   "honest_ci": [
+    0.5486111111111112,
+    0.9166666666666667
+   ],
+   "honest_split": "cross-session (9 folds)",
+   "tax_pp": -0.347222222222221,
+   "tax_ci": [
+    -1.736111111111116,
+    6.944444444444442
+   ],
+   "tax_state": "GREEN",
+   "p3_lookup": null,
+   "p3_subject_id": null,
+   "p3_subject_id_chance": null,
+   "p3_state": "N/A",
+   "probes": {
+    "P1": "RED",
+    "P2": "GREEN",
+    "P3": "N/A",
+    "P4": "GREEN",
+    "P5": "GREEN",
+    "P6": "AMBER"
+   },
+   "p7": "N/A",
+   "esfr": null,
+   "esfr_ci": null,
+   "esfr_pooled": null,
+   "esfr_pooled_ci": null,
+   "summary_state": "RED"
+  },
+  {
+   "unit": "bnci2014_001/psd-lr",
+   "tag": "D-B",
+   "dataset": "BNCI2014_001",
+   "model": "psd-lr",
+   "kind": "classical",
+   "claim": "cross-session",
+   "n_subjects": 9,
+   "n_epochs": 2592,
+   "status": "AUDITED",
+   "skip_reason": null,
+   "chance": 0.5,
+   "headline": 0.5902777777777778,
+   "headline_ci": [
+    0.5416666666666667,
+    0.78125
+   ],
+   "honest": 0.5555555555555556,
+   "honest_ci": [
+    0.5,
+    0.8194444444444444
+   ],
+   "honest_split": "cross-session (9 folds)",
+   "tax_pp": 3.472222222222221,
+   "tax_ci": [
+    -3.819444444444442,
+    8.680555555555546
+   ],
+   "tax_state": "GREEN",
+   "p3_lookup": null,
+   "p3_subject_id": null,
+   "p3_subject_id_chance": null,
+   "p3_state": "N/A",
+   "probes": {
+    "P1": "RED",
+    "P2": "GREEN",
+    "P3": "N/A",
+    "P4": "GREEN",
+    "P5": "GREEN",
+    "P6": "AMBER"
+   },
+   "p7": "N/A",
+   "esfr": null,
+   "esfr_ci": null,
+   "esfr_pooled": null,
+   "esfr_pooled_ci": null,
+   "summary_state": "RED"
+  },
+  {
+   "unit": "bnci2014_001/fm_cbramod-pretrained@f97752d78686",
+   "tag": "D-B",
+   "dataset": "BNCI2014_001",
+   "model": "braindecode/cbramod-pretrained",
+   "kind": "fm",
+   "claim": "cross-session",
+   "n_subjects": 9,
+   "n_epochs": 2592,
+   "status": "AUDITED",
+   "skip_reason": null,
+   "chance": 0.5,
+   "headline": 0.5069444444444444,
+   "headline_ci": [
+    0.46875,
+    0.5555555555555556
+   ],
+   "honest": 0.5,
+   "honest_ci": [
+    0.4861111111111111,
+    0.5347222222222222
+   ],
+   "honest_split": "cross-session (9 folds)",
+   "tax_pp": 0.694444444444442,
+   "tax_ci": [
+    -2.4305555555555527,
+    2.083333333333337
+   ],
+   "tax_state": "GREEN",
+   "p3_lookup": null,
+   "p3_subject_id": null,
+   "p3_subject_id_chance": null,
+   "p3_state": "N/A",
+   "probes": {
+    "P1": "RED",
+    "P2": "GREEN",
+    "P3": "N/A",
+    "P4": "GREEN",
+    "P5": "N/A",
+    "P6": "N/A"
+   },
+   "p7": "GREEN",
+   "esfr": null,
+   "esfr_ci": null,
+   "esfr_pooled": 0.8742374472078838,
+   "esfr_pooled_ci": [
+    0.839868689878267,
+    0.9085795311417594
+   ],
+   "summary_state": "RED"
+  },
+  {
+   "unit": "bnci2014_001/fm_eegpt-pretrained@219dd7b2d1e2",
+   "tag": "D-B",
+   "dataset": "BNCI2014_001",
+   "model": "braindecode/eegpt-pretrained",
+   "kind": "fm",
+   "claim": "cross-session",
+   "n_subjects": 9,
+   "n_epochs": 2592,
+   "status": "AUDITED",
+   "skip_reason": null,
+   "chance": 0.5,
+   "headline": 0.5,
+   "headline_ci": [
+    0.4826388888888889,
+    0.5590277777777778
+   ],
+   "honest": 0.5138888888888888,
+   "honest_ci": [
+    0.4930555555555556,
+    0.5416666666666666
+   ],
+   "honest_split": "cross-session (9 folds)",
+   "tax_pp": -1.388888888888884,
+   "tax_ci": [
+    -3.1249999999999947,
+    3.472222222222221
+   ],
+   "tax_state": "GREEN",
+   "p3_lookup": null,
+   "p3_subject_id": null,
+   "p3_subject_id_chance": null,
+   "p3_state": "N/A",
+   "probes": {
+    "P1": "RED",
+    "P2": "GREEN",
+    "P3": "N/A",
+    "P4": "GREEN",
+    "P5": "N/A",
+    "P6": "N/A"
+   },
+   "p7": "GREEN",
+   "esfr": null,
+   "esfr_ci": null,
+   "esfr_pooled": 0.7963397465978416,
+   "esfr_pooled_ci": [
+    0.7177232762609902,
+    0.866227037211493
+   ],
+   "summary_state": "RED"
+  },
+  {
+   "unit": "bnci2014_001/fm_labram-pretrained@c644177b77f7",
+   "tag": "D-B",
+   "dataset": "BNCI2014_001",
+   "model": "braindecode/labram-pretrained",
+   "kind": "fm",
+   "claim": "cross-session",
+   "n_subjects": 9,
+   "n_epochs": 2592,
+   "status": "AUDITED",
+   "skip_reason": null,
+   "chance": 0.5,
+   "headline": 0.4965277777777778,
+   "headline_ci": [
+    0.44791666666666663,
+    0.5381944444444444
+   ],
+   "honest": 0.5,
+   "honest_ci": [
+    0.4305555555555556,
+    0.5347222222222222
+   ],
+   "honest_split": "cross-session (9 folds)",
+   "tax_pp": -0.347222222222221,
+   "tax_ci": [
+    -2.430555555555558,
+    6.597222222222221
+   ],
+   "tax_state": "GREEN",
+   "p3_lookup": null,
+   "p3_subject_id": null,
+   "p3_subject_id_chance": null,
+   "p3_state": "N/A",
+   "probes": {
+    "P1": "RED",
+    "P2": "GREEN",
+    "P3": "N/A",
+    "P4": "GREEN",
+    "P5": "N/A",
+    "P6": "N/A"
+   },
+   "p7": "AMBER",
+   "esfr": null,
+   "esfr_ci": null,
+   "esfr_pooled": 0.5523228531206008,
+   "esfr_pooled_ci": [
+    0.43420023247586803,
+    0.6744083438994256
+   ],
+   "summary_state": "RED"
+  },
+  {
+   "unit": "bnci2014_001/fm_STEEGFormer-base@150c4156e07b",
+   "tag": "D-B",
+   "dataset": "BNCI2014_001",
+   "model": "braindecode/STEEGFormer-base",
+   "kind": "fm",
+   "claim": "cross-session",
+   "n_subjects": 9,
+   "n_epochs": 2592,
+   "status": "AUDITED",
+   "skip_reason": null,
+   "chance": 0.5,
+   "headline": 0.5173611111111112,
+   "headline_ci": [
+    0.4722222222222222,
+    0.59375
+   ],
+   "honest": 0.5555555555555556,
+   "honest_ci": [
+    0.4861111111111111,
+    0.5833333333333334
+   ],
+   "honest_split": "cross-session (9 folds)",
+   "tax_pp": -3.819444444444442,
+   "tax_ci": [
+    -7.986111111111111,
+    2.430555555555558
+   ],
+   "tax_state": "GREEN",
+   "p3_lookup": null,
+   "p3_subject_id": null,
+   "p3_subject_id_chance": null,
+   "p3_state": "N/A",
+   "probes": {
+    "P1": "RED",
+    "P2": "GREEN",
+    "P3": "N/A",
+    "P4": "GREEN",
+    "P5": "N/A",
+    "P6": "N/A"
+   },
+   "p7": "RED",
+   "esfr": null,
+   "esfr_ci": null,
+   "esfr_pooled": 0.9084936649460348,
+   "esfr_pooled_ci": [
+    0.8804643579373106,
+    0.9389319202065978
+   ],
+   "summary_state": "RED"
+  },
+  {
+   "unit": "bnci2014_001/fm_signal-jepa@d7ce10fd888f",
+   "tag": "D-B",
+   "dataset": "BNCI2014_001",
+   "model": "braindecode/signal-jepa",
+   "kind": "fm",
+   "claim": "cross-session",
+   "n_subjects": 9,
+   "n_epochs": 2592,
+   "status": "AUDITED",
+   "skip_reason": null,
+   "chance": 0.5,
+   "headline": 0.53125,
+   "headline_ci": [
+    0.5277777777777778,
+    0.5486111111111112
+   ],
+   "honest": 0.5208333333333333,
+   "honest_ci": [
+    0.4861111111111111,
+    0.5625
+   ],
+   "honest_split": "cross-session (9 folds)",
+   "tax_pp": 1.041666666666674,
+   "tax_ci": [
+    -3.125,
+    4.513888888888889
+   ],
+   "tax_state": "GREEN",
+   "p3_lookup": null,
+   "p3_subject_id": null,
+   "p3_subject_id_chance": null,
+   "p3_state": "N/A",
+   "probes": {
+    "P1": "RED",
+    "P2": "GREEN",
+    "P3": "N/A",
+    "P4": "GREEN",
+    "P5": "N/A",
+    "P6": "N/A"
+   },
+   "p7": "GREEN",
+   "esfr": null,
+   "esfr_ci": null,
+   "esfr_pooled": 0.12763960581886438,
+   "esfr_pooled_ci": [
+    0.0917596509499294,
+    0.1677530420618327
+   ],
+   "summary_state": "RED"
+  },
+  {
+   "unit": "bnci2014_001/fm_mirepnet-pretrained@34af751b8acb",
+   "tag": "D-B",
+   "dataset": "BNCI2014_001",
+   "model": "braindecode/mirepnet-pretrained",
+   "kind": "skipped",
+   "claim": null,
+   "n_subjects": null,
+   "n_epochs": null,
+   "status": "SKIPPED (channel map)",
+   "skip_reason": "24 of 45 template channels are not in the recording: F7 F5 F3 F1 F2 F4 F6 F8 FT7 FC5 FC6 FT8 T7 T8 TP7 CP5 CP6 TP8 P7 P5 P3 P4 P6 P8",
+   "chance": null,
+   "headline": null,
+   "headline_ci": null,
+   "honest": null,
+   "honest_ci": null,
+   "honest_split": null,
+   "tax_pp": null,
+   "tax_ci": null,
+   "tax_state": null,
+   "p3_lookup": null,
+   "p3_subject_id": null,
+   "p3_subject_id_chance": null,
+   "p3_state": null,
+   "probes": {},
+   "p7": "GREEN",
+   "esfr": null,
+   "esfr_ci": null,
+   "esfr_pooled": null,
+   "esfr_pooled_ci": null,
+   "summary_state": "SKIPPED (channel map)"
+  },
+  {
+   "unit": "lee2019_mi/ts-lr",
+   "tag": "D-C",
+   "dataset": "Lee2019_MI",
+   "model": "ts-lr",
+   "kind": "classical",
+   "claim": "cross-session",
+   "n_subjects": 10,
+   "n_epochs": 4000,
+   "status": "AUDITED",
+   "skip_reason": null,
+   "chance": 0.5,
+   "headline": 0.70375,
+   "headline_ci": [
+    0.66125,
+    0.7787499999999999
+   ],
+   "honest": 0.64,
+   "honest_ci": [
+    0.565,
+    0.72
+   ],
+   "honest_split": "cross-session (10 folds)",
+   "tax_pp": 6.374999999999997,
+   "tax_ci": [
+    0.12499999999999734,
+    13.5
+   ],
+   "tax_state": "AMBER",
+   "p3_lookup": null,
+   "p3_subject_id": null,
+   "p3_subject_id_chance": null,
+   "p3_state": "N/A",
+   "probes": {
+    "P1": "RED",
+    "P2": "AMBER",
+    "P3": "N/A",
+    "P4": "AMBER",
+    "P5": "GREEN",
+    "P6": "AMBER"
+   },
+   "p7": "N/A",
+   "esfr": null,
+   "esfr_ci": null,
+   "esfr_pooled": null,
+   "esfr_pooled_ci": null,
+   "summary_state": "RED"
+  },
+  {
+   "unit": "lee2019_mi/psd-lr",
+   "tag": "D-C",
+   "dataset": "Lee2019_MI",
+   "model": "psd-lr",
+   "kind": "classical",
+   "claim": "cross-session",
+   "n_subjects": 10,
+   "n_epochs": 4000,
+   "status": "AUDITED",
+   "skip_reason": null,
+   "chance": 0.5,
+   "headline": 0.6325000000000001,
+   "headline_ci": [
+    0.6225,
+    0.685
+   ],
+   "honest": 0.6225,
+   "honest_ci": [
+    0.575,
+    0.6675
+   ],
+   "honest_split": "cross-session (10 folds)",
+   "tax_pp": 1.0000000000000009,
+   "tax_ci": [
+    -2.6250000000000107,
+    5.750000000000011
+   ],
+   "tax_state": "GREEN",
+   "p3_lookup": null,
+   "p3_subject_id": null,
+   "p3_subject_id_chance": null,
+   "p3_state": "N/A",
+   "probes": {
+    "P1": "RED",
+    "P2": "GREEN",
+    "P3": "N/A",
+    "P4": "AMBER",
+    "P5": "SKIPPED",
+    "P6": "AMBER"
+   },
+   "p7": "N/A",
+   "esfr": null,
+   "esfr_ci": null,
+   "esfr_pooled": null,
+   "esfr_pooled_ci": null,
+   "summary_state": "RED"
+  },
+  {
+   "unit": "lee2019_mi/fm_cbramod-pretrained@f97752d78686",
+   "tag": "D-C",
+   "dataset": "Lee2019_MI",
+   "model": "braindecode/cbramod-pretrained",
+   "kind": "fm",
+   "claim": "cross-session",
+   "n_subjects": 10,
+   "n_epochs": 4000,
+   "status": "AUDITED",
+   "skip_reason": null,
+   "chance": 0.5,
+   "headline": 0.53375,
+   "headline_ci": [
+    0.5,
+    0.575
+   ],
+   "honest": 0.52,
+   "honest_ci": [
+    0.485,
+    0.54
+   ],
+   "honest_split": "cross-session (10 folds)",
+   "tax_pp": 1.374999999999993,
+   "tax_ci": [
+    -2.375000000000005,
+    6.999999999999995
+   ],
+   "tax_state": "GREEN",
+   "p3_lookup": null,
+   "p3_subject_id": null,
+   "p3_subject_id_chance": null,
+   "p3_state": "N/A",
+   "probes": {
+    "P1": "RED",
+    "P2": "GREEN",
+    "P3": "N/A",
+    "P4": "AMBER",
+    "P5": "N/A",
+    "P6": "N/A"
+   },
+   "p7": "GREEN",
+   "esfr": null,
+   "esfr_ci": null,
+   "esfr_pooled": 0.8752815315315315,
+   "esfr_pooled_ci": [
+    0.8501967397414277,
+    0.9011482183815441
+   ],
+   "summary_state": "RED"
+  },
+  {
+   "unit": "lee2019_mi/fm_eegpt-pretrained@219dd7b2d1e2",
+   "tag": "D-C",
+   "dataset": "Lee2019_MI",
+   "model": "braindecode/eegpt-pretrained",
+   "kind": "fm",
+   "claim": "cross-session",
+   "n_subjects": 10,
+   "n_epochs": 4000,
+   "status": "AUDITED",
+   "skip_reason": null,
+   "chance": 0.5,
+   "headline": 0.51125,
+   "headline_ci": [
+    0.49,
+    0.54125
+   ],
+   "honest": 0.5075000000000001,
+   "honest_ci": [
+    0.4925,
+    0.5249999999999999
+   ],
+   "honest_split": "cross-session (10 folds)",
+   "tax_pp": 0.374999999999992,
+   "tax_ci": [
+    -2.0000000000000018,
+    2.500000000000002
+   ],
+   "tax_state": "GREEN",
+   "p3_lookup": null,
+   "p3_subject_id": null,
+   "p3_subject_id_chance": null,
+   "p3_state": "N/A",
+   "probes": {
+    "P1": "RED",
+    "P2": "GREEN",
+    "P3": "N/A",
+    "P4": "AMBER",
+    "P5": "N/A",
+    "P6": "N/A"
+   },
+   "p7": "GREEN",
+   "esfr": null,
+   "esfr_ci": null,
+   "esfr_pooled": 0.8789414414414414,
+   "esfr_pooled_ci": [
+    0.8526668568643336,
+    0.9079617778893141
+   ],
+   "summary_state": "RED"
+  },
+  {
+   "unit": "lee2019_mi/fm_labram-pretrained@c644177b77f7",
+   "tag": "D-C",
+   "dataset": "Lee2019_MI",
+   "model": "braindecode/labram-pretrained",
+   "kind": "fm",
+   "claim": "cross-session",
+   "n_subjects": 10,
+   "n_epochs": 4000,
+   "status": "AUDITED",
+   "skip_reason": null,
+   "chance": 0.5,
+   "headline": 0.50875,
+   "headline_ci": [
+    0.48,
+    0.5362500000000001
+   ],
+   "honest": 0.515,
+   "honest_ci": [
+    0.48,
+    0.5425
+   ],
+   "honest_split": "cross-session (10 folds)",
+   "tax_pp": -0.6249999999999978,
+   "tax_ci": [
+    -2.875,
+    1.0000000000000009
+   ],
+   "tax_state": "GREEN",
+   "p3_lookup": null,
+   "p3_subject_id": null,
+   "p3_subject_id_chance": null,
+   "p3_state": "N/A",
+   "probes": {
+    "P1": "RED",
+    "P2": "GREEN",
+    "P3": "N/A",
+    "P4": "AMBER",
+    "P5": "N/A",
+    "P6": "N/A"
+   },
+   "p7": "AMBER",
+   "esfr": null,
+   "esfr_ci": null,
+   "esfr_pooled": 0.713963963963964,
+   "esfr_pooled_ci": [
+    0.6391083521444696,
+    0.7780312463013374
+   ],
+   "summary_state": "RED"
+  },
+  {
+   "unit": "lee2019_mi/fm_STEEGFormer-base@150c4156e07b",
+   "tag": "D-C",
+   "dataset": "Lee2019_MI",
+   "model": "braindecode/STEEGFormer-base",
+   "kind": "fm",
+   "claim": "cross-session",
+   "n_subjects": 10,
+   "n_epochs": 4000,
+   "status": "AUDITED",
+   "skip_reason": null,
+   "chance": 0.5,
+   "headline": 0.54125,
+   "headline_ci": [
+    0.5125,
+    0.5549999999999999
+   ],
+   "honest": 0.515,
+   "honest_ci": [
+    0.5,
+    0.535
+   ],
+   "honest_split": "cross-session (10 folds)",
+   "tax_pp": 2.6249999999999996,
+   "tax_ci": [
+    -1.749999999999996,
+    5.125000000000002
+   ],
+   "tax_state": "GREEN",
+   "p3_lookup": null,
+   "p3_subject_id": null,
+   "p3_subject_id_chance": null,
+   "p3_state": "N/A",
+   "probes": {
+    "P1": "RED",
+    "P2": "GREEN",
+    "P3": "N/A",
+    "P4": "AMBER",
+    "P5": "N/A",
+    "P6": "N/A"
+   },
+   "p7": "AMBER",
+   "esfr": null,
+   "esfr_ci": null,
+   "esfr_pooled": 0.9366554054054054,
+   "esfr_pooled_ci": [
+    0.9103213938626773,
+    0.9616369181548874
+   ],
+   "summary_state": "RED"
+  },
+  {
+   "unit": "lee2019_mi/fm_signal-jepa@d7ce10fd888f",
+   "tag": "D-C",
+   "dataset": "Lee2019_MI",
+   "model": "braindecode/signal-jepa",
+   "kind": "fm",
+   "claim": "cross-session",
+   "n_subjects": 10,
+   "n_epochs": 4000,
+   "status": "AUDITED",
+   "skip_reason": null,
+   "chance": 0.5,
+   "headline": 0.5125,
+   "headline_ci": [
+    0.48,
+    0.53
+   ],
+   "honest": 0.495,
+   "honest_ci": [
+    0.44999999999999996,
+    0.52
+   ],
+   "honest_split": "cross-session (10 folds)",
+   "tax_pp": 1.749999999999996,
+   "tax_ci": [
+    -1.7500000000000016,
+    5.750000000000005
+   ],
+   "tax_state": "GREEN",
+   "p3_lookup": null,
+   "p3_subject_id": null,
+   "p3_subject_id_chance": null,
+   "p3_state": "N/A",
+   "probes": {
+    "P1": "RED",
+    "P2": "GREEN",
+    "P3": "N/A",
+    "P4": "AMBER",
+    "P5": "N/A",
+    "P6": "N/A"
+   },
+   "p7": "RED",
+   "esfr": null,
+   "esfr_ci": null,
+   "esfr_pooled": 0.12668918918918917,
+   "esfr_pooled_ci": [
+    0.058773482234212235,
+    0.20759612819701162
+   ],
+   "summary_state": "RED"
+  },
+  {
+   "unit": "lee2019_mi/fm_mirepnet-pretrained@34af751b8acb",
+   "tag": "D-C",
+   "dataset": "Lee2019_MI",
+   "model": "braindecode/mirepnet-pretrained",
+   "kind": "skipped",
+   "claim": null,
+   "n_subjects": null,
+   "n_epochs": null,
+   "status": "SKIPPED (channel map)",
+   "skip_reason": "9 of 45 template channels are not in the recording: F5 F1 F2 F6 FT7 FCz FT8 P5 P6",
+   "chance": null,
+   "headline": null,
+   "headline_ci": null,
+   "honest": null,
+   "honest_ci": null,
+   "honest_split": null,
+   "tax_pp": null,
+   "tax_ci": null,
+   "tax_state": null,
+   "p3_lookup": null,
+   "p3_subject_id": null,
+   "p3_subject_id_chance": null,
+   "p3_state": null,
+   "probes": {},
+   "p7": "RED",
+   "esfr": null,
+   "esfr_ci": null,
+   "esfr_pooled": null,
+   "esfr_pooled_ci": null,
+   "summary_state": "SKIPPED (channel map)"
+  }
+ ]
+}

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NullCheck: is your EEG model reading the brain, or recognising the person?</title>
+<meta name="description" content="NullCheck (eeg-nullcheck) checks finished EEG and BCI evaluations for leaked people, no-EEG floors and shortcut tax. Every number here comes from the repository's census at v3.0.0.">
+<meta property="og:title" content="NullCheck: is your EEG model reading the brain, or recognising the person?">
+<meta property="og:description" content="On a public Alzheimer's EEG dataset, recognising the person alone scored 99.5%. Try the shortcut-tax inspector.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Paste the walkthrough video's embed URL here (YouTube "https://www.youtube-nocookie.com/embed/<id>" or
+  // Loom "https://www.loom.com/embed/<id>"). Leave empty to show the placeholder.
+  window.NC_VIDEO_URL = "";
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="#main" aria-label="NullCheck, back to top">NullCheck</a>
+    <nav aria-label="Project links">
+      <a href="https://github.com/MACVXACE/eeg-nullcheck">GitHub</a>
+      <a href="https://pypi.org/project/eeg-nullcheck/">PyPI</a>
+      <a href="https://doi.org/10.5281/zenodo.25504703">Preprint</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero wrap" aria-labelledby="hero-title">
+  <h1 id="hero-title">Is your EEG model reading the brain, or recognising the person?</h1>
+  <p class="lede">On a public Alzheimer's EEG dataset, a standard decoder scored 90.1% when the test shared people with
+    training, and 72.7% on people it had never seen. A rule that only recognises who the person is scored 99.5%.
+    NullCheck finds gaps like this in evaluations you have already run.</p>
+
+  <figure class="hero-drop" aria-labelledby="hero-cap">
+    <svg id="hero-svg" viewBox="0 0 1000 180" role="img" aria-labelledby="hero-svg-title">
+      <title id="hero-svg-title">Score falls from 90.1% to 72.7% when whole people are held out; chance is 50%.</title>
+    </svg>
+    <figcaption id="hero-cap">ds004504, 65 people, ts-lr decoder, balanced accuracy. Ring: test shares people with
+      training. Dot: whole people held out. Red: the shortcut tax.</figcaption>
+  </figure>
+
+  <div class="install">
+    <code id="install-cmd">pip install eeg-nullcheck</code>
+    <button type="button" class="copy" data-copy="pip install eeg-nullcheck">Copy</button>
+    <span class="install-meta">Version 3.0.0, Python 3.12 or newer, BSD-3-Clause</span>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="inspector-title">
+  <div class="wrap">
+    <h2 id="inspector-title">Watch the shortcut tax appear</h2>
+    <p class="section-lede">Pick a dataset and a model, then switch the test from shuffled to people held out. Every
+      value is read from <code>results/census/census.json</code>.</p>
+
+    <div class="inspector">
+      <div class="controls">
+        <fieldset class="seg" id="ds-seg">
+          <legend>Dataset</legend>
+        </fieldset>
+        <fieldset class="seg" id="test-seg">
+          <legend>Test</legend>
+          <label><input type="radio" name="test" value="headline" checked><span>Shuffled</span></label>
+          <label><input type="radio" name="test" value="honest"><span>People held out</span></label>
+        </fieldset>
+        <fieldset class="seg" id="view-seg">
+          <legend>View</legend>
+          <label><input type="radio" name="view" value="plain" checked><span>Plain English</span></label>
+          <label><input type="radio" name="view" value="research"><span>Researcher</span></label>
+        </fieldset>
+      </div>
+
+      <div class="inspector-body">
+        <div class="model-list" role="radiogroup" aria-label="Model" id="model-list"></div>
+
+        <div class="readout" aria-live="polite">
+          <p class="ds-desc" id="ds-desc"></p>
+          <div class="score-row">
+            <span class="score" id="score">90.1%</span>
+            <span class="score-label" id="score-label">on the shuffled test</span>
+          </div>
+          <svg id="meter" viewBox="0 0 640 96" role="img" aria-labelledby="meter-title">
+            <title id="meter-title">Score on a scale from 40% to 100%</title>
+          </svg>
+          <div id="plain" class="plain"></div>
+          <div id="research" class="research" hidden></div>
+        </div>
+      </div>
+
+      <div class="all-models">
+        <div class="all-head">
+          <h3 id="all-title">All models on this dataset</h3>
+          <button type="button" class="linkish" id="table-toggle" aria-expanded="false" aria-controls="all-table">Show as table</button>
+        </div>
+        <div class="chart-wrap">
+          <svg id="all-chart" role="img" aria-labelledby="all-title"></svg>
+          <div class="tip" id="tip" role="status" hidden></div>
+        </div>
+        <div id="all-table" hidden></div>
+        <p class="note" id="all-note"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="gate-title">
+  <h2 id="gate-title">A leaky split fails the build</h2>
+  <p class="section-lede">Real output from <code>eeg-nullcheck</code> 3.0.0, installed from PyPI and run on 30 December 2026.</p>
+  <div class="term-tabs" role="tablist" aria-label="Terminal recordings">
+    <button role="tab" aria-selected="true" aria-controls="term" id="tab-shuffled" data-run="shuffled">Shuffled split</button>
+    <button role="tab" aria-selected="false" aria-controls="term" id="tab-person" data-run="person" tabindex="-1">Split by person</button>
+    <button role="tab" aria-selected="false" aria-controls="term" id="tab-gate" data-run="gate" tabindex="-1">Gate on a saved report</button>
+  </div>
+  <div class="terminal" id="term" role="tabpanel" aria-labelledby="tab-shuffled" tabindex="0">
+    <pre id="term-out" aria-live="off"></pre>
+  </div>
+  <div class="term-foot">
+    <button type="button" class="ghost" id="replay">Replay</button>
+    <p class="note" id="term-note"></p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="receipts-title">
+  <div class="wrap">
+    <h2 id="receipts-title">Receipts</h2>
+    <ul class="receipts">
+      <li>
+        <a href="https://pypi.org/project/eeg-nullcheck/">PyPI, version 3.0.0</a>
+        <span>Released 24 December 2026. Core install needs numpy, scipy, pandas, scikit-learn and pyyaml.</span>
+      </li>
+      <li>
+        <a href="https://github.com/MACVXACE/eeg-nullcheck/blob/v3.0.0/eval/LOCK.sha256">Hash-locked oracle</a>
+        <span><code>eval/LOCK.sha256</code> pins 20 files. Verdict thresholds were signed before any result existed.</span>
+      </li>
+      <li>
+        <a href="https://github.com/braindecode/OpenEEGBench/issues/52">OpenEEGBench #52</a>
+        <span>The faced dataset is configured with 9 classes; label 4 is absent from all 19,217 hosted windows. Open.</span>
+      </li>
+      <li>
+        <a href="https://github.com/braindecode/braindecode/issues/1965">braindecode #1965</a>
+        <span>RFC for machine-readable training data on model cards, following up #1816. Another contributor opened
+          <a href="https://github.com/braindecode/braindecode/pull/2119">PR #2119</a> to implement it; it is open and not yet reviewed.</span>
+      </li>
+      <li>
+        <a href="https://doi.org/10.5281/zenodo.25504703">Preprint on Zenodo</a>
+        <span>The EEG shortcut tax: a pre-registered audit of frozen foundation-model embeddings with NullCheck. 22 December 2026.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="video-title">
+  <h2 id="video-title">Three-minute walkthrough</h2>
+  <div class="video empty" id="video">
+    <p class="video-empty">Three-minute walkthrough video uploading shortly — try the interactive inspector above or run <code>pip install eeg-nullcheck</code>.</p>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="limits-title">
+  <h2 id="limits-title">What NullCheck cannot see</h2>
+  <ul class="limits">
+    <li>Provenance is what you declare. A wrong subject column gives a wrong answer.</li>
+    <li>Leakage from before the windows were cut, such as normalising a whole recording or pretraining on the test set, is invisible to it.</li>
+    <li>RED means a shortcut can explain or inflate the score under that evaluation. It is not misconduct, and it does not prove the model used the shortcut.</li>
+    <li>GREEN means the checks found nothing. It does not mean the result is valid.</li>
+    <li>Foundation-model rows are frozen embeddings with a linear readout. Fine-tuned models were not measured.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>NullCheck by Varun Bajpai. BSD-3-Clause. Every number on this page is read from
+      <a href="https://github.com/MACVXACE/eeg-nullcheck/blob/v3.0.0/results/census/census.json">results/census/census.json</a>
+      and the <a href="https://github.com/MACVXACE/eeg-nullcheck/blob/v3.0.0/README.md">README</a> at version 3.0.0.
+      NullCheck does not name or score any published paper.</p>
+    <p class="fonts">Set in Source Serif 4 and IBM Plex Mono, both under the SIL Open Font License.</p>
+  </div>
+</footer>
+
+<noscript><p class="wrap">The inspector needs JavaScript. The same numbers are in the repository's census table.</p></noscript>
+<script src="data/census.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
